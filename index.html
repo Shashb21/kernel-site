@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kernel; Proper Granola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A0A0A;
+  --surface: #111111;
+  --surface2: #181818;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #F0F0F0;
+  --muted: #666;
+  --muted2: #444;
+  --gold: #C9A96E;
+  --green: #4ADE80;
+  --green-bg: rgba(74,222,128,0.08);
+  --green-border: rgba(74,222,128,0.2);
+  --blue: #60A5FA;
+  --blue-bg: rgba(96,165,250,0.08);
+  --blue-border: rgba(96,165,250,0.2);
+  --amber: #FBBF24;
+  --amber-bg: rgba(251,191,36,0.08);
+  --amber-border: rgba(251,191,36,0.2);
+  --red: #F87171;
+  --red-bg: rgba(248,113,113,0.08);
+  --red-border: rgba(248,113,113,0.2);
+  --cream: #F0E8D8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:56px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:24px;letter-spacing:-1px;color:var(--text);text-decoration:none;}
+.nav-links{display:flex;gap:24px;list-style:none;align-items:center;}
+.nav-links a{font-size:12px;letter-spacing:0.3px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-buy{background:var(--text);color:var(--bg)!important;padding:8px 16px;border-radius:6px;font-weight:500!important;}
+.nav-mobile-buy{display:none;background:var(--text);color:var(--bg);padding:8px 16px;border-radius:6px;font-size:12px;font-weight:500;border:none;cursor:pointer;text-decoration:none;}
+.nav-mobile-group{display:none;align-items:center;gap:16px;}
+.nav-mobile-link{font-size:12px;letter-spacing:0.3px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-mobile-link:hover{color:var(--text);}
+.nav-buy:hover{background:var(--cream)!important;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 32px 80px;text-align:center;position:relative;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 100%);pointer-events:none;}
+.hero-glow{position:absolute;width:700px;height:400px;background:radial-gradient(ellipse,rgba(201,169,110,0.06) 0%,transparent 70%);top:40%;left:50%;transform:translate(-50%,-50%);pointer-events:none;}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid var(--border2);border-radius:100px;padding:6px 16px;margin-bottom:32px;opacity:0;animation:fadeUp 0.6s 0.1s forwards;}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 8px rgba(74,222,128,0.6);}
+
+.hero-title{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:clamp(88px,14vw,168px);letter-spacing:-6px;line-height:0.88;color:var(--text);margin-bottom:28px;opacity:0;animation:fadeUp 0.6s 0.2s forwards;}
+
+.hero-sub{font-size:17px;line-height:1.8;color:rgba(240,240,240,0.65);max-width:540px;margin:0 auto 52px;opacity:0;animation:fadeUp 0.6s 0.35s forwards;letter-spacing:0.1px;}
+.hero-sub strong{color:var(--text);font-weight:500;}
+.hero-sub-divider{display:inline-block;margin:0 6px;color:rgba(255,255,255,0.2);}
+
+
+
+.hero-actions{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:64px;opacity:0;animation:fadeUp 0.6s 0.55s forwards;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--text);color:var(--bg);font-size:13px;font-weight:500;padding:14px 24px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;transition:background 0.2s,transform 0.15s;}
+.btn-primary:hover{background:var(--cream);transform:translateY(-1px);}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--muted);font-size:13px;padding:14px 24px;border-radius:8px;border:1px solid var(--border2);cursor:pointer;text-decoration:none;transition:all 0.2s;}
+.btn-outline:hover{color:var(--text);border-color:rgba(255,255,255,0.25);}
+
+/* HERO USP CARDS */
+.hero-usps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;width:100%;max-width:840px;opacity:0;animation:fadeUp 0.6s 0.7s forwards;}
+.usp-card{background:var(--surface);padding:20px;display:flex;flex-direction:column;gap:8px;transition:background 0.2s;}
+.usp-card:hover{background:var(--surface2);}
+.usp-icon{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;}
+.usp-val{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;line-height:1;}
+.usp-label{font-size:11px;color:var(--muted);letter-spacing:0.3px;}
+.usp-green .usp-val{color:var(--green);}
+.usp-blue .usp-val{color:var(--blue);}
+.usp-amber .usp-val{color:var(--amber);}
+.usp-gold .usp-val{color:var(--gold);}
+
+/* MARQUEE */
+.marquee-wrap{padding:14px 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);}
+.marquee-track{display:flex;gap:40px;animation:marquee 22s linear infinite;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-item{display:flex;align-items:center;gap:14px;white-space:nowrap;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.marquee-sep{width:3px;height:3px;border-radius:50%;background:var(--gold);}
+
+/* USP STRIP */
+.usp-strip{padding:80px 32px;max-width:1160px;margin:0 auto;}
+.strip-header{margin-bottom:48px;}
+.strip-title{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;letter-spacing:-2px;color:var(--text);line-height:1.05;margin-bottom:12px;}
+.strip-sub{font-size:14px;color:var(--muted);max-width:480px;line-height:1.7;}
+
+.usp-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;}
+.usp-block{border-radius:12px;padding:28px;position:relative;overflow:hidden;}
+.usp-block-green{background:var(--green-bg);border:1px solid var(--green-border);}
+.usp-block-blue{background:var(--blue-bg);border:1px solid var(--blue-border);}
+.usp-block-amber{background:var(--amber-bg);border:1px solid var(--amber-border);}
+.usp-block-red{background:var(--red-bg);border:1px solid var(--red-border);}
+.usp-block-gold{background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);}
+.usp-block-surface{background:var(--surface);border:1px solid var(--border);}
+
+.usp-block-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;line-height:1;margin-bottom:8px;}
+.usp-block-green .usp-block-num{color:var(--green);}
+.usp-block-blue .usp-block-num{color:var(--blue);}
+.usp-block-amber .usp-block-num{color:var(--amber);}
+.usp-block-red .usp-block-num{color:var(--red);}
+.usp-block-gold .usp-block-num{color:var(--gold);}
+.usp-block-surface .usp-block-num{color:var(--text);}
+
+.usp-block-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:6px;}
+.usp-block-body{font-size:12px;color:var(--muted);line-height:1.65;}
+
+.usp-row2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;}
+
+/* VS BLOCK */
+.vs-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px;grid-column:1 / -1;}
+.vs-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;letter-spacing:-1px;color:var(--text);margin-bottom:20px;}
+.vs-table{width:100%;border-collapse:collapse;}
+.vs-table th{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;}
+.vs-table td{padding:12px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border);}
+.vs-table tr:last-child td{border-bottom:none;}
+.vs-table .kernel td{color:var(--text);}
+.vs-table .kernel td:nth-child(3){color:var(--green);}
+.vs-table .kernel td:nth-child(4){color:var(--red);}
+.vs-table td.good{color:var(--green);}
+.vs-table td.bad{color:var(--red);}
+.vs-table td.neutral{color:var(--amber);}
+.kernel-tag{display:inline-flex;align-items:center;gap:5px;font-size:9px;letter-spacing:1px;text-transform:uppercase;background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);border-radius:4px;padding:2px 7px;margin-left:8px;}
+
+/* PRODUCT */
+.product{padding:80px 32px;max-width:1160px;margin:0 auto;}
+.section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:48px;display:flex;align-items:center;gap:12px;}
+.section-label::before{content:'';width:20px;height:1px;background:var(--gold);}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+
+/* BAG */
+.bag-canvas{background:var(--surface);border:1px solid var(--border);border-radius:16px;height:540px;display:flex;align-items:center;justify-content:center;position:sticky;top:72px;overflow:hidden;}
+.bag-canvas-glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,0.1) 0%,transparent 70%);pointer-events:none;}
+.bag-wrap{width:195px;animation:bagFloat 5s ease-in-out infinite;position:relative;z-index:1;filter:drop-shadow(0 24px 48px rgba(0,0,0,0.7));}
+@keyframes bagFloat{0%,100%{transform:translateY(0) rotate(-0.5deg);}50%{transform:translateY(-12px) rotate(0.5deg);}}
+.bag-shape{width:100%;aspect-ratio:0.58;background:#F0E8D8;border-radius:10px 10px 32px 32px;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.bag-shape::before{content:'';position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(0deg,transparent,transparent 2px,#5C3D1E 2px,#5C3D1E 3px),repeating-linear-gradient(90deg,transparent,transparent 8px,#5C3D1E 8px,#5C3D1E 9px);}
+.bs-top{background:#E8DEC8;height:40px;border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center;border-bottom:0.5px solid rgba(92,61,30,0.12);flex-shrink:0;z-index:1;}
+.bs-notches{display:flex;gap:5px;}
+.bs-notch{width:2px;height:14px;background:rgba(92,61,30,0.15);border-radius:1px;}
+.bs-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:16px 14px;position:relative;z-index:1;}
+.bs-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:62px;letter-spacing:-3px;color:#1C3144;line-height:1;margin-bottom:5px;}
+.bs-div{display:flex;align-items:center;gap:7px;width:100%;margin-bottom:7px;}
+.bs-line{flex:1;height:0.5px;background:rgba(92,61,30,0.2);}
+.bs-dot{width:3px;height:3px;border-radius:50%;background:rgba(92,61,30,0.25);}
+.bs-sub{font-size:7px;letter-spacing:3px;text-transform:uppercase;color:#8B6E4E;margin-bottom:10px;}
+.bs-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-bottom:10px;}
+.bs-pill{background:rgba(92,61,30,0.07);border:0.5px solid rgba(92,61,30,0.18);border-radius:20px;padding:2px 6px;font-size:6.5px;color:#5C3D1E;}
+.bs-weight{margin-top:auto;display:flex;align-items:center;gap:5px;width:100%;}
+.bs-wline{flex:1;height:0.5px;background:rgba(92,61,30,0.15);}
+.bs-wnum{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#1C3144;}
+.bs-wunit{font-size:7px;letter-spacing:1.5px;text-transform:uppercase;color:#B09A7A;align-self:flex-end;padding-bottom:1px;}
+.bs-tag{font-size:6px;letter-spacing:2px;text-transform:uppercase;color:#B09A7A;margin-top:3px;position:relative;z-index:1;}
+.bs-footer{height:26px;background:rgba(92,61,30,0.06);border-radius:0 0 32px 32px;flex-shrink:0;}
+
+/* PRODUCT INFO */
+.p-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.p-name{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:700;letter-spacing:-2px;color:var(--text);line-height:1;margin-bottom:6px;}
+.p-range{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.p-desc{font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:24px;}
+
+/* INLINE USP TAGS */
+.p-usps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;}
+.p-usp{font-size:11px;border-radius:6px;padding:5px 10px;font-weight:500;}
+.p-usp-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+.p-usp-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);}
+.p-usp-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);}
+.p-usp-gold{background:rgba(201,169,110,0.1);color:var(--gold);border:1px solid rgba(201,169,110,0.25);}
+.p-usp-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);}
+
+.size-label{font-size:11px;letter-spacing:1px;color:var(--muted);margin-bottom:10px;}
+.size-opts{display:flex;gap:8px;margin-bottom:24px;}
+.size-opt{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 12px;cursor:pointer;text-align:center;transition:all 0.15s;position:relative;}
+.size-opt:hover{border-color:var(--border2);}
+.size-opt.active{border-color:rgba(255,255,255,0.35);background:var(--surface2);}
+.so-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--text);line-height:1;margin-bottom:2px;}
+.so-price{font-size:12px;color:var(--muted);}
+.so-per{font-size:11px;color:var(--muted);margin-top:3px;}
+.so-badge{position:absolute;top:-8px;right:10px;background:var(--gold);color:#0A0A0A;font-size:9px;font-weight:600;letter-spacing:0.5px;padding:2px 8px;border-radius:100px;}
+
+.price-block{margin-bottom:20px;}
+.price-main{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:700;color:var(--text);line-height:1;}
+.price-per{font-size:13px;color:var(--muted);margin-top:2px;}
+
+.add-row{display:flex;gap:10px;margin-bottom:10px;}
+.qty-ctrl{display:flex;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.qty-btn{width:44px;height:52px;background:none;border:none;color:var(--text);font-size:18px;cursor:pointer;transition:background 0.15s;display:flex;align-items:center;justify-content:center;}
+.qty-btn:hover{background:var(--surface2);}
+.qty-num{width:44px;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--text);border-left:1px solid var(--border);border-right:1px solid var(--border);height:52px;background:none;border-top:none;border-bottom:none;display:flex;align-items:center;justify-content:center;}
+.btn-add{flex:1;height:52px;background:var(--text);color:var(--bg);font-size:13px;font-weight:500;border:none;border-radius:8px;cursor:pointer;transition:background 0.2s,transform 0.15s;}
+.btn-add:hover{background:var(--cream);transform:translateY(-1px);}
+.btn-view{width:100%;height:46px;background:transparent;color:var(--muted);font-size:12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.2s;margin-bottom:24px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-view:hover{color:var(--text);border-color:var(--border2);}
+.trust-items{display:flex;flex-wrap:wrap;gap:12px;}
+.trust-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.trust-check{color:var(--green);font-size:12px;}
+
+/* INGREDIENTS */
+.ingredients{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 32px;}
+.ing-inner{max-width:1160px;margin:0 auto;}
+.ing-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;}
+.ing-title{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:700;letter-spacing:-2px;color:var(--text);line-height:1.05;}
+.ing-count{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.ing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:32px;}
+.ing-item{background:var(--surface);padding:22px 18px;transition:background 0.2s;}
+.ing-item:hover{background:var(--surface2);}
+.ing-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.ing-weight{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:7px;}
+.ing-reason{font-size:11px;color:var(--muted);line-height:1.6;}
+.ing-claims{display:flex;flex-wrap:wrap;gap:8px;padding-top:24px;border-top:1px solid var(--border);}
+.ic{display:flex;align-items:center;gap:7px;font-size:12px;border-radius:100px;padding:6px 14px;}
+.ic-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);}
+.ic-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border);}
+.ic-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border);}
+.ic-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);}
+.ic-gold{background:rgba(201,169,110,0.1);color:var(--gold);border:1px solid rgba(201,169,110,0.25);}
+
+/* NUTRITION */
+.nutrition{padding:80px 32px;max-width:1160px;margin:0 auto;}
+.nutrition-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.nut-heading{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;letter-spacing:-1.5px;color:var(--text);line-height:1.05;margin-bottom:14px;}
+.nut-copy{font-size:14px;line-height:1.8;color:var(--muted);margin-bottom:28px;}
+.compare{width:100%;border-collapse:collapse;}
+.compare th{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--border);text-align:left;}
+.compare th:last-child{text-align:right;}
+.compare td{padding:13px 0;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border);}
+.compare td:last-child{text-align:right;}
+.compare .kernel-row td{color:var(--text);}
+.compare .kernel-row .src{color:var(--green);font-weight:500;}
+.compare td.src-bad{color:var(--red);}
+.nut-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.nut-panel-head{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.nut-panel-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.nut-row{display:flex;justify-content:space-between;align-items:center;padding:13px 22px;border-bottom:1px solid var(--border);}
+.nut-row:last-child{border-bottom:none;}
+.nr-name{font-size:13px;color:var(--muted);}
+.nr-name.sub{font-size:11px;padding-left:16px;color:var(--muted2);}
+.nr-name.bold{font-weight:500;color:var(--text);}
+.nr-val{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--text);}
+.nr-val.green{color:var(--green);}
+.nr-val.blue{color:var(--blue);}
+
+/* WHY */
+.why{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 32px;}
+.why-inner{max-width:1160px;margin:0 auto;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.why-item{background:var(--surface);padding:36px 28px;transition:background 0.2s;}
+.why-item:hover{background:var(--surface2);}
+.why-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:rgba(255,255,255,0.04);line-height:1;margin-bottom:16px;}
+.why-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.2;}
+.why-body{font-size:13px;color:var(--muted);line-height:1.75;}
+
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:48px 32px 32px;}
+.footer-inner{max-width:1160px;margin:0 auto;}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap;gap:24px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;letter-spacing:-1px;color:var(--text);margin-bottom:4px;}
+.footer-tagline{font-size:12px;color:var(--muted);}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--text);}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-copy{font-size:11px;color:var(--muted2);}
+
+/* CART */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:200;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(8px);}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:var(--surface);border-left:1px solid var(--border);z-index:201;transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;}
+.cart-drawer.open{transform:translateX(0);}
+.cart-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.cart-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--text);}
+.cart-close{width:32px;height:32px;background:var(--surface2);border:none;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:18px;transition:background 0.15s;}
+.cart-close:hover{color:var(--text);}
+.cart-body{flex:1;overflow-y:auto;padding:24px;}
+.cart-empty{text-align:center;padding:60px 0;color:var(--muted);font-size:13px;}
+.cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+.cart-img{width:56px;height:56px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:16px;color:var(--text);flex-shrink:0;}
+.cart-info{flex:1;}
+.ci-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px;}
+.ci-var{font-size:11px;color:var(--muted);margin-bottom:10px;}
+.ci-qty{display:flex;align-items:center;gap:10px;}
+.cqb{width:24px;height:24px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-size:14px;color:var(--text);display:flex;align-items:center;justify-content:center;transition:background 0.15s;}
+.cqb:hover{background:var(--border);}
+.cqn{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:700;color:var(--text);min-width:32px;width:32px;text-align:center;display:flex;align-items:center;justify-content:center;}
+.crem{font-size:10px;letter-spacing:0.5px;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;margin-left:6px;transition:color 0.15s;}
+.crem:hover{color:var(--red);}
+.ci-price{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--text);flex-shrink:0;}
+.cart-foot{padding:24px;border-top:1px solid var(--border);flex-shrink:0;}
+.cart-sub{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;}
+.cs-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+.cs-price{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--text);}
+.cart-ship{font-size:12px;color:var(--muted);margin-bottom:16px;}
+.btn-checkout{width:100%;height:52px;background:var(--text);color:var(--bg);font-size:13px;font-weight:500;border:none;border-radius:8px;cursor:pointer;transition:background 0.2s;margin-bottom:8px;}
+.btn-checkout:hover{background:var(--cream);}
+.cart-cont{width:100%;text-align:center;font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;padding:8px;transition:color 0.15s;}
+.cart-cont:hover{color:var(--text);}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface2);color:var(--text);border:1px solid var(--border2);padding:12px 24px;border-radius:8px;font-size:13px;z-index:300;transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+/* MOBILE */
+@media(max-width:768px){
+  nav{padding:0 16px;}
+  .nav-links{display:none;}
+  .nav-mobile-group{display:flex;}
+  .nav-mobile-buy{display:inline-flex;align-items:center;}
+
+  /* Hero */
+  .hero{padding:88px 16px 56px;text-align:center;}
+  .hero-title{font-size:clamp(64px,18vw,100px);letter-spacing:-3px;}
+  .hero-badge{font-size:10px;padding:5px 12px;}
+  .hero-sub{font-size:15px;max-width:100%;}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:10px;width:100%;max-width:360px;margin-left:auto;margin-right:auto;}
+  .btn-primary,.btn-outline{justify-content:center;width:100%;}
+  .hero-usps{grid-template-columns:1fr 1fr;max-width:100%;}
+  .hm-item{border-right:none;border-bottom:1px solid var(--border);}
+
+  /* USP strip */
+  .usp-strip{padding:56px 16px;}
+  .strip-title{font-size:36px;letter-spacing:-1px;}
+  .usp-blocks{grid-template-columns:1fr;gap:10px;}
+  .usp-row2{grid-template-columns:1fr;gap:10px;}
+  .usp-row2 [style*="grid-column"]{grid-column:auto;}
+  .vs-table{font-size:11px;width:100%;}
+  .vs-table th,.vs-table td{padding:10px 6px;}
+
+  /* Product */
+  .product{padding:56px 16px;}
+  .product-grid{grid-template-columns:1fr;gap:32px;}
+  .bag-canvas{position:static;height:340px;border-radius:12px;}
+  .p-name{font-size:38px;}
+  .purchase-toggle{flex-direction:column;}
+  .pt-divider{width:100%;height:1px;margin:0;}
+  .size-opts{flex-direction:column;gap:8px;}
+  .price-main{font-size:36px;}
+  .add-row{gap:8px;}
+  .qty-ctrl{flex-shrink:0;}
+  .trust-items{gap:10px;}
+
+  /* Ingredients */
+  .ingredients{padding:56px 16px;}
+  .ing-header{flex-direction:column;align-items:flex-start;gap:6px;}
+  .ing-title{font-size:34px;}
+  .ing-grid{grid-template-columns:1fr 1fr;gap:1px;}
+  .ing-claims{gap:6px;}
+
+  /* Nutrition */
+  .nutrition{padding:56px 16px;}
+  .nutrition-grid{grid-template-columns:1fr;gap:40px;}
+  .nut-heading{font-size:32px;}
+
+  /* Footer */
+  footer{padding:40px 16px 28px;}
+  .footer-top{flex-direction:column;gap:20px;}
+  .footer-links{gap:16px;}
+
+  /* Cart drawer */
+  .cart-drawer{width:100vw;}
+}
+
+@media(max-width:480px){
+  .hero-title{font-size:clamp(52px,16vw,80px);letter-spacing:-2px;}
+  .hero-usps{grid-template-columns:1fr 1fr;}
+  .hm-num{font-size:22px;}
+  .usp-blocks{grid-template-columns:1fr;}
+  .usp-row2{grid-template-columns:1fr;}
+  .usp-block-num{font-size:40px;}
+  .ing-grid{grid-template-columns:1fr;}
+  .size-opts{flex-direction:column;}
+  .p-usps{gap:6px;}
+  .p-usp{font-size:10px;padding:4px 8px;}
+  .ing-claims{flex-direction:column;}
+  .vs-table th:nth-child(3),.vs-table td:nth-child(3){display:none;}
+  .nut-row{padding:11px 16px;}
+  .nr-val{font-size:16px;}
+}
+
+@media(max-width:360px){
+  .hero-title{font-size:48px;}
+  .hero-usps{grid-template-columns:1fr;}
+  .vs-table th:nth-child(4),.vs-table td:nth-child(4){display:none;}
+}
+
+/* PURCHASE TYPE TOGGLE */
+.purchase-toggle {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.pt-option {
+  flex: 1;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: background 0.15s, outline 0.15s;
+  border: none;
+  outline: none;
+  background: transparent;
+  text-align: left;
+  position: relative;
+  color: var(--text);
+  font-family: inherit;
+}
+.pt-option:focus { outline: none; }
+.pt-option.active {
+  background: var(--surface2);
+  outline: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  margin: 4px;
+  flex: 1;
+}
+.pt-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+.pt-option-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.pt-option-save {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green-border);
+  border-radius: 100px;
+  padding: 2px 8px;
+}
+.pt-option-desc {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.pt-divider {
+  width: 1px;
+  background: var(--border);
+  margin: 8px 0;
+}
+
+
+/* RAINBOW HERO TITLE */
+@keyframes rainbow-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translate(-50%,-55%) scale(1); opacity: 0.18; }
+  33%  { transform: translate(-48%,-52%) scale(1.08); opacity: 0.22; }
+  66%  { transform: translate(-52%,-58%) scale(0.95); opacity: 0.16; }
+  100% { transform: translate(-50%,-55%) scale(1); opacity: 0.18; }
+}
+
+@keyframes aurora-drift2 {
+  0%   { transform: translate(-50%,-45%) scale(1.1); opacity: 0.12; }
+  50%  { transform: translate(-54%,-50%) scale(0.9); opacity: 0.18; }
+  100% { transform: translate(-50%,-45%) scale(1.1); opacity: 0.12; }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.hero-title {
+  color: var(--text);
+  animation: fadeUp 0.6s 0.2s forwards;
+  opacity: 0;
+}
+
+/* Aurora blobs behind hero */
+.aurora-1 {
+  position: absolute;
+  width: 800px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,
+    rgba(123,104,238,0.25) 0%,
+    rgba(0,207,255,0.15) 40%,
+    transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-55%);
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.aurora-2 {
+  position: absolute;
+  width: 600px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,
+    rgba(255,107,107,0.2) 0%,
+    rgba(255,165,0,0.12) 40%,
+    transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-45%);
+  pointer-events: none;
+  filter: blur(50px);
+}
+
+.aurora-3 {
+  position: absolute;
+  width: 500px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,
+    rgba(127,255,0,0.12) 0%,
+    rgba(255,215,0,0.1) 40%,
+    transparent 70%);
+  top: 60%; left: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+/* Scanline tech effect */
+.hero-scanline {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.03;
+}
+.hero-scanline::after {
+  content: '';
+  position: absolute;
+  width: 100%; height: 120px;
+  background: linear-gradient(transparent, rgba(255,255,255,0.4), transparent);
+display: none;
+}
+
+</style>
+<script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Kernel</a>
+  <div class="nav-mobile-group"><a href="#product" class="nav-mobile-buy">Order now</a></div>
+  <ul class="nav-links">
+    <li><a href="#product">The Daily Blend</a></li>
+    <li><a href="#nutrition">Nutrition</a></li>
+    <li><a href="#product" class="nav-buy">Order now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="aurora-1"></div>
+  <div class="aurora-2"></div>
+  <div class="aurora-3"></div>
+  <div class="hero-scanline"></div>
+  <div class="hero-badge"><span class="badge-dot"></span>Small batch · Made in the UK · Real ingredients only</div>
+  <h1 class="hero-title">Kernel</h1>
+  <p class="hero-sub">
+    <strong>16.8g protein per 100g</strong> from <span style="text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,0.4);">whole foods</span>.<span class="hero-sub-divider">|</span>Eleven ingredients. No soya isolate, no seed oils, nothing fake.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#product" class="btn-primary">Shop the Daily Blend →</a>
+    <a href="#ingredients" class="btn-outline">Ingredients</a>
+  </div>
+  <div class="hero-usps">
+    <div class="usp-card usp-green">
+      <div class="usp-icon">Protein</div>
+      <div class="usp-val">16.8g</div>
+      <div class="usp-label">per 100g · whole food sources only</div>
+    </div>
+    <div class="usp-card usp-blue">
+      <div class="usp-icon">Fibre</div>
+      <div class="usp-val">8.2g</div>
+      <div class="usp-label">per 100g · 27% of daily target per serving</div>
+    </div>
+    <div class="usp-card usp-amber">
+      <div class="usp-icon">Sugars</div>
+      <div class="usp-val">11.8g</div>
+      <div class="usp-label">per 100g · category average is 20–24g</div>
+    </div>
+    <div class="usp-card usp-gold">
+      <div class="usp-icon">Ingredients</div>
+      <div class="usp-val">11</div>
+      <div class="usp-label">every one recognisable · nothing processed</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-sep"></span>Organic rolled oats</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Whole almonds</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Hemp seeds</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Pecans</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Pumpkin seeds</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Raw honey</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Almond butter</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Chia seeds</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Cold pressed coconut oil</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Vanilla extract</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Sea salt</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Organic rolled oats</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Whole almonds</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Hemp seeds</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Pecans</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Pumpkin seeds</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Raw honey</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Almond butter</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Chia seeds</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Cold pressed coconut oil</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Vanilla extract</span>
+    <span class="marquee-item"><span class="marquee-sep"></span>Sea salt</span>
+  </div>
+</div>
+
+<!-- USP STRIP -->
+<section class="usp-strip" id="usp">
+  <div class="strip-header">
+    <div class="strip-title">Why Kernel is different.</div>
+    <p class="strip-sub">Most high-protein granola gets its numbers through soya protein isolate. Kernel gets its numbers through food. Here's what that means in practice.</p>
+  </div>
+
+  <div class="usp-blocks">
+    <div class="usp-block usp-block-green">
+      <div class="usp-block-num">16.8g</div>
+      <div class="usp-block-title">Protein per 100g; from whole food</div>
+      <div class="usp-block-body">Hemp seeds (32g/100g), almonds (11g), pumpkin seeds (19g), chia seeds, and almond butter. Every gram of protein comes from an ingredient you can hold in your hand.</div>
+    </div>
+    <div class="usp-block usp-block-blue">
+      <div class="usp-block-num">8.2g</div>
+      <div class="usp-block-title">Fibre per 100g; genuinely high</div>
+      <div class="usp-block-body">UK guidelines recommend 30g daily. A 50g serving of Kernel delivers 4.1g; 14% of that target in one bowl. From oats, chia, and almonds.</div>
+    </div>
+    <div class="usp-block usp-block-amber">
+      <div class="usp-block-num">11.8g</div>
+      <div class="usp-block-title">Sugars per 100g; lowest in class</div>
+      <div class="usp-block-body">Lizi's: 20g. Jordans: 24g. Dorset: 22g. Kernel: 11.8g. One sweetener; raw honey. No fructose, no concentrated apple juice, no brown rice syrup.</div>
+    </div>
+  </div>
+
+  <div class="usp-row2">
+    <div class="usp-block usp-block-surface" style="grid-column:1/2">
+      <div class="vs-title">Kernel vs the category</div>
+      <table class="vs-table">
+        <thead><tr><th>Product</th><th>Protein</th><th>Protein source</th><th>Seed oils</th><th>Sugars</th></tr></thead>
+        <tbody>
+          <tr class="kernel"><td>Kernel</td><td>16.8g</td><td class="good">Whole food</td><td class="good">None</td><td class="good">11.8g</td></tr>
+          <tr><td>Lizi's High Protein</td><td>26.9g</td><td class="bad">Soya isolate</td><td class="bad">Rapeseed</td><td class="neutral">20g</td></tr>
+          <tr><td>Jordans Country Crisp</td><td>8.2g</td><td class="neutral">Oats</td><td class="bad">Sunflower</td><td class="bad">24g</td></tr>
+          <tr><td>Dorset Cereals</td><td>7.4g</td><td class="neutral">Oats</td><td class="bad">Sunflower</td><td class="bad">22g</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="usp-block usp-block-gold">
+      <div class="usp-block-num">£1.40</div>
+      <div class="usp-block-title">Per serving (1kg bag)</div>
+      <div class="usp-block-body">Grenade protein bar: £2.50. Fulfil bar: £2.80. Kernel 50g serving: £1.40. Real food, real protein, better economics.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="product" id="product">
+  <div class="section-label">The product</div>
+  <div class="product-grid">
+
+    <div class="bag-canvas">
+      <div class="bag-canvas-glow"></div>
+      <div class="bag-wrap">
+        <div class="bag-shape">
+          <div class="bs-top">
+            <div class="bs-notches">
+              <div class="bs-notch"></div><div class="bs-notch"></div><div class="bs-notch"></div>
+              <div class="bs-notch"></div><div class="bs-notch"></div><div class="bs-notch"></div>
+              <div class="bs-notch"></div><div class="bs-notch"></div><div class="bs-notch"></div>
+            </div>
+          </div>
+          <div class="bs-body">
+            <div class="bs-name">Kernel</div>
+            <div class="bs-div"><div class="bs-line"></div><div class="bs-dot"></div><div class="bs-line"></div></div>
+            <div class="bs-sub">Proper Granola</div>
+            <div class="bs-pills">
+              <div class="bs-pill">Oats</div><div class="bs-pill">Almonds</div><div class="bs-pill">Hemp</div>
+              <div class="bs-pill">Pecans</div><div class="bs-pill">Pumpkin</div><div class="bs-pill">Honey</div><div class="bs-pill">Chia</div>
+            </div>
+            <div class="bs-weight">
+              <div class="bs-wline"></div>
+              <div class="bs-wnum" id="bw-num">1.5</div>
+              <div class="bs-wunit" id="bw-unit">kg</div>
+              <div class="bs-wline"></div>
+            </div>
+            <div class="bs-tag">Just the kernel.</div>
+          </div>
+          <div class="bs-footer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="product-form">
+      <div class="p-label">Daily Blend</div>
+      <h2 class="p-name">The Daily Blend</h2>
+      <div class="p-range">Kernel &middot; Proper Granola</div>
+      <p class="p-desc">Made from eleven ingredients you already know. Protein from hemp, almonds, pumpkin seeds, and chia; not from a factory. Properly made in small batches in the UK.</p>
+
+      <div class="p-usps">
+        <span class="p-usp p-usp-green">16.8g protein / 100g</span>
+        <span class="p-usp p-usp-blue">8.2g fibre / 100g</span>
+        <span class="p-usp p-usp-amber">11.8g sugars only</span>
+        <span class="p-usp p-usp-red">No seed oils</span>
+        <span class="p-usp p-usp-gold">11 real ingredients</span>
+      </div>
+
+      <div class="size-label">How would you like to buy?</div>
+      <div class="purchase-toggle">
+        <button class="pt-option" id="pt-one" data-type="one">
+          <div class="pt-option-top"><span class="pt-option-name">One-time</span></div>
+          <div class="pt-option-desc">Buy once. No commitment.</div>
+        </button>
+        <div class="pt-divider"></div>
+        <button class="pt-option active" id="pt-sub" data-type="sub">
+          <div class="pt-option-top"><span class="pt-option-name">Subscribe</span><span class="pt-option-save">Save 15%</span></div>
+          <div class="pt-option-desc">Monthly delivery. Cancel any time.</div>
+        </button>
+      </div>
+
+      <div class="size-label">Size</div>
+      <div class="size-opts">
+        <div class="size-opt" id="opt-400" data-size="400g">
+          <div class="so-name">400g</div>
+          <div class="so-price" id="price-400">£11.04</div>
+          <div class="so-per" id="per-400">8 servings &middot; £1.38 each</div>
+        </div>
+        <div class="size-opt active" id="opt-1_5kg" data-size="1.5kg">
+          <div class="so-badge">Best value</div>
+          <div class="so-name">1.5kg</div>
+          <div class="so-price" id="price-1_5kg">£33.14</div>
+          <div class="so-per" id="per-1_5kg">30 servings &middot; £1.10 each</div>
+        </div>
+      </div>
+
+      <div class="price-block">
+        <div style="display:flex;align-items:baseline;gap:10px;">
+          <div class="price-main" id="price-disp">£33.14</div>
+          <div id="price-was" style="font-size:16px;color:var(--muted);text-decoration:line-through;">£38.99</div>
+        </div>
+        <div class="price-per" id="serving-disp">30 servings &middot; £1.10 per serving &middot; Free delivery every month</div>
+      </div>
+
+      <div class="add-row">
+        <div class="qty-ctrl">
+          <button class="qty-btn" id="qty-down" aria-label="Decrease quantity" style="font-size:22px;line-height:1;">-</button>
+          <div class="qty-num" id="qty-disp">1</div>
+          <button class="qty-btn" id="qty-up" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn-add" id="btn-add-to-cart">Add to bag</button>
+      </div>
+      <button class="btn-view" id="btn-view-cart">View bag &middot; <span id="cart-count">0</span> items</button>
+      <div class="trust-items">
+        <div class="trust-item"><span class="trust-check">&#10003;</span>Ships within 2 days</div>
+        <div class="trust-item"><span class="trust-check">&#10003;</span>Secure checkout</div>
+        <div class="trust-item"><span class="trust-check">&#10003;</span>Made in the UK</div>
+        <div class="trust-item"><span class="trust-check">&#10003;</span>Small batch</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="ingredients" id="ingredients">
+  <div class="ing-inner">
+    <div class="section-label">What's inside</div>
+    <div class="ing-header">
+      <div class="ing-title">Eleven ingredients.<br>All of them real.</div>
+      <div class="ing-count">Per 400g bag</div>
+    </div>
+    <div class="ing-grid">
+      <div class="ing-item"><div class="ing-name">Organic Rolled Oats</div><div class="ing-weight">140g</div><div class="ing-reason">The base. Slow-release energy, soluble fibre, and the structure that makes clusters possible.</div></div>
+      <div class="ing-item"><div class="ing-name">Almonds</div><div class="ing-weight">48g · Whole</div><div class="ing-reason">11g protein per 100g. Vitamin E, magnesium. Whole, not pieces.</div></div>
+      <div class="ing-item"><div class="ing-name">Hemp Seeds</div><div class="ing-weight">44g</div><div class="ing-reason">32g protein per 100g. Complete amino acid profile. Three omega sources.</div></div>
+      <div class="ing-item"><div class="ing-name">Pecans</div><div class="ing-weight">36g</div><div class="ing-reason">Rich, buttery, high in monounsaturated fat. The flavour depth nothing else provides.</div></div>
+      <div class="ing-item"><div class="ing-name">Pumpkin Seeds</div><div class="ing-weight">32g</div><div class="ing-reason">19g protein per 100g. Zinc, magnesium. Crunch that holds through the whole bowl.</div></div>
+      <div class="ing-item"><div class="ing-name">Raw Honey</div><div class="ing-weight">40g</div><div class="ing-reason">One sweetener. Unfiltered, unheated. Binds clusters and caramelises during baking.</div></div>
+      <div class="ing-item"><div class="ing-name">Almond Butter</div><div class="ing-weight">20g</div><div class="ing-reason">Whole food binder. Holds clusters together. Keeps the ingredient list clean.</div></div>
+      <div class="ing-item"><div class="ing-name">Chia Seeds</div><div class="ing-weight">20g</div><div class="ing-reason">Omega-3, soluble fibre, natural binding. Small but pulling significant weight.</div></div>
+      <div class="ing-item"><div class="ing-name">Coconut Oil</div><div class="ing-weight">12g · Cold pressed</div><div class="ing-reason">Helps honey coat every oat evenly. A functional role, done properly.</div></div>
+      <div class="ing-item"><div class="ing-name">Vanilla Extract</div><div class="ing-weight">Trace</div><div class="ing-reason">Real vanilla. Not 'natural flavouring'. There is a difference.</div></div>
+      <div class="ing-item"><div class="ing-name">Sea Salt</div><div class="ing-weight">Trace</div><div class="ing-reason">Balances the honey. Makes everything else taste more like itself.</div></div>
+    </div>
+    <div class="ing-claims">
+      <div class="ic ic-green">✓ No seed oils</div>
+      <div class="ic ic-green">✓ No soya protein isolate</div>
+      <div class="ic ic-green">✓ No refined sugar</div>
+      <div class="ic ic-green">✓ No artificial additives</div>
+      <div class="ic ic-green">✓ No natural flavouring</div>
+      <div class="ic ic-blue">↑ High protein · 16.8g/100g</div>
+      <div class="ic ic-blue">↑ High fibre · 8.2g/100g</div>
+      <div class="ic ic-amber">↓ Low sugars · 11.8g/100g</div>
+      <div class="ic ic-gold">⌀ 3 sources of Omega-3</div>
+    </div>
+  </div>
+</section>
+
+<!-- NUTRITION -->
+<section class="nutrition" id="nutrition">
+  <div class="section-label">The numbers</div>
+  <div class="nutrition-grid">
+    <div>
+      <h3 class="nut-heading">Real food protein.<br>Not extracted protein.</h3>
+      <p class="nut-copy">16.8g per 100g; entirely from hemp, almonds, pumpkin seeds, chia, and almond butter. Lizi's gets to 26.9g through soya protein isolate. We get to 16.8g through food. Those are different products.</p>
+      <table class="compare">
+        <thead><tr><th>Product</th><th>Protein</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr class="kernel-row"><td>Kernel Daily Blend</td><td>16.8g</td><td class="src">Whole food</td></tr>
+          <tr><td>Lizi's High Protein</td><td>26.9g</td><td class="src-bad">Soya isolate</td></tr>
+          <tr><td>Jordans Country Crisp</td><td>8.2g</td><td>Oats</td></tr>
+          <tr><td>Dorset Cereals</td><td>7.4g</td><td>Oats</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nut-panel">
+      <div class="nut-panel-head"><div class="nut-panel-title">Nutrition facts</div><div class="nut-panel-title">Per 100g</div></div>
+      <div class="nut-row"><div class="nr-name">Energy</div><div class="nr-val">501 kcal</div></div>
+      <div class="nut-row"><div class="nr-name bold">Protein</div><div class="nr-val green">16.8g</div></div>
+      <div class="nut-row"><div class="nr-name">Carbohydrates</div><div class="nr-val">36.2g</div></div>
+      <div class="nut-row"><div class="nr-name sub">of which sugars</div><div class="nr-val" style="font-size:16px;color:var(--amber)">11.8g</div></div>
+      <div class="nut-row"><div class="nr-name">Fat</div><div class="nr-val">32.0g</div></div>
+      <div class="nut-row"><div class="nr-name sub">of which saturates</div><div class="nr-val" style="font-size:16px;color:var(--muted)">5.3g</div></div>
+      <div class="nut-row"><div class="nr-name bold">Fibre</div><div class="nr-val blue">8.2g</div></div>
+      <div class="nut-row"><div class="nr-name">Salt</div><div class="nr-val">0.2g</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div><div class="footer-logo">Kernel</div><div class="footer-tagline">Just the kernel.</div></div>
+      <div class="footer-links">
+        <a href="#product">Order</a>
+        <a href="#ingredients">Ingredients</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="mailto:hello@kernel.co">hello@kernel.co</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Kernel. Made in the UK.</div>
+      <div class="footer-copy">kernel.co</div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-head"><div class="cart-title">Your bag</div><button class="cart-close" id="cart-close-btn">&#215;</button></div>
+  <div class="cart-body" id="cart-body"><div class="cart-empty" id="cart-empty">Your bag is empty.</div></div>
+  <div class="cart-foot">
+    <div class="cart-sub"><div class="cs-label">Subtotal</div><div class="cs-price" id="cart-total">£0.00</div></div>
+    <div class="cart-ship" id="ship-note">Add £35.00 more for free delivery</div>
+    <button class="btn-checkout" id="btn-checkout">Checkout &mdash; Pay with Stripe</button>
+    <button class="cart-cont" id="btn-cart-continue">Continue shopping</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  var STRIPE_LINKS = {
+    '400g-one':  'https://buy.stripe.com/YOUR_LINK_400G_ONE_TIME',
+    '1.5kg-one': 'https://buy.stripe.com/YOUR_LINK_1_5KG_ONE_TIME',
+    '400g-sub':  'https://buy.stripe.com/YOUR_LINK_400G_SUBSCRIPTION',
+    '1.5kg-sub': 'https://buy.stripe.com/YOUR_LINK_1_5KG_SUBSCRIPTION'
+  };
+
+  var PRICES = {
+    one: { '400g': 12.99, '1.5kg': 38.99 },
+    sub: { '400g': 11.04, '1.5kg': 33.14 }
+  };
+
+  var PER_LABEL = {
+    one: { '400g': '8 servings / £1.62 each', '1.5kg': '30 servings / £1.30 each' },
+    sub: { '400g': '8 servings / £1.38 each', '1.5kg': '30 servings / £1.10 each' }
+  };
+
+  var PER_SERVING = {
+    one: { '400g': '8 servings · £1.62 per serving', '1.5kg': '30 servings · £1.30 per serving' },
+    sub: { '400g': '8 servings · £1.38 per serving', '1.5kg': '30 servings · £1.10 per serving · Free monthly delivery' }
+  };
+
+  var state = { purchaseType: 'sub', size: '1.5kg', qty: 1, cart: [] };
+
+  function get(id) { return document.getElementById(id); }
+  function all(sel) { return document.querySelectorAll(sel); }
+
+  function setPurchaseType(type) {
+    state.purchaseType = type;
+    all('.pt-option').forEach(function(b) { b.classList.toggle('active', b.dataset.type === type); });
+    var pw = get('price-was');
+    if (pw) pw.style.display = type === 'sub' ? 'inline-block' : 'none';
+    renderPrices();
+  }
+
+  function setSize(size) {
+    state.size = size;
+    all('.size-opt').forEach(function(o) { o.classList.toggle('active', o.dataset.size === size); });
+    var n = get('bw-num'), u = get('bw-unit');
+    if (n) n.textContent = size === '400g' ? '400' : '1.5';
+    if (u) u.textContent = size === '400g' ? 'g' : 'kg';
+    renderPrices();
+  }
+
+  function renderPrices() {
+    var t = state.purchaseType, s = state.size;
+    var price = PRICES[t][s], onePrice = PRICES.one[s];
+    var pd = get('price-disp'), pw = get('price-was'), sd = get('serving-disp');
+    var p4 = get('price-400'), r4 = get('per-400');
+    var p15 = get('price-1_5kg'), r15 = get('per-1_5kg');
+    if (pd) pd.textContent = '£' + price.toFixed(2);
+    if (pw) pw.textContent = '£' + onePrice.toFixed(2);
+    if (sd) sd.textContent = PER_SERVING[t][s];
+    if (p4) p4.textContent = '£' + PRICES[t]['400g'].toFixed(2);
+    if (r4) r4.textContent = PER_LABEL[t]['400g'];
+    if (p15) p15.textContent = '£' + PRICES[t]['1.5kg'].toFixed(2);
+    if (r15) r15.textContent = PER_LABEL[t]['1.5kg'];
+  }
+
+  function changeQty(delta) {
+    state.qty = Math.max(1, state.qty + delta);
+    var el = get('qty-disp');
+    if (el) el.textContent = state.qty;
+  }
+
+  function addToCart() {
+    var key = state.size + '-' + state.purchaseType;
+    var price = PRICES[state.purchaseType][state.size];
+    var label = state.size + (state.purchaseType === 'sub' ? ' (monthly)' : '');
+    var existing = null;
+    state.cart.forEach(function(i) { if (i.key === key) existing = i; });
+    if (existing) {
+      existing.qty += state.qty;
+    } else {
+      state.cart.push({ key: key, name: 'The Daily Blend', size: label, price: price, qty: state.qty, isSub: state.purchaseType === 'sub' });
+    }
+    state.qty = 1;
+    var qd = get('qty-disp');
+    if (qd) qd.textContent = '1';
+    renderCart();
+    showToast(state.purchaseType === 'sub' ? 'Subscription added' : 'Added to bag');
+    openCart();
+  }
+
+  function removeFromCart(key) {
+    state.cart = state.cart.filter(function(i) { return i.key !== key; });
+    renderCart();
+  }
+
+  function changeCartQty(key, delta) {
+    state.cart.forEach(function(i) { if (i.key === key) i.qty = Math.max(1, i.qty + delta); });
+    renderCart();
+  }
+
+  function renderCart() {
+    var total = state.cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
+    var count = state.cart.reduce(function(s, i) { return s + i.qty; }, 0);
+    var cc = get('cart-count'), ct = get('cart-total'), sn = get('ship-note');
+    if (cc) cc.textContent = count;
+    if (ct) ct.textContent = '£' + total.toFixed(2);
+    if (sn) sn.textContent = (35 - total) > 0 ? 'Add £' + (35 - total).toFixed(2) + ' more for free delivery' : 'Free delivery on this order';
+    var body = get('cart-body');
+    if (!body) return;
+    body.querySelectorAll('.cart-item').forEach(function(el) { el.remove(); });
+    var empty = get('cart-empty');
+    if (empty) empty.style.display = state.cart.length === 0 ? 'block' : 'none';
+    state.cart.forEach(function(item) {
+      var row = document.createElement('div');
+      row.className = 'cart-item';
+      var badge = item.isSub ? '<span style="font-size:10px;background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);border-radius:4px;padding:1px 6px;margin-left:6px;">Monthly</span>' : '';
+      var minus = document.createElement('button'); minus.className = 'cqb'; minus.textContent = '-';
+      minus.addEventListener('click', (function(k) { return function() { changeCartQty(k, -1); }; })(item.key));
+      var plus = document.createElement('button'); plus.className = 'cqb'; plus.textContent = '+';
+      plus.addEventListener('click', (function(k) { return function() { changeCartQty(k, 1); }; })(item.key));
+      var rem = document.createElement('button'); rem.className = 'crem'; rem.textContent = 'Remove';
+      rem.addEventListener('click', (function(k) { return function() { removeFromCart(k); }; })(item.key));
+      var qn = document.createElement('div'); qn.className = 'cqn'; qn.textContent = item.qty;
+      var qrow = document.createElement('div'); qrow.className = 'ci-qty';
+      qrow.appendChild(minus); qrow.appendChild(qn); qrow.appendChild(plus); qrow.appendChild(rem);
+      var nameEl = document.createElement('div'); nameEl.className = 'ci-name'; nameEl.innerHTML = item.name + badge;
+      var varEl = document.createElement('div'); varEl.className = 'ci-var'; varEl.textContent = item.size;
+      var info = document.createElement('div'); info.className = 'cart-info';
+      info.appendChild(nameEl); info.appendChild(varEl); info.appendChild(qrow);
+      var img = document.createElement('div'); img.className = 'cart-img'; img.textContent = 'K';
+      var priceEl = document.createElement('div'); priceEl.className = 'ci-price'; priceEl.textContent = '£' + (item.price * item.qty).toFixed(2);
+      row.appendChild(img); row.appendChild(info); row.appendChild(priceEl);
+      body.appendChild(row);
+    });
+  }
+
+  function openCart() {
+    var o = get('cart-overlay'), d = get('cart-drawer');
+    if (o) o.classList.add('open');
+    if (d) d.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    var o = get('cart-overlay'), d = get('cart-drawer');
+    if (o) o.classList.remove('open');
+    if (d) d.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function checkout() {
+    if (!state.cart.length) { showToast('Your bag is empty'); return; }
+    if (state.cart.length === 1) {
+      var link = STRIPE_LINKS[state.cart[0].key];
+      if (link && link.indexOf('YOUR_LINK') === -1) {
+        showToast('Redirecting to checkout...');
+        window.location.href = link;
+        return;
+      }
+    }
+    showToast('Configure Stripe links to go live');
+    setTimeout(function() {
+      alert('To go live, replace YOUR_LINK_* in the STRIPE_LINKS object with your Stripe Payment Link URLs from dashboard.stripe.com');
+    }, 400);
+  }
+
+  function showToast(msg) {
+    var t = get('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 2200);
+  }
+
+  function initObserver() {
+    if (!window.IntersectionObserver) return;
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+      });
+    }, { threshold: 0.06 });
+    all('.ing-item, .why-item, .nut-row, .usp-block, .usp-card').forEach(function(el) {
+      el.style.opacity = '0'; el.style.transform = 'translateY(12px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      obs.observe(el);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    all('.pt-option').forEach(function(btn) {
+      btn.addEventListener('click', function() { setPurchaseType(btn.dataset.type); });
+    });
+    all('.size-opt').forEach(function(opt) {
+      opt.addEventListener('click', function() { setSize(opt.dataset.size); });
+    });
+    var qd = get('qty-down'); if (qd) qd.addEventListener('click', function() { changeQty(-1); });
+    var qu = get('qty-up');   if (qu) qu.addEventListener('click', function() { changeQty(1); });
+    var ab = get('btn-add-to-cart'); if (ab) ab.addEventListener('click', addToCart);
+    var vb = get('btn-view-cart');   if (vb) vb.addEventListener('click', openCart);
+    var ov = get('cart-overlay');    if (ov) ov.addEventListener('click', closeCart);
+    var cb = get('cart-close-btn'); if (cb) cb.addEventListener('click', closeCart);
+    var kb = get('btn-cart-continue'); if (kb) kb.addEventListener('click', closeCart);
+    var ch = get('btn-checkout');    if (ch) ch.addEventListener('click', checkout);
+    renderPrices();
+    renderCart();
+    initObserver();
+  });
+
+})();
+</script>
+</body>
+</html>
