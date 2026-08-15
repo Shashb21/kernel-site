@@ -1,0 +1,124 @@
+{
+  "sections": {
+    "kernel-hero": {
+      "type": "kernel-hero",
+      "settings": {
+        "heading": "Fuel your body with real food.",
+        "subhead": "Protein from nuts and seeds arrives with the fibre, fats and minerals it grew alongside. Your body evolved to use them together.",
+        "cta_label": "Start with one bag",
+        "height": 740
+      }
+    },
+    "kernel-claim-strip": {
+      "type": "kernel-claim-strip",
+      "blocks": {
+        "protein": { "type": "claim", "settings": { "big": "High", "label": "Protein", "note": "00g per serving, from nuts and seeds" } },
+        "fibre": { "type": "claim", "settings": { "big": "High", "label": "Fibre", "note": "00g per serving, none of it added" } },
+        "ingredients": { "type": "claim", "settings": { "big": "10", "label": "Ingredients", "note": "You have heard of all of them" } },
+        "additives": { "type": "claim", "settings": { "big": "0", "label": "Additives", "note": "No isolates, syrups or flavourings" } }
+      },
+      "block_order": ["protein", "fibre", "ingredients", "additives"]
+    },
+    "kernel-product": {
+      "type": "kernel-product",
+      "settings": {
+        "heading": "The Daily Blend",
+        "description": "Ten things, and that is the whole list. Baked in small runs, 360g a bag, about eight servings.",
+        "image_height": 520,
+        "heading_size": 86,
+        "show_claims_row": false,
+        "add_to_cart_label": "Add to bag",
+        "delivery_note": "Free UK delivery over £30 · Pause or cancel any time",
+        "accordion_heading": "Everything else"
+      },
+      "blocks": {
+        "thumb-1": { "type": "thumbnail" },
+        "thumb-2": { "type": "thumbnail" },
+        "thumb-3": { "type": "thumbnail" },
+        "acc-product": { "type": "accordion", "settings": { "title": "The product", "body": "Wholegrain oats, almonds, pumpkin seeds, pecans, almond butter, raw honey, hemp seeds, chia seeds, cold-pressed coconut oil, real vanilla. That is the complete list, with no eleventh line in a bracket." } },
+        "acc-delivery": { "type": "accordion", "settings": { "title": "Delivery, storage and subscription", "body": "Free UK delivery over £30. Subscriptions ship every 30 days by default, and you can change the interval, skip a month or cancel from your account in two clicks." } }
+      },
+      "block_order": ["thumb-1", "thumb-2", "thumb-3", "acc-product", "acc-delivery"]
+    },
+    "kernel-ingredient-grid": {
+      "type": "kernel-ingredient-grid",
+      "settings": { "heading": "The whole list." }
+    },
+    "kernel-comparison": {
+      "type": "kernel-comparison",
+      "settings": {
+        "eyebrow": "Same shelf, different build",
+        "heading": "Both say high protein. Only one says where from.",
+        "col_label": "What you are buying",
+        "ours_name": "Kernel.",
+        "ours_sub": "The Daily Blend",
+        "theirs_name": "Most others",
+        "theirs_sub": "Typical protein granola",
+        "ours_count": "10",
+        "theirs_count": "15-24",
+        "count_label": "Ingredients",
+        "payoff": "Almonds cost more than syrup. That is the whole difference, and the whole business model.",
+        "cta_label": "Shop The Daily Blend"
+      },
+      "blocks": {
+        "row-1": { "type": "row", "settings": { "row": "Protein source", "ours": "Nuts and seeds", "theirs": "Soy or pea isolate" } },
+        "row-2": { "type": "row", "settings": { "row": "Sweetener", "ours": "Raw honey", "theirs": "Glucose syrup, juice concentrate" } },
+        "row-3": { "type": "row", "settings": { "row": "Flavour", "ours": "The ingredients", "theirs": "“Natural flavouring”" } },
+        "row-4": { "type": "row", "settings": { "row": "Texture and binding", "ours": "Almond butter", "theirs": "Gums and emulsifiers" } },
+        "row-5": { "type": "row", "settings": { "row": "Fibre", "ours": "Whatever the food had", "theirs": "Added chicory root fibre" } },
+        "row-6": { "type": "row", "settings": { "row": "Fat", "ours": "Cold-pressed coconut oil", "theirs": "Rapeseed, sunflower or palm" } }
+      },
+      "block_order": ["row-1", "row-2", "row-3", "row-4", "row-5", "row-6"]
+    },
+    "kernel-nutrition": {
+      "type": "kernel-nutrition",
+      "settings": {
+        "heading": "The panel, on the front page.",
+        "blurb": "Most brands make you turn the box over. Here it is before you have spent anything.",
+        "cta_label": "Shop The Daily Blend"
+      },
+      "blocks": {
+        "energy": { "type": "row", "settings": { "key": "Energy", "value": "000 kcal" } },
+        "protein": { "type": "row", "settings": { "key": "Protein", "value": "00g" } },
+        "fibre": { "type": "row", "settings": { "key": "Fibre", "value": "00g" } },
+        "carb": { "type": "row", "settings": { "key": "Carbohydrate", "value": "00g" } },
+        "sugars": { "type": "row", "settings": { "key": "Sugars", "value": "0.0g" } },
+        "added-sugars": { "type": "row", "settings": { "key": "of which added", "value": "0g" } },
+        "fat": { "type": "row", "settings": { "key": "Fat", "value": "0.0g" } },
+        "salt": { "type": "row", "settings": { "key": "Salt", "value": "0.00g" } }
+      },
+      "block_order": ["energy", "protein", "fibre", "carb", "sugars", "added-sugars", "fat", "salt"]
+    },
+    "kernel-faq": {
+      "type": "kernel-faq",
+      "settings": { "heading": "The four questions we get." },
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "Why is it more expensive than supermarket granola?", "answer": "Because almonds, pecans and hemp cost more than glucose syrup and soy isolate. There is no way to hit this ingredient list at a supermarket price." } },
+        "q2": { "type": "question", "settings": { "question": "Where does the protein come from?", "answer": "Nuts and seeds. No soy or pea isolate, no whey powder, no protein crispies." } },
+        "q3": { "type": "question", "settings": { "question": "Is it sweet?", "answer": "Raw honey, and only raw honey. No syrups, no juice concentrate, no erythritol or steviol glycosides." } },
+        "q4": { "type": "question", "settings": { "question": "Can I cancel the subscription?", "answer": "From your account, in two clicks, with no phone call and no retention offer." } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"]
+    },
+    "kernel-journal": {
+      "type": "kernel-journal",
+      "settings": { "heading": "Read before you buy anything.", "view_all_label": "All articles" },
+      "blocks": {
+        "card-1": { "type": "card", "settings": { "tag": "Label test", "title": "Can you picture it growing?", "dek": "One question that sorts any ingredient list in about four seconds." } },
+        "card-2": { "type": "card", "settings": { "tag": "Isolates", "title": "What is removed when protein is isolated", "dek": "The fibre, fats and minerals stay at the factory." } },
+        "card-3": { "type": "card", "settings": { "tag": "Labelling", "title": "Five words that mean less than you think", "dek": "“Natural flavouring” can be grown in a fermenter." } }
+      },
+      "block_order": ["card-1", "card-2", "card-3"]
+    }
+  },
+  "order": [
+    "kernel-hero",
+    "kernel-claim-strip",
+    "kernel-product",
+    "kernel-ingredient-grid",
+    "kernel-comparison",
+    "kernel-nutrition",
+    "kernel-faq",
+    "kernel-journal"
+  ]
+}

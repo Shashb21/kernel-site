@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "kernel-product": {
+      "type": "kernel-product",
+      "settings": {
+        "image_height": 640,
+        "heading_size": 96,
+        "show_claims_row": true,
+        "add_to_cart_label": "Add to bag",
+        "delivery_note": "Free UK delivery over £30 · Pause or cancel any time",
+        "accordion_heading": "Everything else"
+      },
+      "blocks": {
+        "thumb-1": { "type": "thumbnail" },
+        "thumb-2": { "type": "thumbnail" },
+        "thumb-3": { "type": "thumbnail" },
+        "thumb-4": { "type": "thumbnail" },
+        "claim-protein": { "type": "claim", "settings": { "big": "High", "label": "Protein" } },
+        "claim-fibre": { "type": "claim", "settings": { "big": "High", "label": "Fibre" } },
+        "claim-ingredients": { "type": "claim", "settings": { "big": "10", "label": "Ingredients" } },
+        "claim-additives": { "type": "claim", "settings": { "big": "0", "label": "Additives" } },
+        "acc-product": { "type": "accordion", "settings": { "title": "The product", "body": "Wholegrain oats, almonds, pumpkin seeds, pecans, almond butter, raw honey, hemp seeds, chia seeds, cold-pressed coconut oil, real vanilla. That is the complete list, with no eleventh line in a bracket." } },
+        "acc-delivery": { "type": "accordion", "settings": { "title": "Delivery, storage and subscription", "body": "Free UK delivery over £30. Subscriptions ship every 30 days by default, and you can change the interval, skip a month or cancel from your account in two clicks." } }
+      },
+      "block_order": ["thumb-1", "thumb-2", "thumb-3", "thumb-4", "claim-protein", "claim-fibre", "claim-ingredients", "claim-additives", "acc-product", "acc-delivery"]
+    },
+    "kernel-claim-strip": {
+      "type": "kernel-claim-strip",
+      "blocks": {
+        "protein": { "type": "claim", "settings": { "big": "High", "label": "Protein", "note": "00g per serving, from nuts and seeds" } },
+        "fibre": { "type": "claim", "settings": { "big": "High", "label": "Fibre", "note": "00g per serving, none of it added" } },
+        "ingredients": { "type": "claim", "settings": { "big": "10", "label": "Ingredients", "note": "You have heard of all of them" } },
+        "additives": { "type": "claim", "settings": { "big": "0", "label": "Additives", "note": "No isolates, syrups or flavourings" } }
+      },
+      "block_order": ["protein", "fibre", "ingredients", "additives"]
+    },
+    "kernel-pdp-ledger": {
+      "type": "kernel-pdp-ledger",
+      "settings": { "heading": "Ten lines, in order of weight.", "card_offset": 70 },
+      "blocks": {
+        "l1": { "type": "ledger_row", "settings": { "ingredient": "Wholegrain oats", "percentage": "31.1%" } },
+        "l2": { "type": "ledger_row", "settings": { "ingredient": "Almonds", "percentage": "15.0%" } },
+        "l3": { "type": "ledger_row", "settings": { "ingredient": "Pumpkin seeds", "percentage": "11.9%" } },
+        "l4": { "type": "ledger_row", "settings": { "ingredient": "Pecans", "percentage": "10.6%" } },
+        "l5": { "type": "ledger_row", "settings": { "ingredient": "Almond butter", "percentage": "8.9%" } },
+        "l6": { "type": "ledger_row", "settings": { "ingredient": "Raw honey", "percentage": "8.1%" } },
+        "l7": { "type": "ledger_row", "settings": { "ingredient": "Hemp seeds", "percentage": "5.8%" } },
+        "l8": { "type": "ledger_row", "settings": { "ingredient": "Chia seeds", "percentage": "5.0%" } },
+        "l9": { "type": "ledger_row", "settings": { "ingredient": "Coconut oil", "percentage": "3.1%" } },
+        "l10": { "type": "ledger_row", "settings": { "ingredient": "Real vanilla", "percentage": "0.5%" } },
+        "n1": { "type": "nutrition_row", "settings": { "key": "Energy", "value": "000 kcal" } },
+        "n2": { "type": "nutrition_row", "settings": { "key": "Protein", "value": "00g" } },
+        "n3": { "type": "nutrition_row", "settings": { "key": "Fibre", "value": "00g" } },
+        "n4": { "type": "nutrition_row", "settings": { "key": "Carbohydrate", "value": "00g" } },
+        "n5": { "type": "nutrition_row", "settings": { "key": "Sugars", "value": "0.0g" } },
+        "n6": { "type": "nutrition_row", "settings": { "key": "of which added", "value": "0g" } },
+        "n7": { "type": "nutrition_row", "settings": { "key": "Fat", "value": "0.0g" } },
+        "n8": { "type": "nutrition_row", "settings": { "key": "Salt", "value": "0.00g" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4", "l5", "l6", "l7", "l8", "l9", "l10", "n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8"]
+    }
+  },
+  "order": ["kernel-product", "kernel-claim-strip", "kernel-pdp-ledger"]
+}

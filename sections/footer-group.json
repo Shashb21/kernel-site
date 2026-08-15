@@ -1,0 +1,22 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "kernel-footer": {
+      "type": "kernel-footer",
+      "settings": {
+        "wordmark": "Kernel",
+        "blurb": "Protein granola made from ten real ingredients. Nothing extracted, nothing added back.",
+        "copyright": "© 2026 Kernel Food Co.",
+        "domain": "kernelfood.co"
+      },
+      "blocks": {
+        "shop": { "type": "column", "settings": { "heading": "Shop" } },
+        "read": { "type": "column", "settings": { "heading": "Read" } },
+        "company": { "type": "column", "settings": { "heading": "Company" } }
+      },
+      "block_order": ["shop", "read", "company"]
+    }
+  },
+  "order": ["kernel-footer"]
+}

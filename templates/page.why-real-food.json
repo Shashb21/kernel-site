@@ -1,0 +1,59 @@
+{
+  "sections": {
+    "kernel-why-hero": {
+      "type": "kernel-why-hero",
+      "settings": {
+        "heading": "They tried to bottle a carrot.",
+        "subhead": "It went so badly they stopped the trial early. This is why the granola exists."
+      }
+    },
+    "kernel-why-beats": {
+      "type": "kernel-why-beats",
+      "blocks": {
+        "theory": { "type": "beat", "settings": { "kicker": "The theory", "heading": "Vegetables looked protective.", "body": "People eating more carrots, spinach and sweet potato got less lung cancer. The obvious common factor was beta-carotene." } },
+        "test": { "type": "beat", "settings": { "kicker": "The test", "heading": "Two of the largest trials ever run.", "body": "ATBC randomised 29,133 Finnish smokers. CARET gave 18,314 high-risk people 30mg of beta-carotene a day. Randomised, double-blind, years long." } },
+        "result": { "type": "beat", "settings": { "kicker": "The result", "heading": "They had to stop it early.", "body": "The supplement group was doing worse than the group taking nothing. ATBC found the same direction." } }
+      },
+      "block_order": ["theory", "test", "result"]
+    },
+    "kernel-why-trial-chart": {
+      "type": "kernel-why-trial-chart",
+      "settings": {
+        "eyebrow": "Lung cancer incidence, CARET",
+        "value_a": "100",
+        "label_a": "No supplement",
+        "bar_a_height": 140,
+        "value_b": "128",
+        "label_b": "Beta-carotene pill",
+        "bar_b_height": 179,
+        "caption": "Relative incidence. The trial was halted in January 1996.",
+        "heading": "The pill group did worse.",
+        "body": "Same molecule that made the carrots look good. The carrot was never a delivery device for it. It was a carrot."
+      }
+    },
+    "kernel-why-almond-pair": {
+      "type": "kernel-why-almond-pair",
+      "settings": {
+        "stat_a_value": "25%",
+        "stat_a_body": "of the calories in a whole almond walk straight past you",
+        "stat_a_note": "The cell walls hold the fat where enzymes cannot reach it.",
+        "stat_b_value": "All",
+        "stat_b_body": "of them land once you grind it into butter",
+        "stat_b_note": "Break the walls and absorption matches the label exactly.",
+        "closing_heading": "Same nutrients. Same grams. Different food.",
+        "closing_body": "Structure is part of the food, which is the same lesson at a scale you can check on a label."
+      }
+    },
+    "kernel-why-closing": {
+      "type": "kernel-why-closing",
+      "settings": {
+        "heading": "So we stopped trying to add things.",
+        "body": "No vitamin premix. No mineral blend. No protein isolate. The protein comes from nuts and seeds, which is why the fibre is high too, because we never took anything out that we would have to put back.",
+        "tagline": "Ten foods. Nothing added back.",
+        "cta_label": "Shop The Daily Blend",
+        "source_note": "<p>Figures from CARET (18,314 people, halted January 1996) and ATBC (29,133 smokers). Both studied people already at high risk, so they do not prove every isolated nutrient harms everyone. Almond figures from Food &amp; Function, co-funded by the Almond Board of California.</p>"
+      }
+    }
+  },
+  "order": ["kernel-why-hero", "kernel-why-beats", "kernel-why-trial-chart", "kernel-why-almond-pair", "kernel-why-closing"]
+}

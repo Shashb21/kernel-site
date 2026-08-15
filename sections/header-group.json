@@ -1,0 +1,28 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "kernel-announcement-bar": {
+      "type": "kernel-announcement-bar",
+      "settings": {
+        "text": "Ten ingredients. No isolates, no syrups, no flavourings."
+      }
+    },
+    "kernel-header": {
+      "type": "kernel-header",
+      "settings": {
+        "wordmark": "Kernel",
+        "cart_label": "Cart",
+        "shop_label": "Shop granola"
+      },
+      "blocks": {
+        "shop": { "type": "link", "settings": { "label": "Shop" } },
+        "why-real-food": { "type": "link", "settings": { "label": "Why real food" } },
+        "about": { "type": "link", "settings": { "label": "About" } },
+        "journal": { "type": "link", "settings": { "label": "Journal" } }
+      },
+      "block_order": ["shop", "why-real-food", "about", "journal"]
+    }
+  },
+  "order": ["kernel-announcement-bar", "kernel-header"]
+}

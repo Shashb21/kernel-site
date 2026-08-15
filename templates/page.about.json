@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "kernel-about-story": {
+      "type": "kernel-about-story",
+      "settings": {
+        "eyebrow": "Why we started",
+        "heading": "We read the back of the box and put it down.",
+        "image_caption": "Placeholder, drop in a real portrait and this page carries far more weight than any badge.",
+        "quote": "If we would not eat it every morning, it does not go in the bag."
+      },
+      "blocks": {
+        "p1": { "type": "paragraph", "settings": { "text": "We were not planning to make granola. We were reading labels in a supermarket aisle, comparing two high-protein cereals, and noticing that both of them said the same words on the front and completely different things on the back." } },
+        "p2": { "type": "paragraph", "settings": { "text": "One had fifteen ingredients. One had twenty-four. In both cases the protein had been bought as a powder, stripped out of a soy or pea crop, sold on by the tonne, and stirred back into oats that had had their own protein ignored." } },
+        "p3": { "type": "paragraph", "settings": { "text": "The fibre had been added the same way. So had the flavour. So had the sweetness. What was left of the actual food was oats and a photograph of nuts." } },
+        "p4": { "type": "paragraph", "settings": { "text": "The alternative is not complicated, it is just slower and more expensive. Use nuts and seeds that already contain protein. Bind with ground almonds instead of syrup and oil. Sweeten with one thing. Bake in small enough runs that it does not need a preservative." } },
+        "p5": { "type": "paragraph", "settings": { "text": "That gets you to ten ingredients and a protein figure that came from food. It also gets you to a price that is honest about what nuts cost. We would rather explain that than explain a flavouring." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5"]
+    }
+  },
+  "order": ["kernel-about-story"]
+}
