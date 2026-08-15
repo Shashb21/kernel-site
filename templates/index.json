@@ -42,7 +42,20 @@
     },
     "kernel-ingredient-grid": {
       "type": "kernel-ingredient-grid",
-      "settings": { "heading": "The whole list." }
+      "settings": { "heading": "The whole list." },
+      "blocks": {
+        "oats": { "type": "ingredient", "settings": { "name": "Wholegrain oats", "swatch": "#E4D7B4", "brings": "The base. Beta-glucan fibre." } },
+        "almonds": { "type": "ingredient", "settings": { "name": "Almonds", "swatch": "#C99A6B", "brings": "Protein, vitamin E." } },
+        "pumpkin": { "type": "ingredient", "settings": { "name": "Pumpkin seeds", "swatch": "#8FA35C", "brings": "Zinc, magnesium." } },
+        "pecans": { "type": "ingredient", "settings": { "name": "Pecans", "swatch": "#9C5E38", "brings": "Fats, texture." } },
+        "almond-butter": { "type": "ingredient", "settings": { "name": "Almond butter", "swatch": "#BE9264", "brings": "Binds the clusters." } },
+        "honey": { "type": "ingredient", "settings": { "name": "Raw honey", "swatch": "#D9A430", "brings": "The only sweetener." } },
+        "hemp": { "type": "ingredient", "settings": { "name": "Hemp seeds", "swatch": "#C7C193", "brings": "Complete protein." } },
+        "chia": { "type": "ingredient", "settings": { "name": "Chia seeds", "swatch": "#4A423A", "brings": "Fibre, omega-3." } },
+        "coconut": { "type": "ingredient", "settings": { "name": "Coconut oil", "swatch": "#F2EDE2", "brings": "Cold-pressed." } },
+        "vanilla": { "type": "ingredient", "settings": { "name": "Real vanilla", "swatch": "#6B4A34", "brings": "The pod, not vanillin." } }
+      },
+      "block_order": ["oats", "almonds", "pumpkin", "pecans", "almond-butter", "honey", "hemp", "chia", "coconut", "vanilla"]
     },
     "kernel-comparison": {
       "type": "kernel-comparison",

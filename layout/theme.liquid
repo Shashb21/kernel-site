@@ -324,6 +324,24 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+
+    {%- comment -%}
+      Kernel baseline. Every kernel-*.liquid section sets its own background/
+      color/font-family, but sections that sit on the plain page ground
+      (product, FAQ, about, PDP ledger, etc.) rely on inheriting the correct
+      default rather than repeating it — that default has to actually be
+      Kernel's bone/ink/Instrument Serif, not Dawn's stock scheme-1 white/
+      black/Assistant. This rule is deliberately placed after Dawn's own
+      {% style %} block so it wins the cascade by source order without
+      needing !important.
+    {%- endcomment -%}
+    <style>
+      body {
+        background-color: #F7F4EC;
+        color: #16150F;
+        font-family: 'Instrument Serif', serif;
+      }
+    </style>
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
