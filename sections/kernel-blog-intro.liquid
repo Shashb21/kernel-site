@@ -18,7 +18,7 @@
         </div>
         <div style="font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#1E5A3C;">{{ block.settings.tag | default: article.tags.first }}</div>
         <div style="font-size:26px;letter-spacing:-.026em;line-height:1.12;">{{ article.title | default: block.settings.title }}</div>
-        <div style="font-size:16px;line-height:1.45;color:#6B6A62;">{{ block.settings.dek | default: article.excerpt_or_content | truncatewords: 20 }}</div>
+        <div style="font-size:16px;line-height:1.45;color:#6B6A62;">{{ block.settings.dek | default: article.excerpt_or_content | strip_html | truncatewords: 20 }}</div>
       </a>
     {%- endfor -%}
   </div>

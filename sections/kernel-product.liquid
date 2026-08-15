@@ -3,8 +3,15 @@
   640px/96px on the product page — tune image_height and heading_size per instance.
   Subscription options render from the product's real selling plan groups; if none
   exist (no subscriptions app installed) only the one-time option shows.
+
+  On the actual product template, `product` is the page's routed product —
+  that always wins, regardless of what's picked in this section's settings,
+  so the PDP never shows the wrong item. The settings picker only matters on
+  templates with no routed product of their own (e.g. this section reused on
+  the homepage), and `collections.all.products.first` is the last-resort
+  fallback before any product has been picked at all.
 {%- endcomment -%}
-{%- assign product = section.settings.product -%}
+{%- assign product = product | default: section.settings.product -%}
 {%- if product == blank -%}
   {%- assign product = collections.all.products.first -%}
 {%- endif -%}

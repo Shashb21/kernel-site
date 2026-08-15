@@ -329,17 +329,29 @@
       Kernel baseline. Every kernel-*.liquid section sets its own background/
       color/font-family, but sections that sit on the plain page ground
       (product, FAQ, about, PDP ledger, etc.) rely on inheriting the correct
-      default rather than repeating it — that default has to actually be
-      Kernel's bone/ink/Instrument Serif, not Dawn's stock scheme-1 white/
-      black/Assistant. This rule is deliberately placed after Dawn's own
-      {% style %} block so it wins the cascade by source order without
-      needing !important.
+      default rather than repeating it, and every stock Dawn template we
+      haven't redesigned (cart, search, collection, a plain page, 404...)
+      still needs to read as the same site, not a font/colour switch.
+
+      Two things a bare `body { ... }` rule does NOT reliably beat, so this
+      is deliberately more specific than that:
+      - `<body>` always carries Dawn's own `.gradient` class (base.css), and
+        a class selector beats a type selector regardless of source order —
+        `body.gradient` matches specificity and wins on top of winning by
+        being later in the cascade.
+      - Dawn's own heading/button/input rules set font-family directly
+        (not just inherited), so an inherited value from `body` alone loses
+        to that direct rule. `!important` here only forces typography
+        (never layout/color) and is deliberate, not a shortcut.
     {%- endcomment -%}
     <style>
-      body {
+      body.gradient {
         background-color: #F7F4EC;
         color: #16150F;
-        font-family: 'Instrument Serif', serif;
+      }
+      body, button, input, select, textarea,
+      h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4, .h5 {
+        font-family: 'Instrument Serif', serif !important;
       }
     </style>
   </head>
