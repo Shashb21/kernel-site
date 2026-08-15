@@ -1,0 +1,161 @@
+{%- comment -%}
+  Kernel product block: gallery + buy box. Used at 520px/86px on the homepage and
+  640px/96px on the product page — tune image_height and heading_size per instance.
+  Subscription options render from the product's real selling plan groups; if none
+  exist (no subscriptions app installed) only the one-time option shows.
+{%- endcomment -%}
+{%- assign product = section.settings.product -%}
+{%- if product == blank -%}
+  {%- assign product = collections.all.products.first -%}
+{%- endif -%}
+
+{%- if product != blank -%}
+  {%- assign current_variant = product.selected_or_first_available_variant -%}
+
+  <section style="padding:76px 56px 88px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div style="height:{{ section.settings.image_height }}px;border-radius:20px;overflow:hidden;background:#E3E9DA;">
+        {%- if section.settings.main_image -%}
+          <img src="{{ section.settings.main_image | image_url: width: 1600 }}" alt="{{ product.title | escape }}" width="1600" height="2000" style="width:100%;height:100%;object-fit:cover;">
+        {%- elsif product.featured_image -%}
+          {{ product.featured_image | image_url: width: 1600 | image_tag: alt: product.title, style: 'width:100%;height:100%;object-fit:cover;' }}
+        {%- endif -%}
+      </div>
+      {%- assign thumbnail_blocks = section.blocks | where: 'type', 'thumbnail' -%}
+      {%- if thumbnail_blocks.size > 0 -%}
+        <div style="display:grid;grid-template-columns:repeat({{ thumbnail_blocks.size }},1fr);gap:14px;">
+          {%- for block in thumbnail_blocks -%}
+            <div {{ block.shopify_attributes }} style="height:120px;border-radius:14px;overflow:hidden;background:#E3E9DA;">
+              {%- if block.settings.image -%}
+                <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.alt | escape }}" width="400" height="400" style="width:100%;height:100%;object-fit:cover;">
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:26px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:{{ section.settings.heading_size }}px;letter-spacing:-.034em;line-height:.88;margin:0;">{{ section.settings.heading | default: product.title }}</h2>
+        <div style="font-size:19px;line-height:1.5;color:#55544C;max-width:46ch;">{{ section.settings.description }}</div>
+      </div>
+
+      {%- assign claim_blocks = section.blocks | where: 'type', 'claim' -%}
+      {%- if section.settings.show_claims_row and claim_blocks.size > 0 -%}
+        <div style="display:flex;gap:22px;padding:20px 0;border-top:1px solid rgba(22,21,15,.16);border-bottom:1px solid rgba(22,21,15,.16);">
+          {%- for block in claim_blocks -%}
+            <div {{ block.shopify_attributes }} style="display:flex;flex-direction:column;gap:3px;flex:1 1 0;">
+              <div style="font-family:'Instrument Serif',serif;font-size:34px;letter-spacing:-.024em;line-height:1;">{{ block.settings.big }}</div>
+              <div style="font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#1E5A3C;">{{ block.settings.label }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- form 'product', product -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          {%- if product.selling_plan_groups.size > 0 -%}
+            {%- assign first_group = product.selling_plan_groups.first -%}
+            {%- assign first_plan = first_group.selling_plans.first -%}
+            {%- assign first_plan_price = current_variant.price -%}
+            {%- for allocation in current_variant.selling_plan_allocations -%}
+              {%- if allocation.selling_plan.id == first_plan.id -%}
+                {%- assign first_plan_price = allocation.price -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <label style="cursor:pointer;padding:20px 22px;border-radius:16px;border:2px solid #1E5A3C;background:#E3E9DA;display:flex;align-items:center;gap:16px;">
+              <input type="radio" name="selling_plan" value="{{ first_plan.id }}" data-price="{{ first_plan_price | money }}" checked style="width:22px;height:22px;accent-color:#1E5A3C;">
+              <span style="display:flex;flex-direction:column;gap:3px;flex:1 1 auto;">
+                <span style="font-size:19px;letter-spacing:-.018em;">{{ first_group.name }}</span>
+                <span style="font-size:15px;color:#6B6A62;">{{ first_plan.description | default: 'Skip or cancel any time' }}</span>
+              </span>
+              <span style="font-size:22px;letter-spacing:-.024em;">{{ first_plan_price | money }}</span>
+            </label>
+          {%- endif -%}
+          <label style="cursor:pointer;padding:20px 22px;border-radius:16px;border:2px solid rgba(22,21,15,.18);background:#F7F4EC;display:flex;align-items:center;gap:16px;">
+            <input type="radio" name="selling_plan" value="" data-price="{{ current_variant.price | money }}" {% unless product.selling_plan_groups.size > 0 %}checked{% endunless %} style="width:22px;height:22px;accent-color:#1E5A3C;">
+            <span style="display:flex;flex-direction:column;gap:3px;flex:1 1 auto;">
+              <span style="font-size:19px;letter-spacing:-.018em;">One bag</span>
+              <span style="font-size:15px;color:#6B6A62;">{{ product.description | strip_html | truncatewords: 6 }}</span>
+            </span>
+            <span style="font-size:22px;letter-spacing:-.024em;">{{ current_variant.price | money }}</span>
+          </label>
+        </div>
+
+        <button type="submit" id="KernelAddToCart-{{ section.id }}" {% unless current_variant.available %}disabled{% endunless %} style="margin-top:12px;width:100%;cursor:pointer;border:none;padding:24px;border-radius:999px;background:#16150F;color:#F7F4EC;text-align:center;font-size:19px;letter-spacing:-.012em;transition:background 180ms ease,transform 180ms cubic-bezier(.2,.7,.3,1);">
+          {%- if current_variant.available -%}
+            {{ section.settings.add_to_cart_label | default: 'Add to bag' }} &nbsp;·&nbsp; <span data-add-to-cart-price>{{ current_variant.price | money }}</span>
+          {%- else -%}
+            Sold out
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+      <script>
+      (function () {
+        var button = document.getElementById('KernelAddToCart-{{ section.id }}');
+        var priceEl = button && button.querySelector('[data-add-to-cart-price]');
+        var form = button && button.closest('form');
+        if (!button || !priceEl || !form) return;
+        form.querySelectorAll('input[name="selling_plan"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            if (radio.checked && radio.dataset.price) priceEl.textContent = radio.dataset.price;
+          });
+        });
+      })();
+      </script>
+      <div style="font-size:14.5px;color:#6B6A62;text-align:center;">{{ section.settings.delivery_note }}</div>
+
+      {%- assign accordion_blocks = section.blocks | where: 'type', 'accordion' -%}
+      {%- if accordion_blocks.size > 0 -%}
+        <div style="font-size:13px;letter-spacing:.19em;text-transform:uppercase;color:#1E5A3C;margin-top:14px;">{{ section.settings.accordion_heading | default: 'Everything else' }}</div>
+        <div style="display:flex;flex-direction:column;border-top:2px solid #16150F;">
+          {%- for block in accordion_blocks -%}
+            <details {{ block.shopify_attributes }} style="border-bottom:1px solid rgba(22,21,15,.16);">
+              <summary style="cursor:pointer;padding:20px 0;font-size:18px;letter-spacing:-.016em;list-style:none;">{{ block.settings.title }}</summary>
+              <div style="padding:0 0 22px;font-size:17px;line-height:1.55;color:#55544C;max-width:56ch;">{{ block.settings.body }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Kernel product",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "image_picker", "id": "main_image", "label": "Main image (overrides product image)" },
+    { "type": "text", "id": "heading", "label": "Heading (blank uses product title)" },
+    { "type": "textarea", "id": "description", "label": "Description" },
+    { "type": "range", "id": "image_height", "min": 360, "max": 720, "step": 20, "unit": "px", "label": "Main image height", "default": 520 },
+    { "type": "range", "id": "heading_size", "min": 48, "max": 110, "step": 2, "unit": "px", "label": "Heading size", "default": 86 },
+    { "type": "checkbox", "id": "show_claims_row", "label": "Show inline claims row", "default": false },
+    { "type": "text", "id": "add_to_cart_label", "label": "Add to cart label", "default": "Add to bag" },
+    { "type": "text", "id": "delivery_note", "label": "Delivery note", "default": "Free UK delivery over £30 · Pause or cancel any time" },
+    { "type": "text", "id": "accordion_heading", "label": "Accordion group heading", "default": "Everything else" }
+  ],
+  "blocks": [
+    { "type": "thumbnail", "name": "Thumbnail", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "alt", "label": "Alt text" }
+    ]},
+    { "type": "claim", "name": "Inline claim", "settings": [
+      { "type": "text", "id": "big", "label": "Value", "default": "High" },
+      { "type": "text", "id": "label", "label": "Label", "default": "Protein" }
+    ]},
+    { "type": "accordion", "name": "Accordion", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "The product" },
+      { "type": "textarea", "id": "body", "label": "Body" }
+    ]}
+  ],
+  "presets": [{ "name": "Kernel product", "blocks": [
+    { "type": "thumbnail" }, { "type": "thumbnail" }, { "type": "thumbnail" },
+    { "type": "accordion", "settings": { "title": "The product" } },
+    { "type": "accordion", "settings": { "title": "Delivery, storage and subscription" } }
+  ]}]
+}
+{% endschema %}

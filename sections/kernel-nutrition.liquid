@@ -1,0 +1,60 @@
+{%- comment -%} Kernel nutrition panel: deep forest ground, bone card {%- endcomment -%}
+<section style="background:#13251B;color:#F7F4EC;padding:96px 56px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;">
+  <div style="display:flex;flex-direction:column;gap:22px;">
+    <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:58px;letter-spacing:-.03em;line-height:.98;margin:0;">{{ section.settings.heading }}</h2>
+    <div style="font-size:19px;line-height:1.5;color:rgba(247,244,236,.72);max-width:42ch;">{{ section.settings.blurb }}</div>
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link }}" style="align-self:flex-start;margin-top:8px;padding:19px 34px;border-radius:999px;background:#F7F4EC;color:#16150F;font-size:17px;text-decoration:none;transition:background 180ms ease,transform 180ms cubic-bezier(.2,.7,.3,1);">
+        {{ section.settings.cta_label }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  <div style="background:#F7F4EC;color:#16150F;border-radius:20px;padding:30px 32px;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:12px;border-bottom:6px solid #16150F;">
+      <div style="font-size:24px;letter-spacing:-.026em;">{{ section.settings.card_heading | default: 'Nutrition' }}</div>
+      <div style="font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:#6B6A62;">{{ section.settings.card_sub | default: 'Per serving' }}</div>
+    </div>
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }} style="display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid rgba(22,21,15,.16);">
+        <div style="font-size:16px;">{{ block.settings.key }}</div>
+        <div style="font-size:16px;">{{ block.settings.value }}</div>
+      </div>
+    {%- endfor -%}
+    {%- if section.settings.footnote != blank -%}
+      <div style="padding-top:14px;font-size:14px;line-height:1.45;color:#6B6A62;">{{ section.settings.footnote }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kernel nutrition",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The panel, on the front page." },
+    { "type": "textarea", "id": "blurb", "label": "Blurb", "default": "Most brands make you turn the box over. Here it is before you have spent anything." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop The Daily Blend" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "text", "id": "card_heading", "label": "Card heading", "default": "Nutrition" },
+    { "type": "text", "id": "card_sub", "label": "Card sub-label", "default": "Per serving" },
+    { "type": "textarea", "id": "footnote", "label": "Footnote", "default": "Figures are placeholders pending your final spec sheet." }
+  ],
+  "max_blocks": 10,
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "key", "label": "Key" },
+      { "type": "text", "id": "value", "label": "Value" }
+    ]}
+  ],
+  "presets": [{ "name": "Kernel nutrition", "blocks": [
+    { "type": "row", "settings": { "key": "Energy", "value": "000 kcal" } },
+    { "type": "row", "settings": { "key": "Protein", "value": "00g" } },
+    { "type": "row", "settings": { "key": "Fibre", "value": "00g" } },
+    { "type": "row", "settings": { "key": "Carbohydrate", "value": "00g" } },
+    { "type": "row", "settings": { "key": "Sugars", "value": "0.0g" } },
+    { "type": "row", "settings": { "key": "of which added", "value": "0g" } },
+    { "type": "row", "settings": { "key": "Fat", "value": "0.0g" } },
+    { "type": "row", "settings": { "key": "Salt", "value": "0.00g" } }
+  ]}]
+}
+{% endschema %}

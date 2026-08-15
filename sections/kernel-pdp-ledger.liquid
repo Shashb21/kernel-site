@@ -1,0 +1,78 @@
+{%- comment -%}
+  Kernel PDP ledger: product-page-only ingredient percentages beside the nutrition
+  card. The card's margin-top is a tunable offset so its top edge can be aligned to
+  the first ledger row rather than the heading above it (verified at 0px delta in
+  the source design at the default of 70px).
+{%- endcomment -%}
+{%- assign ledger_rows = section.blocks | where: 'type', 'ledger_row' -%}
+{%- assign nutrition_rows = section.blocks | where: 'type', 'nutrition_row' -%}
+
+<section style="padding:88px 56px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
+  <div style="display:flex;flex-direction:column;gap:22px;">
+    <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:48px;letter-spacing:-.03em;line-height:1;margin:0;">{{ section.settings.heading }}</h2>
+    <div style="display:flex;flex-direction:column;">
+      {%- for block in ledger_rows -%}
+        <div {{ block.shopify_attributes }} style="display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(22,21,15,.14);">
+          <div style="font-size:18px;letter-spacing:-.014em;">{{ block.settings.ingredient }}</div>
+          <div style="font-size:18px;color:#6B6A62;">{{ block.settings.percentage }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div style="background:#F7F4EC;border:2px solid #16150F;border-radius:20px;padding:30px 32px;margin-top:{{ section.settings.card_offset }}px;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:12px;border-bottom:6px solid #16150F;">
+      <div style="font-size:24px;letter-spacing:-.026em;">{{ section.settings.card_heading | default: 'Nutrition' }}</div>
+      <div style="font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:#6B6A62;">{{ section.settings.card_sub | default: 'Per serving' }}</div>
+    </div>
+    {%- for block in nutrition_rows -%}
+      <div {{ block.shopify_attributes }} style="display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid rgba(22,21,15,.16);">
+        <div style="font-size:16px;">{{ block.settings.key }}</div>
+        <div style="font-size:16px;">{{ block.settings.value }}</div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kernel PDP ledger",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ten lines, in order of weight." },
+    { "type": "range", "id": "card_offset", "min": 0, "max": 160, "step": 2, "unit": "px", "label": "Nutrition card top offset", "default": 70 },
+    { "type": "text", "id": "card_heading", "label": "Card heading", "default": "Nutrition" },
+    { "type": "text", "id": "card_sub", "label": "Card sub-label", "default": "Per serving" }
+  ],
+  "max_blocks": 24,
+  "blocks": [
+    { "type": "ledger_row", "name": "Ledger row", "settings": [
+      { "type": "text", "id": "ingredient", "label": "Ingredient" },
+      { "type": "text", "id": "percentage", "label": "Percentage" }
+    ]},
+    { "type": "nutrition_row", "name": "Nutrition row", "settings": [
+      { "type": "text", "id": "key", "label": "Key" },
+      { "type": "text", "id": "value", "label": "Value" }
+    ]}
+  ],
+  "presets": [{ "name": "Kernel PDP ledger", "blocks": [
+    { "type": "ledger_row", "settings": { "ingredient": "Wholegrain oats", "percentage": "31.1%" } },
+    { "type": "ledger_row", "settings": { "ingredient": "Almonds", "percentage": "15.0%" } },
+    { "type": "ledger_row", "settings": { "ingredient": "Pumpkin seeds", "percentage": "11.9%" } },
+    { "type": "ledger_row", "settings": { "ingredient": "Pecans", "percentage": "10.6%" } },
+    { "type": "ledger_row", "settings": { "ingredient": "Almond butter", "percentage": "8.9%" } },
+    { "type": "ledger_row", "settings": { "ingredient": "Raw honey", "percentage": "8.1%" } },
+    { "type": "ledger_row", "settings": { "ingredient": "Hemp seeds", "percentage": "5.8%" } },
+    { "type": "ledger_row", "settings": { "ingredient": "Chia seeds", "percentage": "5.0%" } },
+    { "type": "ledger_row", "settings": { "ingredient": "Coconut oil", "percentage": "3.1%" } },
+    { "type": "ledger_row", "settings": { "ingredient": "Real vanilla", "percentage": "0.5%" } },
+    { "type": "nutrition_row", "settings": { "key": "Energy", "value": "000 kcal" } },
+    { "type": "nutrition_row", "settings": { "key": "Protein", "value": "00g" } },
+    { "type": "nutrition_row", "settings": { "key": "Fibre", "value": "00g" } },
+    { "type": "nutrition_row", "settings": { "key": "Carbohydrate", "value": "00g" } },
+    { "type": "nutrition_row", "settings": { "key": "Sugars", "value": "0.0g" } },
+    { "type": "nutrition_row", "settings": { "key": "of which added", "value": "0g" } },
+    { "type": "nutrition_row", "settings": { "key": "Fat", "value": "0.0g" } },
+    { "type": "nutrition_row", "settings": { "key": "Salt", "value": "0.00g" } }
+  ]}]
+}
+{% endschema %}

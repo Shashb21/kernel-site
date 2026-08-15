@@ -1,0 +1,59 @@
+{%- comment -%} Kernel why-real-food almond pair: two stat cards plus a closing statement {%- endcomment -%}
+<div style="padding:0 56px 100px;">
+  <div id="KernelReveal-{{ section.id }}" style="display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:26px;align-items:stretch;opacity:0;transform:translateY(26px);transition:opacity 700ms ease,transform 700ms cubic-bezier(.2,.7,.3,1);">
+    <div style="background:#E3E9DA;border-radius:22px;padding:40px 40px 36px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-family:'Instrument Serif',serif;font-size:96px;letter-spacing:-.036em;line-height:.86;color:#1E5A3C;">{{ section.settings.stat_a_value }}</div>
+      <div style="font-size:21px;line-height:1.24;">{{ section.settings.stat_a_body }}</div>
+      <div style="font-size:16px;line-height:1.45;color:#55544C;">{{ section.settings.stat_a_note }}</div>
+    </div>
+    <div style="background:#F0EAE0;border-radius:22px;padding:40px 40px 36px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-family:'Instrument Serif',serif;font-size:96px;letter-spacing:-.036em;line-height:.86;color:#B4512E;">{{ section.settings.stat_b_value }}</div>
+      <div style="font-size:21px;line-height:1.24;">{{ section.settings.stat_b_body }}</div>
+      <div style="font-size:16px;line-height:1.45;color:#55544C;">{{ section.settings.stat_b_note }}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:16px;padding-left:14px;">
+      <div style="font-family:'Instrument Serif',serif;font-size:56px;letter-spacing:-.03em;line-height:1;">{{ section.settings.closing_heading }}</div>
+      <div style="font-size:18px;line-height:1.5;color:#55544C;max-width:38ch;">{{ section.settings.closing_body }}</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    #KernelReveal-{{ section.id }} { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+</style>
+<script>
+(function () {
+  var el = document.getElementById('KernelReveal-{{ section.id }}');
+  if (!el) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        el.style.opacity = 1;
+        el.style.transform = 'translateY(0)';
+        io.unobserve(el);
+      }
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  io.observe(el);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Kernel why-real-food almond pair",
+  "settings": [
+    { "type": "text", "id": "stat_a_value", "label": "Stat A value", "default": "25%" },
+    { "type": "text", "id": "stat_a_body", "label": "Stat A body", "default": "of the calories in a whole almond walk straight past you" },
+    { "type": "textarea", "id": "stat_a_note", "label": "Stat A note", "default": "The cell walls hold the fat where enzymes cannot reach it." },
+    { "type": "text", "id": "stat_b_value", "label": "Stat B value", "default": "All" },
+    { "type": "text", "id": "stat_b_body", "label": "Stat B body", "default": "of them land once you grind it into butter" },
+    { "type": "textarea", "id": "stat_b_note", "label": "Stat B note", "default": "Break the walls and absorption matches the label exactly." },
+    { "type": "text", "id": "closing_heading", "label": "Closing heading", "default": "Same nutrients. Same grams. Different food." },
+    { "type": "textarea", "id": "closing_body", "label": "Closing body", "default": "Structure is part of the food, which is the same lesson at a scale you can check on a label." }
+  ],
+  "presets": [{ "name": "Kernel why-real-food almond pair" }]
+}
+{% endschema %}

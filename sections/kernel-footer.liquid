@@ -1,0 +1,51 @@
+{%- comment -%} Kernel footer: ink ground, wordmark + blurb, link columns from real navigation menus {%- endcomment -%}
+<footer style="background:#16150F;color:#F7F4EC;padding:70px 56px 40px;display:flex;flex-direction:column;gap:50px;">
+  <div style="display:flex;justify-content:space-between;gap:60px;align-items:flex-start;flex-wrap:wrap;">
+    <div style="display:flex;flex-direction:column;gap:18px;max-width:380px;">
+      <div style="font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;letter-spacing:-.015em;line-height:1;">
+        {{ section.settings.wordmark | default: 'Kernel' }}<span style="color:#7CC79B;">.</span>
+      </div>
+      <div style="font-size:17px;line-height:1.5;color:rgba(247,244,236,.7);">{{ section.settings.blurb }}</div>
+    </div>
+
+    <div style="display:flex;gap:80px;flex-wrap:wrap;">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }} style="display:flex;flex-direction:column;gap:14px;">
+          <div style="font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;color:#7CC79B;">{{ block.settings.heading }}</div>
+          {%- for link in block.settings.menu.links -%}
+            <a href="{{ link.url }}" style="font-size:16px;color:rgba(247,244,236,.82);text-decoration:none;">{{ link.title }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div style="padding-top:26px;border-top:1px solid rgba(247,244,236,.2);display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:14px;color:rgba(247,244,236,.6);">
+    <div>{{ section.settings.copyright }}</div>
+    <div>{{ section.settings.domain }}</div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Kernel footer",
+  "settings": [
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "Kernel" },
+    { "type": "textarea", "id": "blurb", "label": "Blurb", "default": "Protein granola made from ten real ingredients. Nothing extracted, nothing added back." },
+    { "type": "text", "id": "copyright", "label": "Copyright line", "default": "© 2026 Kernel Food Co." },
+    { "type": "text", "id": "domain", "label": "Domain line", "default": "kernelfood.co" }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    { "type": "column", "name": "Link column", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "link_list", "id": "menu", "label": "Menu" }
+    ]}
+  ],
+  "presets": [{ "name": "Kernel footer", "blocks": [
+    { "type": "column", "settings": { "heading": "Shop" } },
+    { "type": "column", "settings": { "heading": "Read" } },
+    { "type": "column", "settings": { "heading": "Company" } }
+  ]}]
+}
+{% endschema %}

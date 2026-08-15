@@ -1,0 +1,45 @@
+{%- comment -%} Kernel ingredient grid: sage ground, colour-swatch tiles {%- endcomment -%}
+<section style="background:#E3E9DA;padding:96px 56px;display:flex;flex-direction:column;gap:44px;">
+  <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:62px;letter-spacing:-.03em;line-height:.98;margin:0;">{{ section.settings.heading }}</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;">
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }} style="background:#F7F4EC;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="height:130px;background:{{ block.settings.swatch }};"></div>
+        <div style="padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;">
+          <div style="font-size:18px;letter-spacing:-.022em;line-height:1.1;">{{ block.settings.name }}</div>
+          <div style="font-size:14px;line-height:1.38;color:#6B6A62;">{{ block.settings.brings }}</div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kernel ingredient grid",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The whole list." }
+  ],
+  "max_blocks": 10,
+  "blocks": [
+    { "type": "ingredient", "name": "Ingredient", "settings": [
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "color", "id": "swatch", "label": "Swatch colour", "default": "#E4D7B4" },
+      { "type": "text", "id": "brings", "label": "One-line benefit" }
+    ]}
+  ],
+  "presets": [{ "name": "Kernel ingredient grid", "blocks": [
+    { "type": "ingredient", "settings": { "name": "Wholegrain oats", "swatch": "#E4D7B4", "brings": "The base. Beta-glucan fibre." } },
+    { "type": "ingredient", "settings": { "name": "Almonds", "swatch": "#C99A6B", "brings": "Protein, vitamin E." } },
+    { "type": "ingredient", "settings": { "name": "Pumpkin seeds", "swatch": "#8FA35C", "brings": "Zinc, magnesium." } },
+    { "type": "ingredient", "settings": { "name": "Pecans", "swatch": "#9C5E38", "brings": "Fats, texture." } },
+    { "type": "ingredient", "settings": { "name": "Almond butter", "swatch": "#BE9264", "brings": "Binds the clusters." } },
+    { "type": "ingredient", "settings": { "name": "Raw honey", "swatch": "#D9A430", "brings": "The only sweetener." } },
+    { "type": "ingredient", "settings": { "name": "Hemp seeds", "swatch": "#C7C193", "brings": "Complete protein." } },
+    { "type": "ingredient", "settings": { "name": "Chia seeds", "swatch": "#4A423A", "brings": "Fibre, omega-3." } },
+    { "type": "ingredient", "settings": { "name": "Coconut oil", "swatch": "#F2EDE2", "brings": "Cold-pressed." } },
+    { "type": "ingredient", "settings": { "name": "Real vanilla", "swatch": "#6B4A34", "brings": "The pod, not vanillin." } }
+  ]}]
+}
+{% endschema %}

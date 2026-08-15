@@ -1,0 +1,81 @@
+{%- comment -%} Kernel comparison table {%- endcomment -%}
+<section style="padding:100px 56px;display:flex;flex-direction:column;gap:44px;">
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    <div style="font-size:13px;letter-spacing:.19em;text-transform:uppercase;color:#B4512E;">{{ section.settings.eyebrow }}</div>
+    <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:76px;letter-spacing:-.032em;line-height:.96;margin:0;">{{ section.settings.heading }}</h2>
+  </div>
+
+  <div style="display:grid;grid-template-columns:300px 1fr 1fr;background:#fff;border:1px solid rgba(22,21,15,.14);border-radius:22px;overflow:hidden;box-shadow:0 18px 46px rgba(22,21,15,.08);">
+    <div style="padding:30px 32px;display:flex;align-items:flex-end;">
+      <div style="font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#6B6A62;">{{ section.settings.col_label }}</div>
+    </div>
+    <div style="background:#16150F;color:#F7F4EC;padding:30px 32px;">
+      <div style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1;">{{ section.settings.ours_name }}</div>
+      <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B7D6C1;margin-top:8px;">{{ section.settings.ours_sub }}</div>
+    </div>
+    <div style="padding:30px 32px;background:rgba(22,21,15,.04);">
+      <div style="font-family:'Instrument Serif',serif;font-size:38px;line-height:1;color:rgba(22,21,15,.42);">{{ section.settings.theirs_name }}</div>
+      <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(22,21,15,.4);margin-top:8px;">{{ section.settings.theirs_sub }}</div>
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }} style="padding:24px 32px;border-top:1px solid rgba(22,21,15,.1);display:flex;align-items:center;">
+        <div style="font-size:18px;">{{ block.settings.row }}</div>
+      </div>
+      <div style="padding:24px 32px;border-top:1px solid rgba(30,90,60,.16);background:#EDF3E6;display:flex;align-items:center;gap:14px;">
+        <span style="width:26px;height:26px;flex:0 0 auto;border-radius:999px;background:#1E5A3C;color:#F7F4EC;display:flex;align-items:center;justify-content:center;font-size:14px;">&#10003;</span>
+        <span style="font-size:18px;">{{ block.settings.ours }}</span>
+      </div>
+      <div style="padding:24px 32px;border-top:1px solid rgba(22,21,15,.1);background:rgba(22,21,15,.04);display:flex;align-items:center;gap:14px;">
+        <span style="width:26px;height:26px;flex:0 0 auto;border-radius:999px;border:2px solid rgba(180,81,46,.5);color:#B4512E;display:flex;align-items:center;justify-content:center;font-size:15px;">&times;</span>
+        <span style="font-size:18px;color:rgba(22,21,15,.52);">{{ block.settings.theirs }}</span>
+      </div>
+    {%- endfor -%}
+
+    <div style="padding:26px 32px;border-top:2px solid #16150F;"></div>
+    <div style="padding:26px 32px;border-top:2px solid #16150F;background:#EDF3E6;display:flex;align-items:baseline;gap:10px;">
+      <span style="font-family:'Instrument Serif',serif;font-size:46px;line-height:1;color:#1E5A3C;">{{ section.settings.ours_count }}</span>
+      <span style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#1E5A3C;">{{ section.settings.count_label }}</span>
+    </div>
+    <div style="padding:26px 32px;border-top:2px solid #16150F;background:rgba(22,21,15,.04);display:flex;align-items:baseline;gap:10px;">
+      <span style="font-family:'Instrument Serif',serif;font-size:46px;line-height:1;color:rgba(22,21,15,.42);">{{ section.settings.theirs_count }}</span>
+      <span style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(22,21,15,.4);">{{ section.settings.count_label }}</span>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:30px;padding-top:10px;">
+    <div style="font-family:'Instrument Serif',serif;font-size:58px;letter-spacing:-.03em;line-height:1.04;">{{ section.settings.payoff }}</div>
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link }}" style="align-self:flex-start;padding:20px 36px;border-radius:999px;background:#16150F;color:#F7F4EC;font-size:17px;text-decoration:none;">{{ section.settings.cta_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kernel comparison",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Same shelf, different build" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "col_label", "label": "First column label", "default": "What you are buying" },
+    { "type": "text", "id": "ours_name", "label": "Our column name", "default": "Kernel." },
+    { "type": "text", "id": "ours_sub", "label": "Our column sub", "default": "The Daily Blend" },
+    { "type": "text", "id": "theirs_name", "label": "Their column name", "default": "Most others" },
+    { "type": "text", "id": "theirs_sub", "label": "Their column sub" },
+    { "type": "text", "id": "ours_count", "label": "Our summary figure", "default": "10" },
+    { "type": "text", "id": "theirs_count", "label": "Their summary figure", "default": "15-24" },
+    { "type": "text", "id": "count_label", "label": "Summary label", "default": "Ingredients" },
+    { "type": "textarea", "id": "payoff", "label": "Payoff line" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "row", "label": "Attribute" },
+      { "type": "text", "id": "ours", "label": "Ours" },
+      { "type": "text", "id": "theirs", "label": "Theirs" }
+    ]}
+  ],
+  "presets": [{ "name": "Kernel comparison" }]
+}
+{% endschema %}

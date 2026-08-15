@@ -1,0 +1,52 @@
+{%- comment -%} Kernel why-real-food three beats: theory / test / result {%- endcomment -%}
+<div id="KernelReveal-{{ section.id }}" style="padding:96px 56px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;opacity:0;transform:translateY(26px);transition:opacity 620ms ease,transform 620ms cubic-bezier(.2,.7,.3,1);">
+  {%- for block in section.blocks -%}
+    <div {{ block.shopify_attributes }} style="display:flex;flex-direction:column;gap:14px;padding-top:22px;border-top:2px solid #16150F;">
+      <div style="font-family:'Instrument Serif',serif;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#1E5A3C;">{{ block.settings.kicker }}</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:34px;letter-spacing:-.026em;line-height:1.1;">{{ block.settings.heading }}</div>
+      <div style="font-size:18px;line-height:1.5;color:#55544C;">{{ block.settings.body }}</div>
+    </div>
+  {%- endfor -%}
+</div>
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    #KernelReveal-{{ section.id }} { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+</style>
+<script>
+(function () {
+  var el = document.getElementById('KernelReveal-{{ section.id }}');
+  if (!el) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        el.style.opacity = 1;
+        el.style.transform = 'translateY(0)';
+        io.unobserve(el);
+      }
+    });
+  }, { rootMargin: '0px 0px -5% 0px' });
+  io.observe(el);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Kernel why-real-food beats",
+  "max_blocks": 3,
+  "blocks": [
+    { "type": "beat", "name": "Beat", "settings": [
+      { "type": "text", "id": "kicker", "label": "Kicker", "default": "The theory" },
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "textarea", "id": "body", "label": "Body" }
+    ]}
+  ],
+  "presets": [{ "name": "Kernel why-real-food beats", "blocks": [
+    { "type": "beat", "settings": { "kicker": "The theory", "heading": "Vegetables looked protective.", "body": "People eating more carrots, spinach and sweet potato got less lung cancer. The obvious common factor was beta-carotene." } },
+    { "type": "beat", "settings": { "kicker": "The test", "heading": "Two of the largest trials ever run.", "body": "ATBC randomised 29,133 Finnish smokers. CARET gave 18,314 high-risk people 30mg of beta-carotene a day. Randomised, double-blind, years long." } },
+    { "type": "beat", "settings": { "kicker": "The result", "heading": "They had to stop it early.", "body": "The supplement group was doing worse than the group taking nothing. ATBC found the same direction." } }
+  ]}]
+}
+{% endschema %}

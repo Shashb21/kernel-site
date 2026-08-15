@@ -1,0 +1,47 @@
+{%- comment -%} Kernel FAQ: two columns, each with a top rule {%- endcomment -%}
+<section style="padding:96px 56px 0;display:flex;flex-direction:column;gap:40px;">
+  <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:54px;letter-spacing:-.03em;line-height:1;margin:0;max-width:700px;">{{ section.settings.heading }}</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;">
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }} style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid #16150F;">
+        <div style="font-size:24px;letter-spacing:-.024em;line-height:1.15;">{{ block.settings.question }}</div>
+        <div style="font-size:17.5px;line-height:1.5;color:#55544C;">{{ block.settings.answer }}</div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kernel FAQ",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The four questions we get." }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question" },
+      { "type": "textarea", "id": "answer", "label": "Answer" }
+    ]}
+  ],
+  "presets": [{ "name": "Kernel FAQ", "blocks": [
+    { "type": "question", "settings": {
+      "question": "Why is it more expensive than supermarket granola?",
+      "answer": "Because almonds, pecans and hemp cost more than glucose syrup and soy isolate. There is no way to hit this ingredient list at a supermarket price."
+    }},
+    { "type": "question", "settings": {
+      "question": "Where does the protein come from?",
+      "answer": "Nuts and seeds. No soy or pea isolate, no whey powder, no protein crispies."
+    }},
+    { "type": "question", "settings": {
+      "question": "Is it sweet?",
+      "answer": "Raw honey, and only raw honey. No syrups, no juice concentrate, no erythritol or steviol glycosides."
+    }},
+    { "type": "question", "settings": {
+      "question": "Can I cancel the subscription?",
+      "answer": "From your account, in two clicks, with no phone call and no retention offer."
+    }}
+  ]}]
+}
+{% endschema %}

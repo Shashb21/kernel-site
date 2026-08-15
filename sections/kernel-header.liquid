@@ -1,0 +1,72 @@
+{%- comment -%} Kernel header: sticky, condenses past 220px scroll, skipped under prefers-reduced-motion {%- endcomment -%}
+<header id="KernelHeader-{{ section.id }}" class="kernel-header-{{ section.id }}" style="position:sticky;top:0;z-index:40;background:rgba(247,244,236,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);padding:20px 56px;display:flex;align-items:center;justify-content:space-between;gap:40px;border-bottom:1px solid rgba(22,21,15,.12);box-shadow:0 0 0 rgba(22,21,15,0);transition:padding 240ms cubic-bezier(.2,.7,.3,1),box-shadow 240ms ease;">
+  <a href="{{ routes.root_url }}" style="font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;letter-spacing:-.015em;line-height:1;color:#16150F;text-decoration:none;transition:font-size 240ms cubic-bezier(.2,.7,.3,1);">
+    {{ section.settings.wordmark | default: 'Kernel' }}<span style="color:#1E5A3C;">.</span>
+  </a>
+
+  <nav style="display:flex;align-items:center;gap:34px;">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'link' -%}
+        <a {{ block.shopify_attributes }} href="{{ block.settings.link }}" style="font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#16150F;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent;transition:color 160ms ease,border-color 160ms ease;">
+          {{ block.settings.label }}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+
+  <div style="display:flex;align-items:center;gap:16px;">
+    <a href="{{ routes.cart_url }}" style="font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#16150F;text-decoration:none;transition:color 160ms ease;">
+      {{ section.settings.cart_label | default: 'Cart' }}{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}
+    </a>
+    {%- if section.settings.shop_label != blank -%}
+      <a href="{{ section.settings.shop_link | default: routes.all_products_collection_url }}" style="padding:13px 24px;border-radius:999px;background:#16150F;color:#F7F4EC;font-size:13px;text-decoration:none;transition:background 180ms ease,transform 180ms cubic-bezier(.2,.7,.3,1);">
+        {{ section.settings.shop_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</header>
+
+<style>
+  .kernel-header-{{ section.id }} nav a:hover { color: #1E5A3C; border-bottom-color: #1E5A3C; }
+  .kernel-header-{{ section.id }}[data-condensed="true"] { padding: 11px 56px; box-shadow: 0 10px 26px rgba(22,21,15,.10); }
+  .kernel-header-{{ section.id }}[data-condensed="true"] a[href="{{ routes.root_url }}"] { font-size: 26px; }
+</style>
+
+{%- comment -%} Condense is a progressive enhancement; header renders correctly at full size with no JS and is skipped entirely under prefers-reduced-motion, per the accessibility requirement. {%- endcomment -%}
+<script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var header = document.getElementById('KernelHeader-{{ section.id }}');
+  if (!header) return;
+  var onScroll = function () {
+    header.setAttribute('data-condensed', window.scrollY > 220 ? 'true' : 'false');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Kernel header",
+  "settings": [
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "Kernel" },
+    { "type": "text", "id": "cart_label", "label": "Cart label", "default": "Cart" },
+    { "type": "text", "id": "shop_label", "label": "Button label", "default": "Shop granola" },
+    { "type": "url", "id": "shop_link", "label": "Button link" }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    { "type": "link", "name": "Nav link", "settings": [
+      { "type": "text", "id": "label", "label": "Label" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ]}
+  ],
+  "presets": [{ "name": "Kernel header", "blocks": [
+    { "type": "link", "settings": { "label": "Shop" } },
+    { "type": "link", "settings": { "label": "Why real food" } },
+    { "type": "link", "settings": { "label": "About" } },
+    { "type": "link", "settings": { "label": "Journal" } }
+  ]}]
+}
+{% endschema %}
