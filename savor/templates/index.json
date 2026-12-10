@@ -23,7 +23,7 @@
         "padding-block-end": 56
       },
       "blocks": {
-        "group_007": {
+        "group_005": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -52,7 +52,7 @@
             "text_002": {
               "type": "text",
               "settings": {
-                "text": "<h1>Real food for early starts.</h1>",
+                "text": "<h1>Built for the 6am session.</h1>",
                 "type_preset": "h1",
                 "width": "100%",
                 "max_width": "narrow",
@@ -62,66 +62,33 @@
             "text_003": {
               "type": "text",
               "settings": {
-                "text": "<p>A high-protein granola made from ten ingredients that grew. Nothing extracted, nothing added back.</p>",
+                "text": "<p>High-protein granola from ten whole ingredients. For the gym before work, the desk after, and the hill at the weekend.</p>",
                 "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "narrow",
                 "alignment": "left"
               }
             },
-            "group_006": {
-              "type": "group",
+            "button_004": {
+              "type": "button",
               "settings": {
-                "content_direction": "row",
-                "gap": 12,
-                "width": "fit-content",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "padding-block-start": 8
-              },
-              "blocks": {
-                "button_004": {
-                  "type": "button",
-                  "settings": {
-                    "label": "Join the waitlist",
-                    "link": "/products/daily-blend-granola",
-                    "style_class": "button",
-                    "width": "fit-content"
-                  }
-                },
-                "button_005": {
-                  "type": "button",
-                  "settings": {
-                    "label": "Why real food",
-                    "link": "/pages/why-real-food",
-                    "style_class": "button-secondary",
-                    "width": "fit-content"
-                  }
-                }
-              },
-              "block_order": [
-                "button_004",
-                "button_005"
-              ]
+                "label": "Join the waitlist",
+                "link": "/products/daily-blend-granola",
+                "style_class": "button",
+                "width": "fit-content"
+              }
             }
           },
           "block_order": [
             "text_001",
             "text_002",
             "text_003",
-            "group_006"
+            "button_004"
           ]
         }
       },
       "block_order": [
-        "group_007"
+        "group_005"
       ]
     },
     "kernel_product_spotlight": {
@@ -133,12 +100,12 @@
         "vertical_alignment": "center",
         "gap": 64,
         "section_width": "page-width",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-3",
         "padding-block-start": 96,
         "padding-block-end": 96
       },
       "blocks": {
-        "group_009": {
+        "group_007": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -153,7 +120,7 @@
             "custom_width": 50
           },
           "blocks": {
-            "image_008": {
+            "image_006": {
               "type": "image",
               "settings": {
                 "image": "shopify://shop_images/kernel-daily-blend-placeholder.jpg",
@@ -165,10 +132,10 @@
             }
           },
           "block_order": [
-            "image_008"
+            "image_006"
           ]
         },
-        "group_030": {
+        "group_028": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -184,7 +151,7 @@
             "padding-block-end": 8
           },
           "blocks": {
-            "text_010": {
+            "text_008": {
               "type": "text",
               "settings": {
                 "text": "<p>Coming soon · 350g</p>",
@@ -194,7 +161,7 @@
                 "alignment": "left"
               }
             },
-            "text_011": {
+            "text_009": {
               "type": "text",
               "settings": {
                 "text": "<h2>Daily Blend Granola</h2>",
@@ -204,7 +171,7 @@
                 "alignment": "left"
               }
             },
-            "text_012": {
+            "text_010": {
               "type": "text",
               "settings": {
                 "text": "<p>High-protein granola built from ten whole ingredients: oats, nuts, seeds, raw honey and real vanilla. The protein comes from the food itself, so the fibre stays in too.</p>",
@@ -214,7 +181,7 @@
                 "alignment": "left"
               }
             },
-            "group_027": {
+            "group_025": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -230,7 +197,7 @@
                 "border_opacity": 20
               },
               "blocks": {
-                "group_019": {
+                "group_017": {
                   "type": "group",
                   "settings": {
                     "content_direction": "row",
@@ -247,7 +214,7 @@
                     "vertical_alignment": "flex-start"
                   },
                   "blocks": {
-                    "group_015": {
+                    "group_013": {
                       "type": "group",
                       "settings": {
                         "content_direction": "column",
@@ -265,13 +232,13 @@
                         "padding-inline-end": 20
                       },
                       "blocks": {
-                        "text_013": {
+                        "text_011": {
                           "type": "text",
                           "settings": {
                             "text": "<p>High</p>",
                             "type_preset": "custom",
                             "font": "var(--font-heading--family)",
-                            "font_size": "2.5rem",
+                            "font_size": "3rem",
                             "line_height": "tight",
                             "letter_spacing": "tight",
                             "case": "none",
@@ -281,7 +248,7 @@
                             "alignment": "left"
                           }
                         },
-                        "text_014": {
+                        "text_012": {
                           "type": "text",
                           "settings": {
                             "text": "<p>Protein</p>",
@@ -293,11 +260,11 @@
                         }
                       },
                       "block_order": [
-                        "text_013",
-                        "text_014"
+                        "text_011",
+                        "text_012"
                       ]
                     },
-                    "group_018": {
+                    "group_016": {
                       "type": "group",
                       "settings": {
                         "content_direction": "column",
@@ -315,13 +282,13 @@
                         "padding-inline-end": 20
                       },
                       "blocks": {
-                        "text_016": {
+                        "text_014": {
                           "type": "text",
                           "settings": {
                             "text": "<p>High</p>",
                             "type_preset": "custom",
                             "font": "var(--font-heading--family)",
-                            "font_size": "2.5rem",
+                            "font_size": "3rem",
                             "line_height": "tight",
                             "letter_spacing": "tight",
                             "case": "none",
@@ -331,7 +298,7 @@
                             "alignment": "left"
                           }
                         },
-                        "text_017": {
+                        "text_015": {
                           "type": "text",
                           "settings": {
                             "text": "<p>Fibre</p>",
@@ -343,17 +310,17 @@
                         }
                       },
                       "block_order": [
-                        "text_016",
-                        "text_017"
+                        "text_014",
+                        "text_015"
                       ]
                     }
                   },
                   "block_order": [
-                    "group_015",
-                    "group_018"
+                    "group_013",
+                    "group_016"
                   ]
                 },
-                "group_026": {
+                "group_024": {
                   "type": "group",
                   "settings": {
                     "content_direction": "row",
@@ -370,7 +337,7 @@
                     "vertical_alignment": "flex-start"
                   },
                   "blocks": {
-                    "group_022": {
+                    "group_020": {
                       "type": "group",
                       "settings": {
                         "content_direction": "column",
@@ -388,13 +355,13 @@
                         "padding-inline-end": 20
                       },
                       "blocks": {
-                        "text_020": {
+                        "text_018": {
                           "type": "text",
                           "settings": {
                             "text": "<p>10</p>",
                             "type_preset": "custom",
                             "font": "var(--font-heading--family)",
-                            "font_size": "2.5rem",
+                            "font_size": "3rem",
                             "line_height": "tight",
                             "letter_spacing": "tight",
                             "case": "none",
@@ -404,7 +371,7 @@
                             "alignment": "left"
                           }
                         },
-                        "text_021": {
+                        "text_019": {
                           "type": "text",
                           "settings": {
                             "text": "<p>Ingredients</p>",
@@ -416,11 +383,11 @@
                         }
                       },
                       "block_order": [
-                        "text_020",
-                        "text_021"
+                        "text_018",
+                        "text_019"
                       ]
                     },
-                    "group_025": {
+                    "group_023": {
                       "type": "group",
                       "settings": {
                         "content_direction": "column",
@@ -438,13 +405,13 @@
                         "padding-inline-end": 20
                       },
                       "blocks": {
-                        "text_023": {
+                        "text_021": {
                           "type": "text",
                           "settings": {
                             "text": "<p>0</p>",
                             "type_preset": "custom",
                             "font": "var(--font-heading--family)",
-                            "font_size": "2.5rem",
+                            "font_size": "3rem",
                             "line_height": "tight",
                             "letter_spacing": "tight",
                             "case": "none",
@@ -454,7 +421,7 @@
                             "alignment": "left"
                           }
                         },
-                        "text_024": {
+                        "text_022": {
                           "type": "text",
                           "settings": {
                             "text": "<p>Additives</p>",
@@ -466,23 +433,23 @@
                         }
                       },
                       "block_order": [
-                        "text_023",
-                        "text_024"
+                        "text_021",
+                        "text_022"
                       ]
                     }
                   },
                   "block_order": [
-                    "group_022",
-                    "group_025"
+                    "group_020",
+                    "group_023"
                   ]
                 }
               },
               "block_order": [
-                "group_019",
-                "group_026"
+                "group_017",
+                "group_024"
               ]
             },
-            "email-signup_028": {
+            "email-signup_026": {
               "type": "email-signup",
               "settings": {
                 "width": "fill",
@@ -501,7 +468,7 @@
                 "padding-block-start": 8
               }
             },
-            "text_029": {
+            "text_027": {
               "type": "text",
               "settings": {
                 "text": "<p>One email at launch. Nothing else.</p>",
@@ -513,18 +480,18 @@
             }
           },
           "block_order": [
+            "text_008",
+            "text_009",
             "text_010",
-            "text_011",
-            "text_012",
-            "group_027",
-            "email-signup_028",
-            "text_029"
+            "group_025",
+            "email-signup_026",
+            "text_027"
           ]
         }
       },
       "block_order": [
-        "group_009",
-        "group_030"
+        "group_007",
+        "group_028"
       ]
     },
     "kernel_numbers": {
@@ -533,12 +500,12 @@
         "content_direction": "column",
         "gap": 56,
         "section_width": "page-width",
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-2",
         "padding-block-start": 100,
         "padding-block-end": 100
       },
       "blocks": {
-        "text_031": {
+        "text_029": {
           "type": "text",
           "settings": {
             "text": "<h2>Turn the bag over.</h2>",
@@ -548,7 +515,7 @@
             "alignment": "left"
           }
         },
-        "group_041": {
+        "group_039": {
           "type": "group",
           "settings": {
             "content_direction": "row",
@@ -565,7 +532,7 @@
             "vertical_alignment": "flex-start"
           },
           "blocks": {
-            "group_034": {
+            "group_032": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -579,13 +546,13 @@
                 "vertical_alignment_flex_direction_column": "center"
               },
               "blocks": {
-                "text_032": {
+                "text_030": {
                   "type": "text",
                   "settings": {
                     "text": "<p>10</p>",
                     "type_preset": "custom",
                     "font": "var(--font-heading--family)",
-                    "font_size": "9.5rem",
+                    "font_size": "11.5rem",
                     "line_height": "tight",
                     "letter_spacing": "tight",
                     "case": "none",
@@ -595,7 +562,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_033": {
+                "text_031": {
                   "type": "text",
                   "settings": {
                     "text": "<p>ingredients, every one of them grown</p>",
@@ -607,11 +574,11 @@
                 }
               },
               "block_order": [
-                "text_032",
-                "text_033"
+                "text_030",
+                "text_031"
               ]
             },
-            "group_037": {
+            "group_035": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -625,13 +592,13 @@
                 "vertical_alignment_flex_direction_column": "center"
               },
               "blocks": {
-                "text_035": {
+                "text_033": {
                   "type": "text",
                   "settings": {
                     "text": "<p>0</p>",
                     "type_preset": "custom",
                     "font": "var(--font-heading--family)",
-                    "font_size": "9.5rem",
+                    "font_size": "11.5rem",
                     "line_height": "tight",
                     "letter_spacing": "tight",
                     "case": "none",
@@ -641,7 +608,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_036": {
+                "text_034": {
                   "type": "text",
                   "settings": {
                     "text": "<p>isolates, syrups or flavourings</p>",
@@ -653,11 +620,11 @@
                 }
               },
               "block_order": [
-                "text_035",
-                "text_036"
+                "text_033",
+                "text_034"
               ]
             },
-            "group_040": {
+            "group_038": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -671,13 +638,13 @@
                 "vertical_alignment_flex_direction_column": "center"
               },
               "blocks": {
-                "text_038": {
+                "text_036": {
                   "type": "text",
                   "settings": {
                     "text": "<p>1</p>",
                     "type_preset": "custom",
                     "font": "var(--font-heading--family)",
-                    "font_size": "9.5rem",
+                    "font_size": "11.5rem",
                     "line_height": "tight",
                     "letter_spacing": "tight",
                     "case": "none",
@@ -687,7 +654,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_039": {
+                "text_037": {
                   "type": "text",
                   "settings": {
                     "text": "<p>sweetener, and it's raw honey</p>",
@@ -699,18 +666,18 @@
                 }
               },
               "block_order": [
-                "text_038",
-                "text_039"
+                "text_036",
+                "text_037"
               ]
             }
           },
           "block_order": [
-            "group_034",
-            "group_037",
-            "group_040"
+            "group_032",
+            "group_035",
+            "group_038"
           ]
         },
-        "text_042": {
+        "text_040": {
           "type": "text",
           "settings": {
             "text": "<p>That's the whole label. No small print, no eleventh line hiding in a bracket.</p>",
@@ -722,9 +689,9 @@
         }
       },
       "block_order": [
-        "text_031",
-        "group_041",
-        "text_042"
+        "text_029",
+        "group_039",
+        "text_040"
       ]
     },
     "kernel_ingredients": {
@@ -736,12 +703,12 @@
         "vertical_alignment": "flex-start",
         "gap": 64,
         "section_width": "page-width",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "padding-block-start": 96,
         "padding-block-end": 96
       },
       "blocks": {
-        "group_087": {
+        "group_085": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -756,7 +723,7 @@
             "custom_width": 42
           },
           "blocks": {
-            "image_086": {
+            "image_084": {
               "type": "image",
               "settings": {
                 "image": "shopify://shop_images/kernel-granola-jar-linen.jpg",
@@ -767,10 +734,10 @@
             }
           },
           "block_order": [
-            "image_086"
+            "image_084"
           ]
         },
-        "group_088": {
+        "group_086": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -784,7 +751,7 @@
             "vertical_alignment_flex_direction_column": "center"
           },
           "blocks": {
-            "text_043": {
+            "text_041": {
               "type": "text",
               "settings": {
                 "text": "<h2>Everything in it grew.</h2>",
@@ -795,7 +762,7 @@
                 "padding-block-end": 12
               }
             },
-            "text_044": {
+            "text_042": {
               "type": "text",
               "settings": {
                 "text": "<p>Ten ingredients, heaviest first. If it didn't grow somewhere, it isn't in the bag.</p>",
@@ -806,11 +773,11 @@
                 "padding-block-end": 24
               }
             },
-            "divider_045": {
+            "divider_043": {
               "type": "_divider",
               "settings": {}
             },
-            "group_048": {
+            "group_046": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -829,7 +796,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_046": {
+                "text_044": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Wholegrain oats</p>",
@@ -839,7 +806,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_047": {
+                "text_045": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Beta-glucan fibre</p>",
@@ -851,15 +818,15 @@
                 }
               },
               "block_order": [
-                "text_046",
-                "text_047"
+                "text_044",
+                "text_045"
               ]
             },
-            "divider_049": {
+            "divider_047": {
               "type": "_divider",
               "settings": {}
             },
-            "group_052": {
+            "group_050": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -878,7 +845,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_050": {
+                "text_048": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Almonds</p>",
@@ -888,7 +855,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_051": {
+                "text_049": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Protein, vitamin E</p>",
@@ -900,15 +867,15 @@
                 }
               },
               "block_order": [
-                "text_050",
-                "text_051"
+                "text_048",
+                "text_049"
               ]
             },
-            "divider_053": {
+            "divider_051": {
               "type": "_divider",
               "settings": {}
             },
-            "group_056": {
+            "group_054": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -927,7 +894,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_054": {
+                "text_052": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Pumpkin seeds</p>",
@@ -937,7 +904,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_055": {
+                "text_053": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Zinc, magnesium</p>",
@@ -949,15 +916,15 @@
                 }
               },
               "block_order": [
-                "text_054",
-                "text_055"
+                "text_052",
+                "text_053"
               ]
             },
-            "divider_057": {
+            "divider_055": {
               "type": "_divider",
               "settings": {}
             },
-            "group_060": {
+            "group_058": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -976,7 +943,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_058": {
+                "text_056": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Pecans</p>",
@@ -986,7 +953,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_059": {
+                "text_057": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Good fats, crunch</p>",
@@ -998,15 +965,15 @@
                 }
               },
               "block_order": [
-                "text_058",
-                "text_059"
+                "text_056",
+                "text_057"
               ]
             },
-            "divider_061": {
+            "divider_059": {
               "type": "_divider",
               "settings": {}
             },
-            "group_064": {
+            "group_062": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -1025,7 +992,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_062": {
+                "text_060": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Almond butter</p>",
@@ -1035,7 +1002,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_063": {
+                "text_061": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Binds the clusters</p>",
@@ -1047,15 +1014,15 @@
                 }
               },
               "block_order": [
-                "text_062",
-                "text_063"
+                "text_060",
+                "text_061"
               ]
             },
-            "divider_065": {
+            "divider_063": {
               "type": "_divider",
               "settings": {}
             },
-            "group_068": {
+            "group_066": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -1074,7 +1041,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_066": {
+                "text_064": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Raw honey</p>",
@@ -1084,7 +1051,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_067": {
+                "text_065": {
                   "type": "text",
                   "settings": {
                     "text": "<p>The only sweetener</p>",
@@ -1096,15 +1063,15 @@
                 }
               },
               "block_order": [
-                "text_066",
-                "text_067"
+                "text_064",
+                "text_065"
               ]
             },
-            "divider_069": {
+            "divider_067": {
               "type": "_divider",
               "settings": {}
             },
-            "group_072": {
+            "group_070": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -1123,7 +1090,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_070": {
+                "text_068": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Hemp seeds</p>",
@@ -1133,7 +1100,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_071": {
+                "text_069": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Complete protein</p>",
@@ -1145,15 +1112,15 @@
                 }
               },
               "block_order": [
-                "text_070",
-                "text_071"
+                "text_068",
+                "text_069"
               ]
             },
-            "divider_073": {
+            "divider_071": {
               "type": "_divider",
               "settings": {}
             },
-            "group_076": {
+            "group_074": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -1172,7 +1139,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_074": {
+                "text_072": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Chia seeds</p>",
@@ -1182,7 +1149,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_075": {
+                "text_073": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Fibre, omega-3</p>",
@@ -1194,15 +1161,15 @@
                 }
               },
               "block_order": [
-                "text_074",
-                "text_075"
+                "text_072",
+                "text_073"
               ]
             },
-            "divider_077": {
+            "divider_075": {
               "type": "_divider",
               "settings": {}
             },
-            "group_080": {
+            "group_078": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -1221,7 +1188,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_078": {
+                "text_076": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Coconut oil</p>",
@@ -1231,7 +1198,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_079": {
+                "text_077": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Cold-pressed</p>",
@@ -1243,15 +1210,15 @@
                 }
               },
               "block_order": [
-                "text_078",
-                "text_079"
+                "text_076",
+                "text_077"
               ]
             },
-            "divider_081": {
+            "divider_079": {
               "type": "_divider",
               "settings": {}
             },
-            "group_084": {
+            "group_082": {
               "type": "group",
               "settings": {
                 "content_direction": "row",
@@ -1270,7 +1237,7 @@
                 "padding-block-end": 14
               },
               "blocks": {
-                "text_082": {
+                "text_080": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Real vanilla</p>",
@@ -1280,7 +1247,7 @@
                     "alignment": "left"
                   }
                 },
-                "text_083": {
+                "text_081": {
                   "type": "text",
                   "settings": {
                     "text": "<p>The pod, not vanillin</p>",
@@ -1292,45 +1259,45 @@
                 }
               },
               "block_order": [
-                "text_082",
-                "text_083"
+                "text_080",
+                "text_081"
               ]
             },
-            "divider_085": {
+            "divider_083": {
               "type": "_divider",
               "settings": {}
             }
           },
           "block_order": [
-            "text_043",
-            "text_044",
-            "divider_045",
-            "group_048",
-            "divider_049",
-            "group_052",
-            "divider_053",
-            "group_056",
-            "divider_057",
-            "group_060",
-            "divider_061",
-            "group_064",
-            "divider_065",
-            "group_068",
-            "divider_069",
-            "group_072",
-            "divider_073",
-            "group_076",
-            "divider_077",
-            "group_080",
-            "divider_081",
-            "group_084",
-            "divider_085"
+            "text_041",
+            "text_042",
+            "divider_043",
+            "group_046",
+            "divider_047",
+            "group_050",
+            "divider_051",
+            "group_054",
+            "divider_055",
+            "group_058",
+            "divider_059",
+            "group_062",
+            "divider_063",
+            "group_066",
+            "divider_067",
+            "group_070",
+            "divider_071",
+            "group_074",
+            "divider_075",
+            "group_078",
+            "divider_079",
+            "group_082",
+            "divider_083"
           ]
         }
       },
       "block_order": [
-        "group_087",
-        "group_088"
+        "group_085",
+        "group_086"
       ]
     },
     "kernel_day": {
@@ -1339,12 +1306,12 @@
         "content_direction": "column",
         "gap": 40,
         "section_width": "page-width",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-4",
         "padding-block-start": 96,
         "padding-block-end": 96
       },
       "blocks": {
-        "group_091": {
+        "group_089": {
           "type": "group",
           "settings": {
             "content_direction": "row",
@@ -1361,20 +1328,20 @@
             "vertical_alignment": "flex-end"
           },
           "blocks": {
-            "text_089": {
+            "text_087": {
               "type": "text",
               "settings": {
-                "text": "<h2>Built for the whole day.</h2>",
+                "text": "<h2>Train. Work. Go again.</h2>",
                 "type_preset": "h2",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left"
               }
             },
-            "text_090": {
+            "text_088": {
               "type": "text",
               "settings": {
-                "text": "<p>From the first alarm to the last mile home.</p>",
+                "text": "<p>For people who fit the session in around everything else.</p>",
                 "type_preset": "paragraph",
                 "width": "fit-content",
                 "max_width": "normal",
@@ -1383,11 +1350,11 @@
             }
           },
           "block_order": [
-            "text_089",
-            "text_090"
+            "text_087",
+            "text_088"
           ]
         },
-        "group_112": {
+        "group_110": {
           "type": "group",
           "settings": {
             "content_direction": "row",
@@ -1404,7 +1371,7 @@
             "vertical_alignment": "flex-start"
           },
           "blocks": {
-            "group_096": {
+            "group_094": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -1418,40 +1385,40 @@
                 "vertical_alignment_flex_direction_column": "flex-start"
               },
               "blocks": {
-                "image_092": {
+                "image_090": {
                   "type": "image",
                   "settings": {
-                    "image": "shopify://shop_images/kernel-first-light.jpg",
+                    "image": "shopify://shop_images/kernel-train-assault-bike.jpg",
                     "image_ratio": "portrait",
                     "width": "fill",
                     "height": "fit"
+                  }
+                },
+                "text_091": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>05:45</p>",
+                    "type_preset": "h6",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "padding-block-start": 8
+                  }
+                },
+                "text_092": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Train</h3>",
+                    "type_preset": "h4",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
                   }
                 },
                 "text_093": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>05:40</p>",
-                    "type_preset": "h6",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "padding-block-start": 8
-                  }
-                },
-                "text_094": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>First light</h3>",
-                    "type_preset": "h4",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_095": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Kettle on, boots by the door. Breakfast you don't have to think about.</p>",
+                    "text": "<p>Assault bike before the inbox. Breakfast is already sorted.</p>",
                     "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "normal",
@@ -1460,13 +1427,13 @@
                 }
               },
               "block_order": [
-                "image_092",
-                "text_093",
-                "text_094",
-                "text_095"
+                "image_090",
+                "text_091",
+                "text_092",
+                "text_093"
               ]
             },
-            "group_101": {
+            "group_099": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -1480,40 +1447,40 @@
                 "vertical_alignment_flex_direction_column": "flex-start"
               },
               "blocks": {
-                "image_097": {
+                "image_095": {
                   "type": "image",
                   "settings": {
-                    "image": "shopify://shop_images/kernel-bowl-in-hands.jpg",
+                    "image": "shopify://shop_images/kernel-bowl-and-tea.jpg",
                     "image_ratio": "portrait",
                     "width": "fill",
                     "height": "fit"
+                  }
+                },
+                "text_096": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>08:30</p>",
+                    "type_preset": "h6",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "padding-block-start": 8
+                  }
+                },
+                "text_097": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Desk</h3>",
+                    "type_preset": "h4",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
                   }
                 },
                 "text_098": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>06:15</p>",
-                    "type_preset": "h6",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "padding-block-start": 8
-                  }
-                },
-                "text_099": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>Fuel</h3>",
-                    "type_preset": "h4",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_100": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Protein and fibre from oats, nuts and seeds. A bowl that lasts until lunch.</p>",
+                    "text": "<p>A bowl at your desk that holds you until lunch. Protein and fibre from oats, nuts and seeds.</p>",
                     "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "normal",
@@ -1522,13 +1489,13 @@
                 }
               },
               "block_order": [
-                "image_097",
-                "text_098",
-                "text_099",
-                "text_100"
+                "image_095",
+                "text_096",
+                "text_097",
+                "text_098"
               ]
             },
-            "group_106": {
+            "group_104": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -1542,40 +1509,40 @@
                 "vertical_alignment_flex_direction_column": "flex-start"
               },
               "blocks": {
-                "image_102": {
+                "image_100": {
                   "type": "image",
                   "settings": {
-                    "image": "shopify://shop_images/kernel-mountain-road.jpg",
+                    "image": "shopify://shop_images/kernel-lift-barbell.jpg",
                     "image_ratio": "portrait",
                     "width": "fill",
                     "height": "fit"
+                  }
+                },
+                "text_101": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>18:30</p>",
+                    "type_preset": "h6",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "padding-block-start": 8
+                  }
+                },
+                "text_102": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Lift</h3>",
+                    "type_preset": "h4",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left"
                   }
                 },
                 "text_103": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>09:30</p>",
-                    "type_preset": "h6",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "padding-block-start": 8
-                  }
-                },
-                "text_104": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<h3>Out there</h3>",
-                    "type_preset": "h4",
-                    "width": "100%",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_105": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>A handful from the bag at the halfway point. No wrapper, no sugar crash.</p>",
+                    "text": "<p>Evening session. A handful from the bag on the way in, no sugar crash.</p>",
                     "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "normal",
@@ -1584,13 +1551,13 @@
                 }
               },
               "block_order": [
-                "image_102",
-                "text_103",
-                "text_104",
-                "text_105"
+                "image_100",
+                "text_101",
+                "text_102",
+                "text_103"
               ]
             },
-            "group_111": {
+            "group_109": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -1604,19 +1571,19 @@
                 "vertical_alignment_flex_direction_column": "flex-start"
               },
               "blocks": {
-                "image_107": {
+                "image_105": {
                   "type": "image",
                   "settings": {
-                    "image": "shopify://shop_images/kernel-recovery-stretch.jpg",
+                    "image": "shopify://shop_images/kernel-summit-snow-run.jpg",
                     "image_ratio": "portrait",
                     "width": "fill",
                     "height": "fit"
                   }
                 },
-                "text_108": {
+                "text_106": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>18:20</p>",
+                    "text": "<p>Saturday</p>",
                     "type_preset": "h6",
                     "width": "100%",
                     "max_width": "normal",
@@ -1624,20 +1591,20 @@
                     "padding-block-start": 8
                   }
                 },
-                "text_109": {
+                "text_107": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>Recover</h3>",
+                    "text": "<h3>Summit</h3>",
                     "type_preset": "h4",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left"
                   }
                 },
-                "text_110": {
+                "text_108": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Over yoghurt after the long one. Real food, back in.</p>",
+                    "text": "<p>Long day on the hill or race day at Hyrox. Real food in the pack.</p>",
                     "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "normal",
@@ -1646,24 +1613,24 @@
                 }
               },
               "block_order": [
-                "image_107",
-                "text_108",
-                "text_109",
-                "text_110"
+                "image_105",
+                "text_106",
+                "text_107",
+                "text_108"
               ]
             }
           },
           "block_order": [
-            "group_096",
-            "group_101",
-            "group_106",
-            "group_111"
+            "group_094",
+            "group_099",
+            "group_104",
+            "group_109"
           ]
         }
       },
       "block_order": [
-        "group_091",
-        "group_112"
+        "group_089",
+        "group_110"
       ]
     },
     "kernel_manifesto": {
@@ -1686,7 +1653,7 @@
         "padding-block-end": 96
       },
       "blocks": {
-        "text_113": {
+        "text_111": {
           "type": "text",
           "settings": {
             "text": "<h2>Nothing extracted.<br>Nothing added back.</h2>",
@@ -1696,7 +1663,7 @@
             "alignment": "center"
           }
         },
-        "text_114": {
+        "text_112": {
           "type": "text",
           "settings": {
             "text": "<p>Most protein cereals break food down into powders and build it back up. We start with whole nuts, seeds and oats, and stop there.</p>",
@@ -1706,20 +1673,20 @@
             "alignment": "center"
           }
         },
-        "button_115": {
+        "button_113": {
           "type": "button",
           "settings": {
-            "label": "Why real food",
-            "link": "/pages/why-real-food",
-            "style_class": "button-secondary",
+            "label": "Join the waitlist",
+            "link": "/products/daily-blend-granola",
+            "style_class": "button",
             "width": "fit-content"
           }
         }
       },
       "block_order": [
-        "text_113",
-        "text_114",
-        "button_115"
+        "text_111",
+        "text_112",
+        "button_113"
       ]
     },
     "kernel_eat": {
@@ -1736,7 +1703,7 @@
         "padding-block-end": 96
       },
       "blocks": {
-        "group_117": {
+        "group_115": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -1751,10 +1718,10 @@
             "custom_width": 55
           },
           "blocks": {
-            "image_116": {
+            "image_114": {
               "type": "image",
               "settings": {
-                "image": "shopify://shop_images/kernel-bowl-and-tea.jpg",
+                "image": "shopify://shop_images/kernel-granola-table.jpg",
                 "image_ratio": "landscape",
                 "width": "fill",
                 "height": "fit"
@@ -1762,10 +1729,10 @@
             }
           },
           "block_order": [
-            "image_116"
+            "image_114"
           ]
         },
-        "group_128": {
+        "group_126": {
           "type": "group",
           "settings": {
             "content_direction": "column",
@@ -1779,7 +1746,7 @@
             "vertical_alignment_flex_direction_column": "center"
           },
           "blocks": {
-            "text_118": {
+            "text_116": {
               "type": "text",
               "settings": {
                 "text": "<h2>Eat it your way.</h2>",
@@ -1790,7 +1757,7 @@
                 "padding-block-end": 8
               }
             },
-            "group_121": {
+            "group_119": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -1804,20 +1771,20 @@
                 "vertical_alignment_flex_direction_column": "center"
               },
               "blocks": {
-                "text_119": {
+                "text_117": {
                   "type": "text",
                   "settings": {
-                    "text": "<h3>Over yoghurt</h3>",
+                    "text": "<h3>Over Greek yoghurt</h3>",
                     "type_preset": "h4",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left"
                   }
                 },
-                "text_120": {
+                "text_118": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Before a long run, with whatever fruit is in the bowl.</p>",
+                    "text": "<p>Post-session, with whatever fruit is in the fridge.</p>",
                     "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "normal",
@@ -1826,11 +1793,11 @@
                 }
               },
               "block_order": [
-                "text_119",
-                "text_120"
+                "text_117",
+                "text_118"
               ]
             },
-            "group_124": {
+            "group_122": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -1844,7 +1811,7 @@
                 "vertical_alignment_flex_direction_column": "center"
               },
               "blocks": {
-                "text_122": {
+                "text_120": {
                   "type": "text",
                   "settings": {
                     "text": "<h3>By the handful</h3>",
@@ -1854,10 +1821,10 @@
                     "alignment": "left"
                   }
                 },
-                "text_123": {
+                "text_121": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>At the summit, straight from the bag.</p>",
+                    "text": "<p>At the summit, or at your desk at 4pm.</p>",
                     "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "normal",
@@ -1866,11 +1833,11 @@
                 }
               },
               "block_order": [
-                "text_122",
-                "text_123"
+                "text_120",
+                "text_121"
               ]
             },
-            "group_127": {
+            "group_125": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
@@ -1884,7 +1851,7 @@
                 "vertical_alignment_flex_direction_column": "center"
               },
               "blocks": {
-                "text_125": {
+                "text_123": {
                   "type": "text",
                   "settings": {
                     "text": "<h3>With cold milk</h3>",
@@ -1894,10 +1861,10 @@
                     "alignment": "left"
                   }
                 },
-                "text_126": {
+                "text_124": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>The classic, at 6am or 10pm.</p>",
+                    "text": "<p>The classic, before the 6am alarm wins.</p>",
                     "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "normal",
@@ -1906,22 +1873,22 @@
                 }
               },
               "block_order": [
-                "text_125",
-                "text_126"
+                "text_123",
+                "text_124"
               ]
             }
           },
           "block_order": [
-            "text_118",
-            "group_121",
-            "group_124",
-            "group_127"
+            "text_116",
+            "group_119",
+            "group_122",
+            "group_125"
           ]
         }
       },
       "block_order": [
-        "group_117",
-        "group_128"
+        "group_115",
+        "group_126"
       ]
     },
     "kernel_waitlist": {
@@ -1943,7 +1910,7 @@
         "padding-block-end": 100
       },
       "blocks": {
-        "text_129": {
+        "text_127": {
           "type": "text",
           "settings": {
             "text": "<h2>Be first to the bag.</h2>",
@@ -1953,7 +1920,7 @@
             "alignment": "center"
           }
         },
-        "text_130": {
+        "text_128": {
           "type": "text",
           "settings": {
             "text": "<p>Daily Blend Granola launches soon. Leave your email and we'll send one message when it's ready.</p>",
@@ -1963,7 +1930,7 @@
             "alignment": "center"
           }
         },
-        "email-signup_131": {
+        "email-signup_129": {
           "type": "email-signup",
           "settings": {
             "width": "custom",
@@ -1984,9 +1951,9 @@
         }
       },
       "block_order": [
-        "text_129",
-        "text_130",
-        "email-signup_131"
+        "text_127",
+        "text_128",
+        "email-signup_129"
       ]
     }
   },

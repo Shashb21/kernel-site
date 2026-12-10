@@ -2,13 +2,13 @@
 
 ## Brand overview
 
-Kernel makes high-protein granola from ten whole ingredients: oats, nuts, seeds, raw honey and real vanilla. The first product is Daily Blend Granola, 350g, currently in pre-launch (coming soon, waitlist only). The audience is people who train, hike, run and start early, and who read the back of the box. The store should feel like an outdoor brand that happens to make food: calm, technical and honest, with real appetite in the food photography.
+Kernel makes high-protein granola from ten whole ingredients: oats, nuts, seeds, raw honey and real vanilla. The first product is Daily Blend Granola, 350g, currently in pre-launch (coming soon, waitlist only). The audience is men who train: office jobs, but in the gym before work, racing Hyrox, or in the mountains at the weekend. They read the back of the box. The store should sit between a modern supplement brand (AG1, IM8, Puresport, Neutonic) and a whole-food company, with the restraint of The North Face and Arc'teryx: bold colour fields, confident type, honest food.
 
 ## Design thesis
 
 Fuel spec meets trailhead: a quiet, technical canvas where the food and the outdoors do the talking.
 
-Influences, mixed deliberately: Arc'teryx and The North Face for restraint, landscape and spec-sheet clarity; David Protein for blunt, oversized numbers; Puresport for confident lifestyle photography.
+Influences, mixed deliberately: AG1, IM8, Puresport and Neutonic for saturated brand-colour fields and punchy numbers; Arc'teryx and The North Face for restraint, landscape and spec-sheet clarity; a whole-food company for appetite in the photography. Everything stays inside the Kernel brand palette and assets: colour pops through bold, high-contrast use of olive, ink, sand and mist, never through added colours.
 
 ## Colors
 
@@ -24,10 +24,10 @@ All colors live in the theme's color schemes (`config/settings_data.json`). Comp
 
 | Scheme | Ground | Use |
 | --- | --- | --- |
-| `scheme-1` | Mist | Default page, product page |
-| `scheme-2` | Sand | Alternating sections, food stories |
-| `scheme-3` | Olive | Closing calls to action, sale/coming-soon badges |
-| `scheme-4` | Ink | Numbers band, footer, sold-out badges |
+| `scheme-1` | Mist | Default page, product page, ingredient ledger; olive primary buttons |
+| `scheme-2` | Sand | Big numbers (olive on sand), food stories |
+| `scheme-3` | Olive, mist headings | Product spotlight, closing waitlist, coming-soon badges |
+| `scheme-4` | Ink | Training day strip, footer, sold-out badges |
 | `scheme-5` | White | Product cards, popovers, quick add |
 | `scheme-6` | Transparent, mist text | Over dark photography (hero, manifesto band) |
 | `scheme-7` | Transparent, ink text | Over light photography |
@@ -43,7 +43,7 @@ Adjacent sections never share a ground. Text contrast is at least 4.5:1 in every
 | Body | Neue Haas Unica 400, 16px | `type_body_font` |
 | Accent (h6 labels, buttons, badges, prices while coming soon) | IBM Plex Mono 400, uppercase, loose tracking | `type_accent_font` |
 
-Scale: h1 88, h2 56, h3 40, h4 20, h5 16, h6 12 (mono caps). Big stat numbers use custom text at 9.5rem in the display serif. No italics, no bold display weights: hierarchy comes from size, color and the serif/mono contrast. Serif falls back to serif, mono to monospace.
+Scale: h1 120, h2 56, h3 40, h4 20, h5 16, h6 12 (mono caps). Big stat numbers use custom text at 11.5rem in the display serif. No italics, no bold display weights: hierarchy comes from size, color and the serif/mono contrast. Serif falls back to serif, mono to monospace.
 
 ## Spacing and composition
 
@@ -52,6 +52,7 @@ Scale: h1 88, h2 56, h3 40, h4 20, h5 16, h6 12 (mono caps). Big stat numbers us
 - Corners: square images and cards (0). Buttons, inputs and pills fully rounded, echoing the arc mark.
 - No drop shadows. Separation comes from grounds, 1px hairlines at 20% opacity and dividers.
 - Photography is full-bleed or large: hero full screen, manifesto band large, lifestyle cards portrait 4:5.
+- Photography direction: men training (assault bike, barbell, ropes), mountains and snow, and close food shots on linen. Moody gym light and big landscapes, never studio wellness.
 
 ## Components
 

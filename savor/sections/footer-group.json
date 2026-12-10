@@ -111,7 +111,7 @@
             "vertical_alignment_flex_direction_column": "center"
           },
           "blocks": {
-            "logo_132": {
+            "logo_130": {
               "type": "logo",
               "settings": {
                 "inverse": true,
@@ -119,7 +119,7 @@
                 "pixel_height": 32
               }
             },
-            "text_133": {
+            "text_131": {
               "type": "text",
               "settings": {
                 "text": "<p>High-protein granola made from ten real ingredients. Nothing extracted, nothing added back.</p>",
@@ -131,8 +131,8 @@
             }
           },
           "block_order": [
-            "logo_132",
-            "text_133"
+            "logo_130",
+            "text_131"
           ]
         }
       },
