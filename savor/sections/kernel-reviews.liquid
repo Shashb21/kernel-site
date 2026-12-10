@@ -1,0 +1,364 @@
+{% comment %}
+  Section contract.
+  Reviews carousel: optional star rating summary and heading, then a swipeable
+  row mixing written review cards and photo cards. Review cards close with the
+  product they're for and a shop button. Add real customer reviews as blocks;
+  the rating summary only shows when a rating is entered.
+  @example
+  <!-- templates/index.json: { "type": "kernel-reviews", "settings": { "product": "daily-blend-granola" } } -->
+{% endcomment %}
+
+{%- liquid
+  assign product = section.settings.product
+  assign rating = section.settings.rating_value | plus: 0
+-%}
+
+{%- capture kernel_star -%}<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.2l2.06 4.4 4.74.56-3.5 3.26.93 4.7L8 11.77l-4.23 2.35.93-4.7L1.2 6.16l4.74-.56z" fill="currentColor"/></svg>{%- endcapture -%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-reviews"
+  style="--kr-pad-start: {{ section.settings['padding-block-start'] }}px; --kr-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-reviews__header">
+    {%- if rating > 0 -%}
+      <p class="kernel-reviews__summary">
+        <span class="kernel-reviews__stars" aria-hidden="true">{% for i in (1..5) %}{{ kernel_star }}{% endfor %}</span>
+        <strong>{{ section.settings.rating_value | escape }}</strong>
+        {%- if section.settings.rating_count != blank -%}<span class="kernel-reviews__divider" aria-hidden="true">|</span><span>{{ section.settings.rating_count | escape }}</span>{%- endif -%}
+      </p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="kernel-reviews__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="kernel-reviews__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+
+  <ul class="kernel-reviews__track" role="list">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'review' -%}
+          <li class="kernel-reviews__card kernel-reviews__card--review color-{{ section.settings.card_color_scheme }}" {{ block.shopify_attributes }}>
+            <div class="kernel-reviews__card-body">
+              <span class="kernel-reviews__stars" role="img" aria-label="{{ block.settings.stars }} / 5">
+                {%- for i in (1..5) -%}
+                  <span class="kernel-reviews__star{% if i > block.settings.stars %} is-empty{% endif %}">{{ kernel_star }}</span>
+                {%- endfor -%}
+              </span>
+              {%- if block.settings.title != blank -%}
+                <p class="kernel-reviews__title">&ldquo;{{ block.settings.title | escape }}&rdquo;</p>
+              {%- endif -%}
+              <div class="kernel-reviews__quote">{{ block.settings.body }}</div>
+            </div>
+            <div class="kernel-reviews__author">
+              <span class="kernel-reviews__name">{{ block.settings.author | escape }}</span>
+              {%- if block.settings.verified -%}
+                <span class="kernel-reviews__verified">
+                  <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="currentColor"/><path d="M4 7.2l2 2 4-4.2" fill="none" stroke="var(--color-background)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {{ section.settings.verified_label | escape }}
+                </span>
+              {%- endif -%}
+            </div>
+            {%- if product != blank -%}
+              <div class="kernel-reviews__product">
+                {%- if product.featured_media -%}
+                  {{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', class: 'kernel-reviews__product-image' }}
+                {%- endif -%}
+                <span class="kernel-reviews__product-name">
+                  <span>{{ section.settings.review_for_label | escape }}</span>
+                  {{ product.title | escape }}
+                </span>
+                <a class="kernel-reviews__shop" href="{{ product.url }}">{{ section.settings.shop_label | escape }}</a>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- when 'photo' -%}
+          <li class="kernel-reviews__card kernel-reviews__card--photo" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 75vw', widths: '400, 600, 900', class: 'kernel-reviews__photo' }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'kernel-reviews__photo' }}
+            {%- endif -%}
+            {%- if block.settings.handle != blank or block.settings.caption != blank -%}
+              <div class="kernel-reviews__photo-meta">
+                {%- if block.settings.handle != blank -%}<span class="kernel-reviews__handle">{{ block.settings.handle | escape }}</span>{%- endif -%}
+                {%- if block.settings.caption != blank -%}<span class="kernel-reviews__caption">{{ block.settings.caption | escape }}</span>{%- endif -%}
+              </div>
+            {%- endif -%}
+          </li>
+      {%- endcase -%}
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% stylesheet %}
+  .kernel-reviews {
+    padding-block: var(--kr-pad-start, 88px) var(--kr-pad-end, 88px);
+  }
+
+  .kernel-reviews__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-block-end: 36px;
+    text-align: center;
+  }
+
+  .kernel-reviews__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .kernel-reviews__divider {
+    opacity: 0.4;
+  }
+
+  .kernel-reviews__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1.02;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-reviews__text {
+    max-width: 52ch;
+  }
+
+  .kernel-reviews__text p {
+    margin: 0;
+  }
+
+  .kernel-reviews__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 14px;
+    margin: 0;
+    padding: 0 0 8px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .kernel-reviews__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kernel-reviews__track {
+      grid-auto-columns: calc((100% - 3 * 14px) / 3.4);
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    .kernel-reviews__track {
+      grid-auto-columns: calc((100% - 3 * 14px) / 4);
+    }
+  }
+
+  .kernel-reviews__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 460px;
+    scroll-snap-align: start;
+    overflow: hidden;
+  }
+
+  .kernel-reviews__card--review {
+    gap: 20px;
+    padding: 24px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .kernel-reviews__card-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .kernel-reviews__stars {
+    display: inline-flex;
+    gap: 2px;
+    color: var(--color-foreground);
+  }
+
+  .kernel-reviews__star.is-empty {
+    opacity: 0.2;
+  }
+
+  .kernel-reviews__title {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: 1.625rem;
+    line-height: 1.1;
+  }
+
+  .kernel-reviews__quote {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .kernel-reviews__quote p {
+    margin: 0;
+  }
+
+  .kernel-reviews__author {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.875rem;
+  }
+
+  .kernel-reviews__name {
+    font-weight: 700;
+  }
+
+  .kernel-reviews__verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: rgb(var(--color-foreground-rgb) / 0.7);
+  }
+
+  .kernel-reviews__verified svg {
+    color: var(--color-primary);
+  }
+
+  .kernel-reviews__product {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .kernel-reviews__product-image {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+  }
+
+  .kernel-reviews__product-name {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .kernel-reviews__product-name span {
+    font-weight: 400;
+    opacity: 0.6;
+  }
+
+  .kernel-reviews__shop {
+    flex: 0 0 auto;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--color-foreground);
+    color: var(--color-background);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .kernel-reviews__card--photo {
+    background: #000;
+    color: #f5f5f3;
+  }
+
+  .kernel-reviews__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kernel-reviews__photo-meta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-block-start: auto;
+    padding: 56px 20px 20px;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.7), transparent);
+    font-size: 0.875rem;
+  }
+
+  .kernel-reviews__handle {
+    font-weight: 700;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel reviews",
+  "class": "kernel-reviews-section",
+  "settings": [
+    { "type": "text", "id": "rating_value", "label": "Average rating", "info": "For example 4.8. Leave empty to hide the star summary until you have real reviews." },
+    { "type": "text", "id": "rating_count", "label": "Review count text", "info": "For example 1,000+ 5-star reviews." },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Tried on the <em>hill</em>." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "product", "id": "product", "label": "Product shown on review cards" },
+    { "type": "text", "id": "review_for_label", "label": "Review for label", "default": "Review for" },
+    { "type": "text", "id": "shop_label", "label": "Shop button label", "default": "Shop" },
+    { "type": "text", "id": "verified_label", "label": "Verified label", "default": "Verified buyer" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Section color scheme", "default": "scheme-1" },
+    { "type": "color_scheme", "id": "card_color_scheme", "label": "Review card color scheme", "default": "scheme-5" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "richtext", "id": "body", "label": "Review" },
+        { "type": "text", "id": "author", "label": "Name" },
+        { "type": "checkbox", "id": "verified", "label": "Verified buyer", "default": true }
+      ]
+    },
+    {
+      "type": "photo",
+      "name": "Photo card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "handle", "label": "Handle or name" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kernel reviews",
+      "blocks": [
+        { "type": "review" },
+        { "type": "photo" },
+        { "type": "review" },
+        { "type": "photo" }
+      ]
+    }
+  ]
+}
+{% endschema %}

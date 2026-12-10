@@ -70,6 +70,12 @@
           {%- endfor -%}
         </div>
         {%- if media_count > 1 -%}
+          <button type="button" class="kernel-product__arrow kernel-product__arrow--prev" data-dir="-1" aria-label="{{ 'accessibility.slideshow_previous' | t }}">
+            <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22"><path d="M14 4l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="kernel-product__arrow kernel-product__arrow--next" data-dir="1" aria-label="{{ 'accessibility.slideshow_next' | t }}">
+            <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22"><path d="M8 4l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
           <div class="kernel-product__thumbs" role="list">
             {%- for media in product.media -%}
               <button
@@ -92,18 +98,18 @@
           <p class="kernel-product__eyebrow h6">{{ section.settings.eyebrow | escape }}</p>
         {%- endif -%}
 
-        <{{ heading_tag }} class="kernel-product__title h2">
+        <{{ heading_tag }} class="kernel-product__title">
           {%- if template.name != 'product' -%}<a href="{{ product.url }}">{{ product.title | escape }}</a>{%- else -%}{{ product.title | escape }}{%- endif -%}
         </{{ heading_tag }}>
 
         <div class="kernel-product__status">
           {%- if coming_soon -%}
-            <span class="kernel-product__price h4">{{ 'products.product.coming_soon' | t }}</span>
+            <span class="kernel-product__price">{{ 'products.product.coming_soon' | t }}</span>
           {%- else -%}
-            <span class="kernel-product__price h4">{{ variant.price | money }}</span>
             {%- if variant.compare_at_price > variant.price -%}
               <s class="kernel-product__compare">{{ variant.compare_at_price | money }}</s>
             {%- endif -%}
+            <span class="kernel-product__price">{{ variant.price | money }}</span>
           {%- endif -%}
         </div>
 
@@ -124,6 +130,9 @@
 
         {%- assign benefits = section.blocks | where: 'type', 'benefit' -%}
         <div class="kernel-product__offer">
+          {%- if section.settings.offer_badge != blank -%}
+            <span class="kernel-product__offer-badge">{{ section.settings.offer_badge | escape }}</span>
+          {%- endif -%}
           <div class="kernel-product__offer-head">
             <span class="kernel-product__radio" aria-hidden="true"></span>
             <span class="kernel-product__offer-title">
@@ -136,9 +145,13 @@
             {%- if section.settings.offer_tag != blank -%}
               <span class="kernel-product__offer-tag">{{ section.settings.offer_tag | escape }}</span>
             {%- endif -%}
-            {%- unless coming_soon -%}
+            {%- if coming_soon -%}
+              {%- if section.settings.offer_price_label != blank -%}
+                <span class="kernel-product__offer-price">{{ section.settings.offer_price_label | escape }}</span>
+              {%- endif -%}
+            {%- else -%}
               <span class="kernel-product__offer-price">{{ variant.price | money }}</span>
-            {%- endunless -%}
+            {%- endif -%}
           </div>
           {%- if coming_soon and section.settings.status_note != blank -%}
             <p class="kernel-product__offer-note">{{ section.settings.status_note | escape }}</p>
@@ -165,6 +178,9 @@
           {%- for option in product.options_with_values -%}
             <div class="kernel-product__option">
               <span class="kernel-product__offer-label">{{ 'products.product.select_label' | t: option: option.name }}</span>
+              {%- if section.settings.option_note != blank -%}
+                <span class="kernel-product__option-note">{{ section.settings.option_note | escape }}</span>
+              {%- endif -%}
               <div class="kernel-product__option-values">
                 {%- for value in option.values -%}
                   <span class="kernel-product__pill{% if option.selected_value == value %} is-selected{% endif %}">{{ value | escape }}</span>
@@ -252,9 +268,14 @@
         t.classList.toggle('is-active', n === i);
         if (n === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
       });
-      thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => {
-        track.scrollTo({ left: track.clientWidth * i, behavior: reduce ? 'auto' : 'smooth' });
-        setActive(i);
+      const go = (i) => {
+        const n = (i + thumbs.length) % thumbs.length;
+        track.scrollTo({ left: track.clientWidth * n, behavior: reduce ? 'auto' : 'smooth' });
+        setActive(n);
+      };
+      thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => go(i)));
+      root.querySelectorAll('.kernel-product__arrow').forEach((btn) => btn.addEventListener('click', () => {
+        go(Math.round(track.scrollLeft / track.clientWidth) + Number(btn.dataset.dir));
       }));
       let ticking = false;
       track.addEventListener('scroll', () => {
@@ -288,6 +309,39 @@
       position: sticky;
       top: calc(var(--header-height, 72px) + 24px);
     }
+  }
+
+  .kernel-product__gallery {
+    position: relative;
+  }
+
+  .kernel-product__arrow {
+    position: absolute;
+    inset-block-start: calc((100% - 98px) / 2);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(var(--color-background-rgb) / 0.7);
+    color: var(--color-foreground);
+    cursor: pointer;
+    z-index: 1;
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .kernel-product__arrow:hover {
+    background: rgb(var(--color-background-rgb) / 0.95);
+  }
+
+  .kernel-product__arrow--prev {
+    inset-inline-start: 12px;
+  }
+
+  .kernel-product__arrow--next {
+    inset-inline-end: 12px;
   }
 
   .kernel-product__slides {
@@ -367,8 +421,13 @@
   }
 
   .kernel-product__title {
-    font-size: clamp(2.25rem, 3.4vw, 3rem);
-    line-height: 1.02;
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--color-foreground-heading);
   }
 
   .kernel-product__title a {
@@ -385,14 +444,19 @@
 
   .kernel-product__price {
     margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
   }
 
   .kernel-product__compare {
-    opacity: 0.6;
+    font-size: 1.5rem;
+    opacity: 0.5;
   }
 
   .kernel-product__description {
     max-width: 60ch;
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
   .kernel-product__description p {
@@ -409,21 +473,38 @@
   }
 
   .kernel-product__chip {
-    padding: 8px 14px;
+    padding: 12px 18px;
     border-radius: 999px;
-    background: rgb(var(--color-foreground-rgb) / 0.06);
-    font-size: 0.8125rem;
+    background: rgb(var(--color-foreground-rgb) / 0.08);
+    font-size: 1rem;
     line-height: 1;
   }
 
   .kernel-product__offer {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding: 20px;
+    margin-block-start: 8px;
+    padding: 24px 22px 22px;
     border: 1.5px solid var(--color-foreground);
-    border-radius: 12px;
-    background: rgb(255 255 255 / 0.55);
+    border-radius: 4px;
+    background: rgb(var(--color-foreground-rgb) / 0.03);
+  }
+
+  .kernel-product__offer-badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 18px;
+    transform: translateY(-50%);
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-background);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .kernel-product__offer-head {
@@ -443,40 +524,45 @@
   }
 
   .kernel-product__offer-title {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
   }
 
   .kernel-product__offer-tag {
-    padding: 4px 10px;
+    padding: 5px 12px;
     border-radius: 999px;
-    background: var(--color-primary);
+    background: var(--color-foreground);
     color: var(--color-background);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
   .kernel-product__offer-price {
     margin-inline-start: auto;
-    font-weight: 500;
+    font-size: 1.0625rem;
+    font-weight: 700;
   }
 
   .kernel-product__offer-note {
-    margin: -6px 0 0 28px;
-    font-size: 0.875rem;
+    margin: -4px 0 0 28px;
+    font-size: 1rem;
     color: rgb(var(--color-foreground-rgb) / var(--opacity-70, 0.7));
   }
 
   .kernel-product__offer-label {
-    margin: 4px 0 0;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
+    margin: 6px 0 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
+  }
+
+  .kernel-product__option-note {
+    font-size: 0.9375rem;
   }
 
   .kernel-product__benefits {
@@ -491,20 +577,19 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .kernel-product__benefit svg {
     flex: 0 0 auto;
-    color: var(--color-primary);
+    color: var(--color-foreground);
   }
 
   .kernel-product__benefit-value {
     margin-inline-start: auto;
-    font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.03em;
   }
 
   .kernel-product__trust {
@@ -526,25 +611,27 @@
   .kernel-product__option {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
+    margin-block-start: 6px;
+    padding-block-start: 20px;
+    border-block-start: 1px solid var(--color-border);
   }
 
   .kernel-product__option-values {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 8px;
   }
 
   .kernel-product__pill {
-    padding: 10px 20px;
+    padding: 13px 16px;
     border: 1px solid var(--color-border);
-    border-radius: 999px;
+    text-align: center;
   }
 
   .kernel-product__pill.is-selected {
-    border-color: var(--color-foreground);
-    background: var(--color-foreground);
-    color: var(--color-background);
+    border: 1.5px solid var(--color-foreground);
+    font-weight: 500;
   }
 
   .kernel-product__buy .kernel-waitlist {
@@ -632,6 +719,9 @@
     { "type": "text", "id": "trust_line", "label": "Trust line 2 (under the button)", "default": "Unsubscribe anytime." },
     { "type": "text", "id": "offer_title", "label": "Offer card title (coming soon)", "default": "Join the waitlist" },
     { "type": "text", "id": "offer_tag", "label": "Offer card tag", "default": "First access" },
+    { "type": "text", "id": "offer_badge", "label": "Offer card corner badge", "default": "Launching soon" },
+    { "type": "text", "id": "offer_price_label", "label": "Offer card right-hand label (coming soon)", "default": "Free" },
+    { "type": "text", "id": "option_note", "label": "Note under the size heading" },
     { "type": "text", "id": "benefits_heading", "label": "Benefits list heading", "default": "What's in it for you:" },
     { "type": "checkbox", "id": "show_view_link", "label": "Show full details link (home page only)", "default": true },
     { "type": "header", "content": "Coming soon" },

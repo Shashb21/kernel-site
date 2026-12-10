@@ -1,19 +1,95 @@
 {
   "sections": {
     "kernel_hero": {
-      "type": "kernel-hero-split",
+      "type": "hero",
       "settings": {
-        "eyebrow": "Daily Blend Granola · Coming soon",
-        "heading": "Granola that <em>actually</em> keeps up.",
-        "text": "<p>High-protein granola from eight whole ingredients. For the 6am session, the desk after, and the hill at the weekend.</p>",
-        "button_label": "Join the waitlist",
-        "button_link": "/products/daily-blend-granola",
-        "image": "shopify://shop_images/kernel-bowl-and-tea.jpg",
-        "image_position": "right",
-        "color_scheme": "scheme-1",
-        "padding-block-start": 24,
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/kernel-x-summit-view.jpg",
+        "custom_mobile_media": true,
+        "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/kernel-x-summit-climb.jpg",
+        "content_direction": "column",
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "full-screen",
+        "color_scheme": "scheme-6",
+        "toggle_overlay": true,
+        "overlay_color": "#1F1F1DCC",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "padding-block-start": 0,
         "padding-block-end": 56
-      }
+      },
+      "blocks": {
+        "group_005": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 20,
+            "width": "custom",
+            "height": "fit",
+            "inherit_color_scheme": true,
+            "background_media": "none",
+            "border": "none",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "custom_width": 60,
+            "padding-block-end": 24
+          },
+          "blocks": {
+            "text_001": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Daily Blend Granola · Coming soon</p>",
+                "type_preset": "h6",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left"
+              }
+            },
+            "text_002": {
+              "type": "text",
+              "settings": {
+                "text": "<h1>Granola that <em>actually</em> keeps up.</h1>",
+                "type_preset": "h1",
+                "width": "100%",
+                "max_width": "narrow",
+                "alignment": "left"
+              }
+            },
+            "text_003": {
+              "type": "text",
+              "settings": {
+                "text": "<p>High-protein granola from eight whole ingredients. For the 6am session, the desk after, and the summit at the weekend.</p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "narrow",
+                "alignment": "left"
+              }
+            },
+            "button_004": {
+              "type": "button",
+              "settings": {
+                "label": "Join the waitlist",
+                "link": "/products/daily-blend-granola",
+                "style_class": "button",
+                "width": "fit-content"
+              }
+            }
+          },
+          "block_order": [
+            "text_001",
+            "text_002",
+            "text_003",
+            "button_004"
+          ]
+        }
+      },
+      "block_order": [
+        "group_005"
+      ]
     },
     "kernel_ticker": {
       "type": "marquee",
@@ -97,7 +173,7 @@
       "type": "kernel-product",
       "settings": {
         "eyebrow": "High-protein granola · 350g",
-        "status_note": "Launching soon. Leave your email for first access to the first batch.",
+        "status_note": "One email when the first batch is ready.",
         "reassurance": "One email at launch. Nothing else.",
         "show_view_link": true,
         "coming_soon_heading": "",
@@ -109,35 +185,38 @@
         "trust_line": "Unsubscribe anytime.",
         "offer_title": "Join the waitlist",
         "offer_tag": "First access",
-        "benefits_heading": "In every bag:"
+        "benefits_heading": "In every 350g bag:",
+        "offer_badge": "Launching soon",
+        "offer_price_label": "Free",
+        "option_note": "Daily Blend Granola"
       },
       "blocks": {
         "benefit_0": {
           "type": "benefit",
           "settings": {
             "text": "Protein from whole nuts and seeds",
-            "value": ""
+            "value": "High"
           }
         },
         "benefit_1": {
           "type": "benefit",
           "settings": {
-            "text": "Fibre from oats and chia, nothing added",
-            "value": ""
+            "text": "Fibre from oats and chia",
+            "value": "High"
           }
         },
         "benefit_2": {
           "type": "benefit",
           "settings": {
-            "text": "Sweetened only with date syrup",
-            "value": ""
+            "text": "Whole-food ingredients",
+            "value": "8"
           }
         },
         "benefit_3": {
           "type": "benefit",
           "settings": {
-            "text": "No isolates, gums or flavourings",
-            "value": ""
+            "text": "Isolates, gums or flavourings",
+            "value": "0"
           }
         },
         "spec_0": {
@@ -164,8 +243,8 @@
         "spec_3": {
           "type": "spec",
           "settings": {
-            "value": "0",
-            "label": "additives"
+            "value": "Date",
+            "label": "sweetened"
           }
         },
         "detail_0": {
@@ -229,25 +308,25 @@
         "tile_0": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/kernel-lift-barbell.jpg",
+            "image": "shopify://shop_images/kernel-x-pullup.jpg",
             "label": "Gym",
             "link": "/products/daily-blend-granola",
-            "caption": "Breakfast that's ready before the warm-up."
+            "caption": "Breakfast sorted before the warm-up."
           }
         },
         "tile_1": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/kernel-train-assault-bike.jpg",
+            "image": "shopify://shop_images/kernel-x-sled-push.jpg",
             "label": "Hyrox",
             "link": "/products/daily-blend-granola",
-            "caption": "Fuel for the long, ugly middle of race day."
+            "caption": "Fuel for the long middle of race day."
           }
         },
         "tile_2": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/kernel-granola-jar-linen.jpg",
+            "image": "shopify://shop_images/kernel-x-granola-yoghurt.jpg",
             "label": "Desk",
             "link": "/products/daily-blend-granola",
             "caption": "Holds you until lunch. No 11am biscuit."
@@ -256,7 +335,7 @@
         "tile_3": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/kernel-summit-snow-run.jpg",
+            "image": "shopify://shop_images/kernel-x-alpinists.jpg",
             "label": "Mountain",
             "link": "/products/daily-blend-granola",
             "caption": "Real food in the pack, summit to car park."
@@ -270,18 +349,99 @@
         "tile_3"
       ]
     },
+    "kernel_reviews": {
+      "type": "kernel-reviews",
+      "settings": {
+        "rating_value": "",
+        "rating_count": "",
+        "heading": "Join the <em>first</em> batch.",
+        "text": "<p>Reviews from our first customers will live here.</p>",
+        "product": "daily-blend-granola",
+        "review_for_label": "Review for",
+        "shop_label": "Shop",
+        "verified_label": "Verified buyer",
+        "color_scheme": "scheme-1",
+        "card_color_scheme": "scheme-5",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Your first review goes here",
+            "body": "<p>Sample card. Replace it with a real customer review after launch, or hide this section until you have them.</p>",
+            "author": "Sample customer",
+            "verified": false
+          }
+        },
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/kernel-x-peak-runner.jpg",
+            "handle": "",
+            "caption": ""
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Your second review goes here",
+            "body": "<p>Sample card. Replace it with a real customer review after launch, or hide this section until you have them.</p>",
+            "author": "Sample customer",
+            "verified": false
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/kernel-x-trail-runner.jpg",
+            "handle": "",
+            "caption": ""
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Your third review goes here",
+            "body": "<p>Sample card. Replace it with a real customer review after launch, or hide this section until you have them.</p>",
+            "author": "Sample customer",
+            "verified": false
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/kernel-x-summit-climb.jpg",
+            "handle": "",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "photo_1",
+        "review_2",
+        "photo_2",
+        "review_3",
+        "photo_3"
+      ]
+    },
     "kernel_philosophy": {
       "type": "section",
       "settings": {
         "content_direction": "column",
         "gap": 16,
         "section_width": "page-width",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-3",
         "padding-block-start": 88,
         "padding-block-end": 88
       },
       "blocks": {
-        "text_099": {
+        "text_122": {
           "type": "text",
           "settings": {
             "text": "<p>Our philosophy</p>",
@@ -291,7 +451,7 @@
             "alignment": "left"
           }
         },
-        "text_100": {
+        "text_123": {
           "type": "text",
           "settings": {
             "text": "<h2>Nothing extracted. <em>Nothing added back.</em></h2>",
@@ -301,7 +461,7 @@
             "alignment": "left"
           }
         },
-        "text_101": {
+        "text_124": {
           "type": "text",
           "settings": {
             "text": "<p>Most protein cereals break food down into powders and build it back up. We start with whole oats, nuts and seeds, bake them with date syrup and coconut oil, and stop there.</p>",
@@ -313,9 +473,9 @@
         }
       },
       "block_order": [
-        "text_099",
-        "text_100",
-        "text_101"
+        "text_122",
+        "text_123",
+        "text_124"
       ]
     },
     "kernel_compare": {
@@ -327,7 +487,7 @@
         "ours_label": "Kernel",
         "theirs_label": "Others",
         "footnote": "Others: typical high-protein granolas and cereals.",
-        "image": "shopify://shop_images/kernel-recover-ropes.jpg",
+        "image": "shopify://shop_images/kernel-x-deadlift-dark.jpg",
         "color_scheme": "scheme-1",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -393,16 +553,16 @@
         "section_height": "medium",
         "color_scheme": "scheme-6",
         "background_media": "image",
-        "background_image": "shopify://shop_images/kernel-green-forest.jpg",
+        "background_image": "shopify://shop_images/kernel-x-ridge-bw.jpg",
         "background_image_position": "cover",
         "toggle_overlay": true,
-        "overlay_color": "#1F1F1D80",
+        "overlay_color": "#1F1F1D66",
         "overlay_style": "solid",
         "padding-block-start": 88,
         "padding-block-end": 88
       },
       "blocks": {
-        "text_102": {
+        "text_125": {
           "type": "text",
           "settings": {
             "text": "<h2>Real food, <em>trained</em> harder.</h2>",
@@ -412,7 +572,7 @@
             "alignment": "center"
           }
         },
-        "text_103": {
+        "text_126": {
           "type": "text",
           "settings": {
             "text": "<p>Eight whole ingredients for the gym before work, the desk after, and the hill at the weekend.</p>",
@@ -422,7 +582,7 @@
             "alignment": "center"
           }
         },
-        "button_104": {
+        "button_127": {
           "type": "button",
           "settings": {
             "label": "Join the waitlist",
@@ -433,513 +593,89 @@
         }
       },
       "block_order": [
-        "text_102",
-        "text_103",
-        "button_104"
+        "text_125",
+        "text_126",
+        "button_127"
       ]
     },
     "kernel_ingredients": {
-      "type": "section",
+      "type": "kernel-ingredients",
       "settings": {
-        "content_direction": "row",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "flex-start",
-        "gap": 64,
-        "section_width": "page-width",
+        "eyebrow": "The full list",
+        "heading": "Everything in it <em>grew</em>.",
+        "text": "<p>Eight ingredients. If it didn't grow somewhere, it isn't in the bag.</p>",
+        "image": "shopify://shop_images/kernel-x-seeds-board.jpg",
         "color_scheme": "scheme-1",
-        "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-start": 88,
+        "padding-block-end": 88
       },
       "blocks": {
-        "group_054": {
-          "type": "group",
+        "ing_0": {
+          "type": "ingredient",
           "settings": {
-            "content_direction": "column",
-            "gap": 12,
-            "width": "custom",
-            "height": "fit",
-            "inherit_color_scheme": true,
-            "background_media": "none",
-            "border": "none",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "custom_width": 42
-          },
-          "blocks": {
-            "image_053": {
-              "type": "image",
-              "settings": {
-                "image": "shopify://shop_images/kernel-granola-jar-linen.jpg",
-                "image_ratio": "portrait",
-                "width": "fill",
-                "height": "fit"
-              }
-            }
-          },
-          "block_order": [
-            "image_053"
-          ]
+            "name": "Jumbo rolled oats",
+            "note": "Beta-glucan fibre"
+          }
         },
-        "group_055": {
-          "type": "group",
+        "ing_1": {
+          "type": "ingredient",
           "settings": {
-            "content_direction": "column",
-            "gap": 0,
-            "width": "fill",
-            "height": "fit",
-            "inherit_color_scheme": true,
-            "background_media": "none",
-            "border": "none",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center"
-          },
-          "blocks": {
-            "text_018": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Everything in it grew.</h2>",
-                "type_preset": "h2",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "padding-block-end": 12
-              }
-            },
-            "text_019": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Eight ingredients. If it didn't grow somewhere, it isn't in the bag.</p>",
-                "type_preset": "paragraph",
-                "width": "100%",
-                "max_width": "narrow",
-                "alignment": "left",
-                "padding-block-end": 24
-              }
-            },
-            "divider_020": {
-              "type": "_divider",
-              "settings": {}
-            },
-            "group_023": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 16,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "center",
-                "padding-block-start": 14,
-                "padding-block-end": 14
-              },
-              "blocks": {
-                "text_021": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Jumbo rolled oats</p>",
-                    "type_preset": "h4",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_022": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Beta-glucan fibre</p>",
-                    "type_preset": "h6",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_021",
-                "text_022"
-              ]
-            },
-            "divider_024": {
-              "type": "_divider",
-              "settings": {}
-            },
-            "group_027": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 16,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "center",
-                "padding-block-start": 14,
-                "padding-block-end": 14
-              },
-              "blocks": {
-                "text_025": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Almonds</p>",
-                    "type_preset": "h4",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_026": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Protein, vitamin E</p>",
-                    "type_preset": "h6",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_025",
-                "text_026"
-              ]
-            },
-            "divider_028": {
-              "type": "_divider",
-              "settings": {}
-            },
-            "group_031": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 16,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "center",
-                "padding-block-start": 14,
-                "padding-block-end": 14
-              },
-              "blocks": {
-                "text_029": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Hemp seeds</p>",
-                    "type_preset": "h4",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_030": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Complete protein</p>",
-                    "type_preset": "h6",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_029",
-                "text_030"
-              ]
-            },
-            "divider_032": {
-              "type": "_divider",
-              "settings": {}
-            },
-            "group_035": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 16,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "center",
-                "padding-block-start": 14,
-                "padding-block-end": 14
-              },
-              "blocks": {
-                "text_033": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Pumpkin seeds</p>",
-                    "type_preset": "h4",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_034": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Zinc, magnesium</p>",
-                    "type_preset": "h6",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_033",
-                "text_034"
-              ]
-            },
-            "divider_036": {
-              "type": "_divider",
-              "settings": {}
-            },
-            "group_039": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 16,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "center",
-                "padding-block-start": 14,
-                "padding-block-end": 14
-              },
-              "blocks": {
-                "text_037": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Sunflower seeds</p>",
-                    "type_preset": "h4",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_038": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Vitamin E, crunch</p>",
-                    "type_preset": "h6",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_037",
-                "text_038"
-              ]
-            },
-            "divider_040": {
-              "type": "_divider",
-              "settings": {}
-            },
-            "group_043": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 16,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "center",
-                "padding-block-start": 14,
-                "padding-block-end": 14
-              },
-              "blocks": {
-                "text_041": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Chia seeds</p>",
-                    "type_preset": "h4",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_042": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Fibre, omega-3</p>",
-                    "type_preset": "h6",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_041",
-                "text_042"
-              ]
-            },
-            "divider_044": {
-              "type": "_divider",
-              "settings": {}
-            },
-            "group_047": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 16,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "center",
-                "padding-block-start": 14,
-                "padding-block-end": 14
-              },
-              "blocks": {
-                "text_045": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Date syrup</p>",
-                    "type_preset": "h4",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_046": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>The only sweetener</p>",
-                    "type_preset": "h6",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_045",
-                "text_046"
-              ]
-            },
-            "divider_048": {
-              "type": "_divider",
-              "settings": {}
-            },
-            "group_051": {
-              "type": "group",
-              "settings": {
-                "content_direction": "row",
-                "gap": 16,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "vertical_on_mobile": false,
-                "horizontal_alignment": "space-between",
-                "vertical_alignment": "center",
-                "padding-block-start": 14,
-                "padding-block-end": 14
-              },
-              "blocks": {
-                "text_049": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Coconut oil</p>",
-                    "type_preset": "h4",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                },
-                "text_050": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>For the bake</p>",
-                    "type_preset": "h6",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_049",
-                "text_050"
-              ]
-            },
-            "divider_052": {
-              "type": "_divider",
-              "settings": {}
-            }
-          },
-          "block_order": [
-            "text_018",
-            "text_019",
-            "divider_020",
-            "group_023",
-            "divider_024",
-            "group_027",
-            "divider_028",
-            "group_031",
-            "divider_032",
-            "group_035",
-            "divider_036",
-            "group_039",
-            "divider_040",
-            "group_043",
-            "divider_044",
-            "group_047",
-            "divider_048",
-            "group_051",
-            "divider_052"
-          ]
+            "name": "Almonds",
+            "note": "Protein, vitamin E"
+          }
+        },
+        "ing_2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Hemp seeds",
+            "note": "Complete protein"
+          }
+        },
+        "ing_3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Pumpkin seeds",
+            "note": "Zinc, magnesium"
+          }
+        },
+        "ing_4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Sunflower seeds",
+            "note": "Vitamin E, crunch"
+          }
+        },
+        "ing_5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Chia seeds",
+            "note": "Fibre, omega-3"
+          }
+        },
+        "ing_6": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Date syrup",
+            "note": "The only sweetener"
+          }
+        },
+        "ing_7": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Coconut oil",
+            "note": "For the bake"
+          }
         }
       },
       "block_order": [
-        "group_054",
-        "group_055"
+        "ing_0",
+        "ing_1",
+        "ing_2",
+        "ing_3",
+        "ing_4",
+        "ing_5",
+        "ing_6",
+        "ing_7"
       ]
     },
     "kernel_faq": {
@@ -947,7 +683,7 @@
       "settings": {
         "heading": "Questions, <em>answered</em>.",
         "text": "<p>Anything else? Get in touch and we'll reply ourselves.</p>",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "padding-block-start": 88,
         "padding-block-end": 88
       },
@@ -1020,7 +756,7 @@
         "padding-block-end": 96
       },
       "blocks": {
-        "text_105": {
+        "text_128": {
           "type": "text",
           "settings": {
             "text": "<h2>Be first to the <em>bag</em>.</h2>",
@@ -1030,7 +766,7 @@
             "alignment": "center"
           }
         },
-        "text_106": {
+        "text_129": {
           "type": "text",
           "settings": {
             "text": "<p>Daily Blend Granola launches soon. Leave your email and we'll send one message when it's ready.</p>",
@@ -1040,7 +776,7 @@
             "alignment": "center"
           }
         },
-        "email-signup_107": {
+        "email-signup_130": {
           "type": "email-signup",
           "settings": {
             "width": "custom",
@@ -1061,9 +797,9 @@
         }
       },
       "block_order": [
-        "text_105",
-        "text_106",
-        "email-signup_107"
+        "text_128",
+        "text_129",
+        "email-signup_130"
       ]
     }
   },
@@ -1072,6 +808,7 @@
     "kernel_ticker",
     "kernel_product",
     "kernel_tiles",
+    "kernel_reviews",
     "kernel_philosophy",
     "kernel_compare",
     "kernel_banner",

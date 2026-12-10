@@ -16,7 +16,7 @@
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <footer
   class="section section--page-width color-{{ section.settings.color_scheme }} kernel-footer"
-  style="--kfo-pad-start: {{ section.settings['padding-block-start'] }}px; --kfo-pad-end: {{ section.settings['padding-block-end'] }}px;"
+  style="--kfo-pad-start: {{ section.settings['padding-block-start'] }}px; --kfo-pad-end: {{ section.settings['padding-block-end'] }}px; --kfo-big-logo-opacity: {{ section.settings.big_logo_opacity | divided_by: 100.0 }};"
 >
   <div class="kernel-footer__top">
     <div class="kernel-footer__brand">
@@ -98,6 +98,15 @@
       </ul>
     {%- endif -%}
   </div>
+
+  {%- if section.settings.show_big_logo -%}
+    {%- assign big_logo = section.settings.big_logo | default: logo -%}
+    {%- if big_logo != blank -%}
+      <div class="kernel-footer__big-logo" aria-hidden="true">
+        {{ big_logo | image_url: width: 2400 | image_tag: loading: 'lazy', alt: '', sizes: '100vw', widths: '800, 1200, 1600, 2400' }}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
 </footer>
 
 {% stylesheet %}
@@ -260,6 +269,17 @@
     gap: 6px;
   }
 
+  .kernel-footer__big-logo {
+    margin-block-start: 56px;
+    opacity: var(--kfo-big-logo-opacity, 0.16);
+  }
+
+  .kernel-footer__big-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   .kernel-footer__payment {
     display: block;
     width: 38px;
@@ -288,6 +308,10 @@
     { "type": "header", "content": "Bottom row" },
     { "type": "text", "id": "legal_note", "label": "Legal note", "default": "All rights reserved." },
     { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "header", "content": "Oversized logo" },
+    { "type": "checkbox", "id": "show_big_logo", "label": "Show oversized logo along the bottom", "default": true },
+    { "type": "image_picker", "id": "big_logo", "label": "Oversized logo image", "info": "Uses the footer logo if empty." },
+    { "type": "range", "id": "big_logo_opacity", "label": "Oversized logo opacity", "min": 5, "max": 100, "step": 1, "unit": "%", "default": 16 },
     { "type": "header", "content": "Layout" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-4" },
     { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 72 },

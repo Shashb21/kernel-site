@@ -14,9 +14,11 @@
         "strava": "",
         "legal_note": "All rights reserved.",
         "show_payment_icons": true,
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-1",
         "padding-block-start": 72,
-        "padding-block-end": 40
+        "padding-block-end": 40,
+        "show_big_logo": true,
+        "big_logo_opacity": 14
       }
     }
   },

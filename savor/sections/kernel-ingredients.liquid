@@ -1,0 +1,175 @@
+{% comment %}
+  Section contract.
+  Ingredient list beside a tall image: heading, short intro, then one row per
+  ingredient with what it brings on the right. Each ingredient is a block, set
+  in the same body type as the comparison table and buy box.
+  @example
+  <!-- templates/index.json: { "type": "kernel-ingredients", "blocks": { "i1": { "type": "ingredient", "settings": { "name": "Jumbo rolled oats", "note": "Beta-glucan fibre" } } } } -->
+{% endcomment %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-ingredients"
+  style="--ki-pad-start: {{ section.settings['padding-block-start'] }}px; --ki-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-ingredients__grid{% if section.settings.image == blank %} kernel-ingredients__grid--no-image{% endif %}">
+    {%- if section.settings.image != blank -%}
+      <div class="kernel-ingredients__media">
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag:
+            widths: '600, 800, 1000, 1200, 1600',
+            sizes: '(min-width: 990px) 42vw, 100vw',
+            loading: 'lazy',
+            class: 'kernel-ingredients__image'
+        }}
+      </div>
+    {%- endif -%}
+
+    <div class="kernel-ingredients__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="kernel-ingredients__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="kernel-ingredients__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="kernel-ingredients__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      <ol class="kernel-ingredients__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="kernel-ingredients__row" {{ block.shopify_attributes }}>
+            <span class="kernel-ingredients__index" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <span class="kernel-ingredients__name">{{ block.settings.name | escape }}</span>
+            {%- if block.settings.note != blank -%}
+              <span class="kernel-ingredients__note">{{ block.settings.note | escape }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .kernel-ingredients {
+    padding-block: var(--ki-pad-start, 88px) var(--ki-pad-end, 88px);
+  }
+
+  .kernel-ingredients__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-ingredients__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 72px;
+      align-items: stretch;
+    }
+
+    .kernel-ingredients__grid--no-image {
+      grid-template-columns: minmax(0, 760px);
+    }
+  }
+
+  .kernel-ingredients__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .kernel-ingredients__eyebrow {
+    margin: 0 0 12px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .kernel-ingredients__heading {
+    margin: 0 0 16px;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.05;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-ingredients__text {
+    max-width: 52ch;
+    margin-block-end: 28px;
+  }
+
+  .kernel-ingredients__text p {
+    margin: 0;
+  }
+
+  .kernel-ingredients__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .kernel-ingredients__row {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 12px;
+    padding-block: 18px;
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .kernel-ingredients__index {
+    font-size: 0.8125rem;
+    opacity: 0.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .kernel-ingredients__name {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .kernel-ingredients__note {
+    font-size: 0.875rem;
+    text-align: end;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70, 0.7));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel ingredients",
+  "class": "kernel-ingredients-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label above heading", "default": "The full list" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Everything in it <em>grew</em>." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Ingredient", "default": "Jumbo rolled oats" },
+        { "type": "text", "id": "note", "label": "What it brings", "default": "Beta-glucan fibre" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Kernel ingredients", "blocks": [ { "type": "ingredient" } ] }
+  ]
+}
+{% endschema %}
