@@ -8,7 +8,7 @@
 {% endcomment %}
 
 {%- liquid
-  assign logo = section.settings.logo | default: settings.logo_inverse | default: settings.logo
+  assign logo = section.settings.logo | default: settings.logo
   assign form_id = 'KernelFooterSignup-' | append: section.id
   assign logo_style = 'height: ' | append: section.settings.logo_height | append: 'px;'
 -%}
@@ -293,7 +293,7 @@
   "class": "kernel-footer-section",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
-    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Uses the inverse logo from theme settings if empty." },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Uses the logo from theme settings if empty." },
     { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 80, "step": 2, "unit": "px", "default": 36 },
     { "type": "text", "id": "tagline", "label": "Tagline", "default": "High-protein granola made from eight whole ingredients." },
     { "type": "header", "content": "Email signup" },
