@@ -1,0 +1,1222 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "grid",
+            "media_columns": "two",
+            "image_gap": 1,
+            "large_first_image": true,
+            "icons_style": "none",
+            "slideshow_controls_style": "counter",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 44,
+            "aspect_ratio": "1",
+            "constrain_to_viewport": false,
+            "media_fit": "cover",
+            "media_radius": 0,
+            "extend_media": true,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "custom",
+            "custom_width": 90,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 12,
+            "sticky_details_desktop": true,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 16,
+            "padding-block-end": 36,
+            "padding-inline-start": 12,
+            "padding-inline-end": 12
+          },
+          "blocks": {
+            "text_tefwj7": {
+              "type": "text",
+              "name": "t:names.title",
+              "settings": {
+                "text": "<h1>{{ closest.product.title }}</h1>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_a7krng": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_gXMUag": {
+              "type": "text",
+              "name": "Product description",
+              "settings": {
+                "text": "{{ closest.product.description }}",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": true,
+                "alignment": "left",
+                "padding-block-start": 12,
+                "padding-block-end": 24,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": false,
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "kernel_spec_grid": {
+              "type": "group",
+              "settings": {
+                "content_direction": "column",
+                "gap": 0,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "solid",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "border_width": 1,
+                "border_opacity": 20
+              },
+              "blocks": {
+                "group_140": {
+                  "type": "group",
+                  "settings": {
+                    "content_direction": "row",
+                    "gap": 0,
+                    "width": "fill",
+                    "height": "fit",
+                    "inherit_color_scheme": true,
+                    "background_media": "none",
+                    "border": "none",
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "center",
+                    "vertical_on_mobile": false,
+                    "horizontal_alignment": "flex-start",
+                    "vertical_alignment": "flex-start"
+                  },
+                  "blocks": {
+                    "group_136": {
+                      "type": "group",
+                      "settings": {
+                        "content_direction": "column",
+                        "gap": 4,
+                        "width": "fill",
+                        "height": "fit",
+                        "inherit_color_scheme": true,
+                        "background_media": "none",
+                        "border": "none",
+                        "horizontal_alignment_flex_direction_column": "flex-start",
+                        "vertical_alignment_flex_direction_column": "center",
+                        "padding-block-start": 16,
+                        "padding-block-end": 16,
+                        "padding-inline-start": 16,
+                        "padding-inline-end": 16
+                      },
+                      "blocks": {
+                        "text_134": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>High</p>",
+                            "type_preset": "custom",
+                            "font": "var(--font-heading--family)",
+                            "font_size": "2rem",
+                            "line_height": "tight",
+                            "letter_spacing": "tight",
+                            "case": "none",
+                            "color": "var(--color-foreground-heading)",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left"
+                          }
+                        },
+                        "text_135": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>Protein</p>",
+                            "type_preset": "h6",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left"
+                          }
+                        }
+                      },
+                      "block_order": [
+                        "text_134",
+                        "text_135"
+                      ]
+                    },
+                    "group_139": {
+                      "type": "group",
+                      "settings": {
+                        "content_direction": "column",
+                        "gap": 4,
+                        "width": "fill",
+                        "height": "fit",
+                        "inherit_color_scheme": true,
+                        "background_media": "none",
+                        "border": "none",
+                        "horizontal_alignment_flex_direction_column": "flex-start",
+                        "vertical_alignment_flex_direction_column": "center",
+                        "padding-block-start": 16,
+                        "padding-block-end": 16,
+                        "padding-inline-start": 16,
+                        "padding-inline-end": 16
+                      },
+                      "blocks": {
+                        "text_137": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>High</p>",
+                            "type_preset": "custom",
+                            "font": "var(--font-heading--family)",
+                            "font_size": "2rem",
+                            "line_height": "tight",
+                            "letter_spacing": "tight",
+                            "case": "none",
+                            "color": "var(--color-foreground-heading)",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left"
+                          }
+                        },
+                        "text_138": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>Fibre</p>",
+                            "type_preset": "h6",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left"
+                          }
+                        }
+                      },
+                      "block_order": [
+                        "text_137",
+                        "text_138"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "group_136",
+                    "group_139"
+                  ]
+                },
+                "group_147": {
+                  "type": "group",
+                  "settings": {
+                    "content_direction": "row",
+                    "gap": 0,
+                    "width": "fill",
+                    "height": "fit",
+                    "inherit_color_scheme": true,
+                    "background_media": "none",
+                    "border": "none",
+                    "horizontal_alignment_flex_direction_column": "flex-start",
+                    "vertical_alignment_flex_direction_column": "center",
+                    "vertical_on_mobile": false,
+                    "horizontal_alignment": "flex-start",
+                    "vertical_alignment": "flex-start"
+                  },
+                  "blocks": {
+                    "group_143": {
+                      "type": "group",
+                      "settings": {
+                        "content_direction": "column",
+                        "gap": 4,
+                        "width": "fill",
+                        "height": "fit",
+                        "inherit_color_scheme": true,
+                        "background_media": "none",
+                        "border": "none",
+                        "horizontal_alignment_flex_direction_column": "flex-start",
+                        "vertical_alignment_flex_direction_column": "center",
+                        "padding-block-start": 16,
+                        "padding-block-end": 16,
+                        "padding-inline-start": 16,
+                        "padding-inline-end": 16
+                      },
+                      "blocks": {
+                        "text_141": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>10</p>",
+                            "type_preset": "custom",
+                            "font": "var(--font-heading--family)",
+                            "font_size": "2rem",
+                            "line_height": "tight",
+                            "letter_spacing": "tight",
+                            "case": "none",
+                            "color": "var(--color-foreground-heading)",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left"
+                          }
+                        },
+                        "text_142": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>Ingredients</p>",
+                            "type_preset": "h6",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left"
+                          }
+                        }
+                      },
+                      "block_order": [
+                        "text_141",
+                        "text_142"
+                      ]
+                    },
+                    "group_146": {
+                      "type": "group",
+                      "settings": {
+                        "content_direction": "column",
+                        "gap": 4,
+                        "width": "fill",
+                        "height": "fit",
+                        "inherit_color_scheme": true,
+                        "background_media": "none",
+                        "border": "none",
+                        "horizontal_alignment_flex_direction_column": "flex-start",
+                        "vertical_alignment_flex_direction_column": "center",
+                        "padding-block-start": 16,
+                        "padding-block-end": 16,
+                        "padding-inline-start": 16,
+                        "padding-inline-end": 16
+                      },
+                      "blocks": {
+                        "text_144": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>0</p>",
+                            "type_preset": "custom",
+                            "font": "var(--font-heading--family)",
+                            "font_size": "2rem",
+                            "line_height": "tight",
+                            "letter_spacing": "tight",
+                            "case": "none",
+                            "color": "var(--color-foreground-heading)",
+                            "width": "100%",
+                            "max_width": "none",
+                            "alignment": "left"
+                          }
+                        },
+                        "text_145": {
+                          "type": "text",
+                          "settings": {
+                            "text": "<p>Additives</p>",
+                            "type_preset": "h6",
+                            "width": "100%",
+                            "max_width": "normal",
+                            "alignment": "left"
+                          }
+                        }
+                      },
+                      "block_order": [
+                        "text_144",
+                        "text_145"
+                      ]
+                    }
+                  },
+                  "block_order": [
+                    "group_143",
+                    "group_146"
+                  ]
+                }
+              },
+              "block_order": [
+                "group_140",
+                "group_147"
+              ]
+            },
+            "kernel_details": {
+              "type": "accordion",
+              "settings": {
+                "icon": "plus",
+                "dividers": true,
+                "type_preset": "h6"
+              },
+              "blocks": {
+                "kernel_row_0": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Ingredients",
+                    "open_by_default": true
+                  },
+                  "blocks": {
+                    "text_148": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Wholegrain oats, almonds, pumpkin seeds, pecans, almond butter, raw honey, hemp seeds, chia seeds, cold-pressed coconut oil, real vanilla. That's the complete list.</p>",
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "text_148"
+                  ]
+                },
+                "kernel_row_1": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Nutrition",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "text_149": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>The full per-serving and per-100g panel will be published here at launch, once our final spec sheet is confirmed.</p>",
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "text_149"
+                  ]
+                },
+                "kernel_row_2": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Allergens",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "text_150": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Contains almonds and pecans. Made in a facility that also handles other nuts and gluten-containing cereals. Not suitable for a nut allergy or coeliac diet.</p>",
+                        "type_preset": "rte",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "text_150"
+                  ]
+                }
+              },
+              "block_order": [
+                "kernel_row_0",
+                "kernel_row_1",
+                "kernel_row_2"
+              ]
+            }
+          },
+          "block_order": [
+            "text_tefwj7",
+            "price_a7krng",
+            "text_gXMUag",
+            "kernel_spec_grid",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "kernel_details"
+          ]
+        }
+      },
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 48,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 24,
+        "padding-block-end": 48
+      }
+    },
+    "kernel_ingredients": {
+      "type": "section",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "flex-start",
+        "gap": 64,
+        "section_width": "page-width",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "group_087": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 12,
+            "width": "custom",
+            "height": "fit",
+            "inherit_color_scheme": true,
+            "background_media": "none",
+            "border": "none",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "custom_width": 42
+          },
+          "blocks": {
+            "image_086": {
+              "type": "image",
+              "settings": {
+                "image": "shopify://shop_images/kernel-granola-jar-linen.jpg",
+                "image_ratio": "portrait",
+                "width": "fill",
+                "height": "fit"
+              }
+            }
+          },
+          "block_order": [
+            "image_086"
+          ]
+        },
+        "group_088": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "gap": 0,
+            "width": "fill",
+            "height": "fit",
+            "inherit_color_scheme": true,
+            "background_media": "none",
+            "border": "none",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center"
+          },
+          "blocks": {
+            "text_043": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Everything in it grew.</h2>",
+                "type_preset": "h2",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left"
+              }
+            },
+            "text_044": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Ten ingredients, heaviest first. If it didn't grow somewhere, it isn't in the bag.</p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "narrow",
+                "alignment": "left",
+                "padding-block-end": 24
+              }
+            },
+            "divider_045": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_048": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_046": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Wholegrain oats</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_047": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Beta-glucan fibre</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_046",
+                "text_047"
+              ]
+            },
+            "divider_049": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_052": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_050": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Almonds</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_051": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Protein, vitamin E</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_050",
+                "text_051"
+              ]
+            },
+            "divider_053": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_056": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_054": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Pumpkin seeds</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_055": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Zinc, magnesium</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_054",
+                "text_055"
+              ]
+            },
+            "divider_057": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_060": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_058": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Pecans</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_059": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Good fats, crunch</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_058",
+                "text_059"
+              ]
+            },
+            "divider_061": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_064": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_062": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Almond butter</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_063": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Binds the clusters</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_062",
+                "text_063"
+              ]
+            },
+            "divider_065": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_068": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_066": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Raw honey</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_067": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>The only sweetener</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_066",
+                "text_067"
+              ]
+            },
+            "divider_069": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_072": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_070": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Hemp seeds</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_071": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Complete protein</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_070",
+                "text_071"
+              ]
+            },
+            "divider_073": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_076": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_074": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Chia seeds</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_075": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Fibre, omega-3</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_074",
+                "text_075"
+              ]
+            },
+            "divider_077": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_080": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_078": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Coconut oil</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_079": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Cold-pressed</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_078",
+                "text_079"
+              ]
+            },
+            "divider_081": {
+              "type": "_divider",
+              "settings": {}
+            },
+            "group_084": {
+              "type": "group",
+              "settings": {
+                "content_direction": "row",
+                "gap": 16,
+                "width": "fill",
+                "height": "fit",
+                "inherit_color_scheme": true,
+                "background_media": "none",
+                "border": "none",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "vertical_on_mobile": false,
+                "horizontal_alignment": "space-between",
+                "vertical_alignment": "center",
+                "padding-block-start": 14,
+                "padding-block-end": 14
+              },
+              "blocks": {
+                "text_082": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Real vanilla</p>",
+                    "type_preset": "h4",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                },
+                "text_083": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>The pod, not vanillin</p>",
+                    "type_preset": "h6",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left"
+                  }
+                }
+              },
+              "block_order": [
+                "text_082",
+                "text_083"
+              ]
+            },
+            "divider_085": {
+              "type": "_divider",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "text_043",
+            "text_044",
+            "divider_045",
+            "group_048",
+            "divider_049",
+            "group_052",
+            "divider_053",
+            "group_056",
+            "divider_057",
+            "group_060",
+            "divider_061",
+            "group_064",
+            "divider_065",
+            "group_068",
+            "divider_069",
+            "group_072",
+            "divider_073",
+            "group_076",
+            "divider_077",
+            "group_080",
+            "divider_081",
+            "group_084",
+            "divider_085"
+          ]
+        }
+      },
+      "block_order": [
+        "group_087",
+        "group_088"
+      ]
+    },
+    "kernel_manifesto": {
+      "type": "section",
+      "settings": {
+        "content_direction": "column",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 24,
+        "section_width": "full-width",
+        "section_height": "large",
+        "color_scheme": "scheme-6",
+        "background_media": "image",
+        "background_image": "shopify://shop_images/kernel-green-forest.jpg",
+        "background_image_position": "cover",
+        "toggle_overlay": true,
+        "overlay_color": "#1F1F1D8C",
+        "overlay_style": "solid",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "text_113": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Nothing extracted.<br>Nothing added back.</h2>",
+            "type_preset": "h1",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center"
+          }
+        },
+        "text_114": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Most protein cereals break food down into powders and build it back up. We start with whole nuts, seeds and oats, and stop there.</p>",
+            "type_preset": "paragraph",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center"
+          }
+        },
+        "button_115": {
+          "type": "button",
+          "settings": {
+            "label": "Why real food",
+            "link": "/pages/why-real-food",
+            "style_class": "button-secondary",
+            "width": "fit-content"
+          }
+        }
+      },
+      "block_order": [
+        "text_113",
+        "text_114",
+        "button_115"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "kernel_ingredients",
+    "kernel_manifesto"
+  ]
+}

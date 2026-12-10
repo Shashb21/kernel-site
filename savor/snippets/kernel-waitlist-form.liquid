@@ -1,0 +1,117 @@
+{%- doc -%}
+  Renders the pre-launch waitlist signup shown in place of the buy buttons for
+  products tagged `coming-soon`. Signups become customers tagged `waitlist` and
+  the product handle, so the launch email can target exactly these people.
+
+  @param {object} block - The buy-buttons block that owns the waitlist copy settings
+  @param {product} product - The product the visitor is waiting for
+
+  @example
+  {% render 'kernel-waitlist-form', block: block, product: product %}
+{%- enddoc -%}
+
+{%- assign form_id = 'KernelWaitlist-' | append: block.id -%}
+
+<div class="kernel-waitlist">
+  {%- if block.settings.coming_soon_heading != blank -%}
+    <p class="kernel-waitlist__heading h4">{{ block.settings.coming_soon_heading | escape }}</p>
+  {%- endif -%}
+  {%- if block.settings.coming_soon_text != blank -%}
+    <div class="kernel-waitlist__text rte">{{ block.settings.coming_soon_text }}</div>
+  {%- endif -%}
+
+  {%- form 'customer', id: form_id, class: 'kernel-waitlist__form' -%}
+    <input type="hidden" name="contact[tags]" value="waitlist,{{ product.handle }}">
+    {%- if form.posted_successfully? -%}
+      <p class="kernel-waitlist__status" role="status">{{ 'products.product.waitlist_success' | t }}</p>
+    {%- else -%}
+      <div class="kernel-waitlist__row">
+        <label class="visually-hidden" for="{{ form_id }}-email">{{ 'products.product.waitlist_email_label' | t }}</label>
+        <input
+          id="{{ form_id }}-email"
+          class="kernel-waitlist__input"
+          type="email"
+          name="contact[email]"
+          autocomplete="email"
+          autocapitalize="off"
+          spellcheck="false"
+          required
+          placeholder="{{ 'products.product.waitlist_email_label' | t }}"
+          {% if form.errors %}aria-invalid="true" aria-describedby="{{ form_id }}-error"{% endif %}
+        >
+        <button type="submit" class="button kernel-waitlist__button">
+          {{ block.settings.coming_soon_button | default: 'Join the waitlist' | escape }}
+        </button>
+      </div>
+      {%- if form.errors -%}
+        <p id="{{ form_id }}-error" class="kernel-waitlist__error" role="alert">
+          {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+        </p>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endform -%}
+</div>
+
+{% stylesheet %}
+  .kernel-waitlist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 20px;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .kernel-waitlist__heading,
+  .kernel-waitlist__text p {
+    margin: 0;
+  }
+
+  .kernel-waitlist__text {
+    max-width: 46ch;
+  }
+
+  .kernel-waitlist__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kernel-waitlist__input {
+    flex: 1 1 220px;
+    min-width: 0;
+    min-height: 48px;
+    padding-inline: 20px;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--style-border-radius-inputs, 32px);
+    background: var(--color-input-background);
+    color: var(--color-input-text);
+    font: inherit;
+  }
+
+  .kernel-waitlist__input:focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+
+  .kernel-waitlist__button {
+    flex: 0 0 auto;
+    min-height: 48px;
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kernel-waitlist__button:active {
+      transform: scale(0.97);
+    }
+  }
+
+  .kernel-waitlist__status,
+  .kernel-waitlist__error {
+    margin: 0;
+  }
+
+  .kernel-waitlist__error {
+    color: var(--color-error, #b3261e);
+  }
+
+{% endstylesheet %}
