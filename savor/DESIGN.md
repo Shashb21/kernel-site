@@ -78,3 +78,14 @@ Scale: h1 120, h2 56, h3 40, h4 20, h5 16, h6 12 (mono caps). Big stat numbers u
 ## Motion philosophy
 
 Quiet and physical. Buttons compress slightly on press (scale 0.97, 120ms, `cubic-bezier(0.16, 1, 0.3, 1)`); imagery zooms subtly on card hover. Nothing animates for visitors who prefer reduced motion.
+
+## Dark storefront (current)
+
+The storefront now runs dark, after David Protein, with the Puresport buy box and page structure.
+
+- **scheme-1** is the base: Ink `#1F1F1D` ground, Mist `#F5F5F3` text, Sand accent, Mist pill buttons with Ink text (Sand on hover).
+- **scheme-2** (Sand) is kept for the scrolling ticker strip; **scheme-3** (Olive) for the announcement bar, philosophy band, numbers band and waitlist close; **scheme-5** (White) for review cards.
+- The theme logo is the off-white primary logo; the black logo is the inverse. The footer repeats the logo oversized at low opacity.
+- Product titles are uppercase bold sans; headings stay Instrument Serif with one italic accent word.
+- The light version is preserved as the unpublished theme "Kernel Savor (light version)".
+- Photography: Unsplash licence placeholders in `brand/photos/`, to be replaced by Kernel's own shoot.
