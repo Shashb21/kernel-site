@@ -616,7 +616,8 @@
                 "type_preset": "h2",
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left"
+                "alignment": "left",
+                "padding-block-end": 12
               }
             },
             "text_044": {
@@ -1164,7 +1165,7 @@
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 24,
-        "section_width": "full-width",
+        "section_width": "page-width",
         "section_height": "large",
         "color_scheme": "scheme-6",
         "background_media": "image",

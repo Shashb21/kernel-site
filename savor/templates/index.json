@@ -5,6 +5,9 @@
       "settings": {
         "media_type_1": "image",
         "image_1": "shopify://shop_images/kernel-hero-dawn-valley.jpg",
+        "custom_mobile_media": true,
+        "media_type_1_mobile": "image",
+        "image_1_mobile": "shopify://shop_images/kernel-forest-path.jpg",
         "content_direction": "column",
         "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "flex-end",
@@ -788,7 +791,8 @@
                 "type_preset": "h2",
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left"
+                "alignment": "left",
+                "padding-block-end": 12
               }
             },
             "text_044": {
@@ -1669,7 +1673,7 @@
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 24,
-        "section_width": "full-width",
+        "section_width": "page-width",
         "section_height": "large",
         "color_scheme": "scheme-6",
         "background_media": "image",
@@ -1927,7 +1931,7 @@
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 24,
-        "section_width": "full-width",
+        "section_width": "page-width",
         "color_scheme": "scheme-3",
         "background_media": "image",
         "background_image": "shopify://shop_images/Beige_Pattern.png",
