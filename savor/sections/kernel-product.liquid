@@ -27,7 +27,9 @@
 -%}
 
 {%- if template.name == 'product' and product != blank -%}
-  {{ product | structured_data }}
+  <script type="application/ld+json">
+    {{ product | structured_data }}
+  </script>
 {%- endif -%}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
@@ -398,8 +400,10 @@
   .kernel-product__specs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
     margin: 0;
     border: 1px solid var(--color-border);
+    background: var(--color-border);
   }
 
   @media screen and (min-width: 750px) {
@@ -413,11 +417,7 @@
     flex-direction: column-reverse;
     gap: 4px;
     padding: 16px;
-    border-inline-end: 1px solid var(--color-border);
-  }
-
-  .kernel-product__spec:last-child {
-    border-inline-end: 0;
+    background: var(--color-background);
   }
 
   .kernel-product__spec dt {
