@@ -136,9 +136,9 @@
             {%- if section.settings.offer_tag != blank -%}
               <span class="kernel-product__offer-tag">{{ section.settings.offer_tag | escape }}</span>
             {%- endif -%}
-            <span class="kernel-product__offer-price">
-              {%- if coming_soon -%}{{ 'products.product.coming_soon' | t }}{%- else -%}{{ variant.price | money }}{%- endif -%}
-            </span>
+            {%- unless coming_soon -%}
+              <span class="kernel-product__offer-price">{{ variant.price | money }}</span>
+            {%- endunless -%}
           </div>
           {%- if coming_soon and section.settings.status_note != blank -%}
             <p class="kernel-product__offer-note">{{ section.settings.status_note | escape }}</p>
