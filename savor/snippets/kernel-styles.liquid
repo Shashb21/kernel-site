@@ -1,0 +1,33 @@
+{%- doc -%}
+  Global Kernel type and button refinements, rendered once from layout/theme.liquid.
+  Loads the italic cut of the heading font so an <em> inside any heading reads as the
+  brand serif's true italic (the "one italic word" headline style), and sets buttons
+  and small labels in the medium weight of the body sans.
+
+  @example
+  {% render 'kernel-styles' %}
+{%- enddoc -%}
+
+{%- assign kernel_heading_italic = settings.type_heading_font | font_modify: 'style', 'italic' -%}
+{%- assign kernel_body_medium = settings.type_body_font | font_modify: 'weight', '500' -%}
+<style>
+  {%- if kernel_heading_italic -%}
+    {{ kernel_heading_italic | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  {%- if kernel_body_medium -%}
+    {{ kernel_body_medium | font_face: font_display: 'swap' }}
+  {%- endif -%}
+
+  :where(h1, h2, h3, .h1, .h2, .h3) em,
+  .kernel-italic em {
+    font-family: var(--font-heading--family);
+    font-style: italic;
+  }
+
+  .button,
+  .button-secondary,
+  button.button {
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+</style>

@@ -361,6 +361,7 @@
       "sold_out": "Sold out",
       "coming_soon": "Coming soon",
       "media_thumb_label": "Show image {{ index }} of {{ count }}",
+      "select_label": "Select {{ option }}:",
       "view_full_details": "View full details",
       "variant_label": "Choose an option",
       "waitlist_email_label": "Email address",

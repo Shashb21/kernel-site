@@ -4,65 +4,74 @@
       "type": "kernel-product",
       "settings": {
         "eyebrow": "High-protein granola · 350g",
-        "status_note": "Launching soon. Join the waitlist for first access.",
+        "status_note": "Launching soon. Leave your email for first access to the first batch.",
         "reassurance": "One email at launch. Nothing else.",
-        "coming_soon_heading": "Be first to the bag",
+        "show_view_link": false,
+        "coming_soon_heading": "",
         "coming_soon_button": "Join the waitlist",
         "color_scheme": "scheme-1",
-        "padding-block-start": 40,
-        "padding-block-end": 80
+        "padding-block-start": 32,
+        "padding-block-end": 80,
+        "trust_line": "Unsubscribe anytime.",
+        "offer_title": "Join the waitlist",
+        "offer_tag": "First access",
+        "benefits_heading": "In every bag:"
       },
       "blocks": {
         "benefit_0": {
           "type": "benefit",
           "settings": {
-            "text": "High protein from nuts and seeds"
+            "text": "Protein from whole nuts and seeds",
+            "value": ""
           }
         },
         "benefit_1": {
           "type": "benefit",
           "settings": {
-            "text": "High fibre, nothing added to raise it"
+            "text": "Fibre from oats and chia, nothing added",
+            "value": ""
           }
         },
         "benefit_2": {
           "type": "benefit",
           "settings": {
-            "text": "Sweetened only with date syrup"
+            "text": "Sweetened only with date syrup",
+            "value": ""
           }
         },
         "benefit_3": {
           "type": "benefit",
           "settings": {
-            "text": "No isolates, gums or flavourings"
+            "text": "No isolates, gums or flavourings",
+            "value": ""
           }
         },
         "spec_0": {
           "type": "spec",
           "settings": {
             "value": "High",
-            "label": "Protein"
+            "label": "protein"
           }
         },
         "spec_1": {
           "type": "spec",
           "settings": {
             "value": "High",
-            "label": "Fibre"
+            "label": "fibre"
           }
         },
         "spec_2": {
           "type": "spec",
           "settings": {
             "value": "8",
-            "label": "Ingredients"
+            "label": "ingredients"
           }
         },
         "spec_3": {
           "type": "spec",
           "settings": {
             "value": "0",
-            "label": "Additives"
+            "label": "additives"
           }
         },
         "detail_0": {
@@ -113,32 +122,174 @@
         "detail_3"
       ]
     },
+    "kernel_ticker": {
+      "type": "marquee",
+      "settings": {
+        "movement_direction": "normal",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 14,
+        "padding-block-end": 14,
+        "gap_between_elements": 28
+      },
+      "blocks": {
+        "ticker_text_0": {
+          "type": "text",
+          "settings": {
+            "text": "<p>8 whole ingredients</p>",
+            "type_preset": "paragraph",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left"
+          }
+        },
+        "ticker_div_0": {
+          "type": "_divider",
+          "settings": {}
+        },
+        "ticker_text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>No protein isolates</p>",
+            "type_preset": "paragraph",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left"
+          }
+        },
+        "ticker_div_1": {
+          "type": "_divider",
+          "settings": {}
+        },
+        "ticker_text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sweetened only with dates</p>",
+            "type_preset": "paragraph",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left"
+          }
+        },
+        "ticker_div_2": {
+          "type": "_divider",
+          "settings": {}
+        },
+        "ticker_text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Built for training days and desk days</p>",
+            "type_preset": "paragraph",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left"
+          }
+        },
+        "ticker_div_3": {
+          "type": "_divider",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "ticker_text_0",
+        "ticker_div_0",
+        "ticker_text_1",
+        "ticker_div_1",
+        "ticker_text_2",
+        "ticker_div_2",
+        "ticker_text_3",
+        "ticker_div_3"
+      ]
+    },
+    "kernel_compare": {
+      "type": "kernel-compare",
+      "settings": {
+        "heading": "Most protein granola is built in a lab. <em>Ours</em> grew.",
+        "text": "<p>Plenty of high-protein cereals get there with powders, isolates and binders. We get there with oats, nuts and seeds.</p>",
+        "claim_column_label": "Claim",
+        "ours_label": "Kernel",
+        "theirs_label": "Others",
+        "footnote": "Others: typical high-protein granolas and cereals.",
+        "image": "shopify://shop_images/kernel-recover-ropes.jpg",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "row_0": {
+          "type": "row",
+          "settings": {
+            "label": "Protein from whole nuts and seeds",
+            "ours": "full",
+            "theirs": "half"
+          }
+        },
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "No protein isolates or powders",
+            "ours": "full",
+            "theirs": "empty"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "No gums, thickeners or flavourings",
+            "ours": "full",
+            "theirs": "half"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Sweetened only with date syrup",
+            "ours": "full",
+            "theirs": "empty"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Eight ingredients, all whole foods",
+            "ours": "full",
+            "theirs": "empty"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ]
+    },
     "kernel_numbers": {
       "type": "section",
       "settings": {
         "content_direction": "column",
-        "gap": 56,
+        "gap": 40,
         "section_width": "page-width",
-        "color_scheme": "scheme-2",
-        "padding-block-start": 100,
-        "padding-block-end": 100
+        "color_scheme": "scheme-1",
+        "padding-block-start": 88,
+        "padding-block-end": 88
       },
       "blocks": {
-        "text_006": {
+        "text_108": {
           "type": "text",
           "settings": {
-            "text": "<h2>Turn the bag over.</h2>",
+            "text": "<h2>Turn the bag <em>over</em>.</h2>",
             "type_preset": "h2",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left"
           }
         },
-        "group_016": {
+        "group_118": {
           "type": "group",
           "settings": {
             "content_direction": "row",
-            "gap": 48,
+            "gap": 40,
             "width": "fill",
             "height": "fit",
             "inherit_color_scheme": true,
@@ -151,11 +302,11 @@
             "vertical_alignment": "flex-start"
           },
           "blocks": {
-            "group_009": {
+            "group_111": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
-                "gap": 8,
+                "gap": 4,
                 "width": "fill",
                 "height": "fit",
                 "inherit_color_scheme": true,
@@ -165,13 +316,13 @@
                 "vertical_alignment_flex_direction_column": "center"
               },
               "blocks": {
-                "text_007": {
+                "text_109": {
                   "type": "text",
                   "settings": {
                     "text": "<p>8</p>",
                     "type_preset": "custom",
                     "font": "var(--font-heading--family)",
-                    "font_size": "11.5rem",
+                    "font_size": "7.5rem",
                     "line_height": "tight",
                     "letter_spacing": "tight",
                     "case": "none",
@@ -181,11 +332,11 @@
                     "alignment": "left"
                   }
                 },
-                "text_008": {
+                "text_110": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>whole ingredients, and that is the full list</p>",
-                    "type_preset": "h4",
+                    "text": "<p>whole ingredients, and that's the full list</p>",
+                    "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "narrow",
                     "alignment": "left"
@@ -193,15 +344,15 @@
                 }
               },
               "block_order": [
-                "text_007",
-                "text_008"
+                "text_109",
+                "text_110"
               ]
             },
-            "group_012": {
+            "group_114": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
-                "gap": 8,
+                "gap": 4,
                 "width": "fill",
                 "height": "fit",
                 "inherit_color_scheme": true,
@@ -211,13 +362,13 @@
                 "vertical_alignment_flex_direction_column": "center"
               },
               "blocks": {
-                "text_010": {
+                "text_112": {
                   "type": "text",
                   "settings": {
                     "text": "<p>0</p>",
                     "type_preset": "custom",
                     "font": "var(--font-heading--family)",
-                    "font_size": "11.5rem",
+                    "font_size": "7.5rem",
                     "line_height": "tight",
                     "letter_spacing": "tight",
                     "case": "none",
@@ -227,11 +378,11 @@
                     "alignment": "left"
                   }
                 },
-                "text_011": {
+                "text_113": {
                   "type": "text",
                   "settings": {
                     "text": "<p>isolates, gums or flavourings</p>",
-                    "type_preset": "h4",
+                    "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "narrow",
                     "alignment": "left"
@@ -239,15 +390,15 @@
                 }
               },
               "block_order": [
-                "text_010",
-                "text_011"
+                "text_112",
+                "text_113"
               ]
             },
-            "group_015": {
+            "group_117": {
               "type": "group",
               "settings": {
                 "content_direction": "column",
-                "gap": 8,
+                "gap": 4,
                 "width": "fill",
                 "height": "fit",
                 "inherit_color_scheme": true,
@@ -257,13 +408,13 @@
                 "vertical_alignment_flex_direction_column": "center"
               },
               "blocks": {
-                "text_013": {
+                "text_115": {
                   "type": "text",
                   "settings": {
                     "text": "<p>1</p>",
                     "type_preset": "custom",
                     "font": "var(--font-heading--family)",
-                    "font_size": "11.5rem",
+                    "font_size": "7.5rem",
                     "line_height": "tight",
                     "letter_spacing": "tight",
                     "case": "none",
@@ -273,11 +424,11 @@
                     "alignment": "left"
                   }
                 },
-                "text_014": {
+                "text_116": {
                   "type": "text",
                   "settings": {
                     "text": "<p>sweetener: date syrup</p>",
-                    "type_preset": "h4",
+                    "type_preset": "paragraph",
                     "width": "100%",
                     "max_width": "narrow",
                     "alignment": "left"
@@ -285,32 +436,21 @@
                 }
               },
               "block_order": [
-                "text_013",
-                "text_014"
+                "text_115",
+                "text_116"
               ]
             }
           },
           "block_order": [
-            "group_009",
-            "group_012",
-            "group_015"
+            "group_111",
+            "group_114",
+            "group_117"
           ]
-        },
-        "text_017": {
-          "type": "text",
-          "settings": {
-            "text": "<p>That's the whole label. No small print, no eleventh line hiding in a bracket.</p>",
-            "type_preset": "paragraph",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "left"
-          }
         }
       },
       "block_order": [
-        "text_006",
-        "group_016",
-        "text_017"
+        "text_108",
+        "group_118"
       ]
     },
     "kernel_ingredients": {
@@ -322,7 +462,7 @@
         "vertical_alignment": "flex-start",
         "gap": 64,
         "section_width": "page-width",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "padding-block-start": 96,
         "padding-block-end": 96
       },
@@ -817,67 +957,129 @@
         "group_055"
       ]
     },
-    "kernel_manifesto": {
+    "kernel_faq": {
+      "type": "kernel-faq",
+      "settings": {
+        "heading": "Questions, <em>answered</em>.",
+        "text": "<p>Anything else? Get in touch and we'll reply ourselves.</p>",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "q_0": {
+          "type": "question",
+          "settings": {
+            "question": "When does Daily Blend launch?",
+            "answer": "<p>Soon. Join the waitlist and we'll send one email the day it's ready to order.</p>",
+            "open": true
+          }
+        },
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "What's in it?",
+            "answer": "<p>Jumbo rolled oats, almonds, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup and coconut oil. That's the complete list.</p>",
+            "open": false
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where does the protein come from?",
+            "answer": "<p>Whole almonds and seeds: hemp, pumpkin, sunflower and chia. No isolates, powders or added protein of any kind.</p>",
+            "open": false
+          }
+        },
+        "q_3": {
+          "type": "question",
+          "settings": {
+            "question": "How should I eat it?",
+            "answer": "<p>Over Greek yoghurt after a session, with cold milk before an early start, or by the handful at your desk and on the hill.</p>",
+            "open": false
+          }
+        },
+        "q_4": {
+          "type": "question",
+          "settings": {
+            "question": "Does it contain allergens?",
+            "answer": "<p>It contains almonds (tree nuts) and oats. Full allergen and facility information will be on the pack at launch.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "q_0",
+        "q_1",
+        "q_2",
+        "q_3",
+        "q_4"
+      ]
+    },
+    "kernel_banner": {
       "type": "section",
       "settings": {
         "content_direction": "column",
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "large",
+        "gap": 20,
+        "section_width": "full-width",
+        "section_height": "medium",
         "color_scheme": "scheme-6",
         "background_media": "image",
         "background_image": "shopify://shop_images/kernel-green-forest.jpg",
         "background_image_position": "cover",
         "toggle_overlay": true,
-        "overlay_color": "#1F1F1D8C",
+        "overlay_color": "#1F1F1D80",
         "overlay_style": "solid",
-        "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-start": 88,
+        "padding-block-end": 88
       },
       "blocks": {
-        "text_080": {
+        "text_119": {
           "type": "text",
           "settings": {
-            "text": "<h2>Nothing extracted.<br>Nothing added back.</h2>",
-            "type_preset": "h1",
+            "text": "<h2>Real food, <em>trained</em> harder.</h2>",
+            "type_preset": "h2",
             "width": "100%",
             "max_width": "normal",
             "alignment": "center"
           }
         },
-        "text_081": {
+        "text_120": {
           "type": "text",
           "settings": {
-            "text": "<p>Most protein cereals break food down into powders and build it back up. We start with whole nuts, seeds and oats, and stop there.</p>",
+            "text": "<p>Eight whole ingredients for the gym before work, the desk after, and the hill at the weekend.</p>",
             "type_preset": "paragraph",
             "width": "100%",
             "max_width": "narrow",
             "alignment": "center"
           }
         },
-        "button_082": {
+        "button_121": {
           "type": "button",
           "settings": {
             "label": "Join the waitlist",
             "link": "/products/daily-blend-granola",
-            "style_class": "button",
+            "style_class": "button-secondary",
             "width": "fit-content"
           }
         }
       },
       "block_order": [
-        "text_080",
-        "text_081",
-        "button_082"
+        "text_119",
+        "text_120",
+        "button_121"
       ]
     }
   },
   "order": [
     "main",
+    "kernel_ticker",
+    "kernel_compare",
     "kernel_numbers",
     "kernel_ingredients",
-    "kernel_manifesto"
+    "kernel_faq",
+    "kernel_banner"
   ]
 }

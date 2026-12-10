@@ -1,0 +1,295 @@
+{% comment %}
+  Section contract.
+  Kernel footer: logo and short line beside an email signup, a single row of
+  menu links, then copyright, legal note and payment icons. Social icons show
+  only for the profiles that have a URL.
+  @example
+  <!-- sections/footer-group.json: { "type": "kernel-footer", "settings": { "menu": "footer" } } -->
+{% endcomment %}
+
+{%- liquid
+  assign logo = section.settings.logo | default: settings.logo_inverse | default: settings.logo
+  assign form_id = 'KernelFooterSignup-' | append: section.id
+  assign logo_style = 'height: ' | append: section.settings.logo_height | append: 'px;'
+-%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<footer
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-footer"
+  style="--kfo-pad-start: {{ section.settings['padding-block-start'] }}px; --kfo-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-footer__top">
+    <div class="kernel-footer__brand">
+      <a href="{{ routes.root_url }}" class="kernel-footer__logo-link">
+        {%- if logo != blank -%}
+          {{ logo | image_url: width: 600 | image_tag: loading: 'lazy', alt: shop.name, class: 'kernel-footer__logo', style: logo_style }}
+        {%- else -%}
+          <span class="kernel-footer__wordmark">{{ shop.name | escape }}</span>
+        {%- endif -%}
+      </a>
+      {%- if section.settings.tagline != blank -%}
+        <p class="kernel-footer__tagline">{{ section.settings.tagline | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_signup -%}
+      <div class="kernel-footer__signup">
+        {%- if section.settings.signup_heading != blank -%}
+          <p class="kernel-footer__signup-heading">{{ section.settings.signup_heading | escape }}</p>
+        {%- endif -%}
+        {%- form 'customer', id: form_id, class: 'kernel-footer__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter,waitlist">
+          {%- if form.posted_successfully? -%}
+            <p class="kernel-footer__status" role="status">{{ 'products.product.waitlist_success' | t }}</p>
+          {%- else -%}
+            <label class="visually-hidden" for="{{ form_id }}-email">{{ 'products.product.waitlist_email_label' | t }}</label>
+            <input
+              id="{{ form_id }}-email"
+              class="kernel-footer__input"
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+              placeholder="{{ 'products.product.waitlist_email_label' | t }}"
+            >
+            <button type="submit" class="kernel-footer__submit">{{ section.settings.signup_button | escape }}</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="kernel-footer__middle">
+    {%- assign menu = linklists[section.settings.menu] -%}
+    {%- if menu.links.size > 0 -%}
+      <nav class="kernel-footer__nav" aria-label="{{ menu.title | escape }}">
+        <ul class="kernel-footer__links" role="list">
+          {%- for link in menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <ul class="kernel-footer__social" role="list">
+      {%- if section.settings.instagram != blank -%}
+        <li><a href="{{ section.settings.instagram }}" target="_blank" rel="noopener"><span class="visually-hidden">Instagram</span><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      {%- endif -%}
+      {%- if section.settings.tiktok != blank -%}
+        <li><a href="{{ section.settings.tiktok }}" target="_blank" rel="noopener"><span class="visually-hidden">TikTok</span><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.3 1.8 3.8 4 4v3.1c-1.5 0-2.8-.4-4-1.2v6.3a5.8 5.8 0 1 1-5.8-5.8c.3 0 .7 0 1 .1v3.2a2.7 2.7 0 1 0 1.8 2.5V3h3z"/></svg></a></li>
+      {%- endif -%}
+      {%- if section.settings.strava != blank -%}
+        <li><a href="{{ section.settings.strava }}" target="_blank" rel="noopener"><span class="visually-hidden">Strava</span><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10.2 2 4 14h3.7l2.5-4.7 2.5 4.7h3.6L10.2 2zm5.9 12-1.8 3.5L12.5 14H9.8l4.5 8 4.5-8h-2.7z"/></svg></a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+
+  <div class="kernel-footer__bottom">
+    <div class="kernel-footer__legal">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}.{% if section.settings.legal_note != blank %} {{ section.settings.legal_note | escape }}{% endif %}</p>
+    </div>
+    {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+      <ul class="kernel-footer__payments" role="list">
+        {%- for type in shop.enabled_payment_types -%}
+          <li>{{ type | payment_type_svg_tag: class: 'kernel-footer__payment' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% stylesheet %}
+  .kernel-footer {
+    padding-block: var(--kfo-pad-start, 72px) var(--kfo-pad-end, 40px);
+  }
+
+  .kernel-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .kernel-footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding-block-end: 40px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-footer__top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+      align-items: end;
+    }
+  }
+
+  .kernel-footer__logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .kernel-footer__wordmark {
+    font-family: var(--font-heading--family);
+    font-size: 2.5rem;
+  }
+
+  .kernel-footer__tagline {
+    max-width: 40ch;
+    margin: 20px 0 0;
+    opacity: 0.75;
+  }
+
+  .kernel-footer__signup-heading {
+    margin: 0 0 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .kernel-footer__form {
+    display: flex;
+    border-block-end: 1px solid currentColor;
+  }
+
+  .kernel-footer__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  .kernel-footer__input::placeholder {
+    color: inherit;
+    opacity: 0.6;
+  }
+
+  .kernel-footer__input:focus-visible {
+    outline: none;
+  }
+
+  .kernel-footer__form:focus-within {
+    border-block-end-width: 2px;
+  }
+
+  .kernel-footer__submit {
+    flex: 0 0 auto;
+    padding: 0 0 0 16px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .kernel-footer__status {
+    margin: 0;
+    padding-block: 12px;
+  }
+
+  .kernel-footer__middle {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px 32px;
+    padding-block: 24px;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .kernel-footer__links,
+  .kernel-footer__social,
+  .kernel-footer__payments {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-footer__links {
+    gap: 12px 28px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .kernel-footer__links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .kernel-footer__social {
+    gap: 20px;
+  }
+
+  .kernel-footer__social:empty {
+    display: none;
+  }
+
+  .kernel-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px 32px;
+    padding-block-start: 24px;
+  }
+
+  .kernel-footer__legal p {
+    max-width: 72ch;
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    opacity: 0.7;
+  }
+
+  .kernel-footer__payments {
+    gap: 6px;
+  }
+
+  .kernel-footer__payment {
+    display: block;
+    width: 38px;
+    height: 24px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel footer",
+  "class": "kernel-footer-section",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Uses the inverse logo from theme settings if empty." },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 80, "step": 2, "unit": "px", "default": 36 },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "High-protein granola made from eight whole ingredients." },
+    { "type": "header", "content": "Email signup" },
+    { "type": "checkbox", "id": "show_signup", "label": "Show email signup", "default": true },
+    { "type": "text", "id": "signup_heading", "label": "Signup heading", "default": "One email at launch" },
+    { "type": "text", "id": "signup_button", "label": "Signup button", "default": "Join" },
+    { "type": "header", "content": "Links" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
+    { "type": "url", "id": "instagram", "label": "Instagram URL" },
+    { "type": "url", "id": "tiktok", "label": "TikTok URL" },
+    { "type": "url", "id": "strava", "label": "Strava URL" },
+    { "type": "header", "content": "Bottom row" },
+    { "type": "text", "id": "legal_note", "label": "Legal note", "default": "All rights reserved." },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "header", "content": "Layout" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-4" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [ { "name": "Kernel footer" } ]
+}
+{% endschema %}

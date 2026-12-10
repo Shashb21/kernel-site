@@ -1,0 +1,225 @@
+{% comment %}
+  Section contract.
+  "Us vs others" comparison: a headline, two column labels and rows of claims,
+  each scored with a filled, half or empty dot per column, beside a tall image.
+  Each row is a block so claims can be added, reordered or removed.
+  @example
+  <!-- templates/index.json: { "type": "kernel-compare", "blocks": { "r1": { "type": "row", "settings": { "label": "No protein isolates", "ours": "full", "theirs": "empty" } } } } -->
+{% endcomment %}
+
+{%- capture kernel_dot_full -%}<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="currentColor"/></svg>{%- endcapture -%}
+{%- capture kernel_dot_half -%}<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 1.75a9.25 9.25 0 0 1 0 18.5z" fill="currentColor"/></svg>{%- endcapture -%}
+{%- capture kernel_dot_empty -%}<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.25" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>{%- endcapture -%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-compare"
+  style="--kc-pad-start: {{ section.settings['padding-block-start'] }}px; --kc-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-compare__grid{% if section.settings.image == blank %} kernel-compare__grid--no-image{% endif %}">
+    <div class="kernel-compare__table-wrap">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="kernel-compare__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="kernel-compare__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      <table class="kernel-compare__table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">{{ section.settings.claim_column_label | escape }}</span></th>
+            <th scope="col" class="kernel-compare__col">{{ section.settings.ours_label | escape }}</th>
+            <th scope="col" class="kernel-compare__col">{{ section.settings.theirs_label | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr class="kernel-compare__row" {{ block.shopify_attributes }}>
+              <th scope="row" class="kernel-compare__claim">{{ block.settings.label | escape }}</th>
+              {%- for score in (1..2) -%}
+                {%- if forloop.first -%}{%- assign value = block.settings.ours -%}{%- else -%}{%- assign value = block.settings.theirs -%}{%- endif -%}
+                <td class="kernel-compare__cell kernel-compare__cell--{% if forloop.first %}ours{% else %}theirs{% endif %}">
+                  {%- case value -%}
+                    {%- when 'full' -%}{{ kernel_dot_full }}<span class="visually-hidden">{{ 'Yes' }}</span>
+                    {%- when 'half' -%}{{ kernel_dot_half }}<span class="visually-hidden">{{ 'Sometimes' }}</span>
+                    {%- else -%}{{ kernel_dot_empty }}<span class="visually-hidden">{{ 'No' }}</span>
+                  {%- endcase -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+
+      {%- if section.settings.footnote != blank -%}
+        <p class="kernel-compare__footnote">{{ section.settings.footnote | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.image != blank -%}
+      <div class="kernel-compare__media">
+        {{
+          section.settings.image
+          | image_url: width: 1600
+          | image_tag:
+            widths: '600, 800, 1000, 1200, 1600',
+            sizes: '(min-width: 990px) 45vw, 100vw',
+            loading: 'lazy',
+            class: 'kernel-compare__image'
+        }}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .kernel-compare {
+    padding-block: var(--kc-pad-start, 80px) var(--kc-pad-end, 80px);
+  }
+
+  .kernel-compare__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-compare__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: stretch;
+    }
+
+    .kernel-compare__grid--no-image {
+      grid-template-columns: minmax(0, 760px);
+    }
+  }
+
+  .kernel-compare__heading {
+    margin: 0 0 16px;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.05;
+    color: var(--color-foreground-heading);
+    text-wrap: balance;
+  }
+
+  .kernel-compare__text {
+    max-width: 52ch;
+    margin-block-end: 24px;
+  }
+
+  .kernel-compare__text p {
+    margin: 0;
+  }
+
+  .kernel-compare__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block-start: 16px;
+  }
+
+  .kernel-compare__col {
+    width: 22%;
+    padding-block: 12px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .kernel-compare__row {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .kernel-compare__row:last-child {
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .kernel-compare__claim {
+    padding: 22px 16px 22px 0;
+    font-weight: 400;
+    text-align: start;
+    line-height: 1.35;
+  }
+
+  .kernel-compare__cell {
+    text-align: center;
+    vertical-align: middle;
+    line-height: 0;
+  }
+
+  .kernel-compare__cell--ours {
+    color: var(--color-primary);
+  }
+
+  .kernel-compare__cell--theirs {
+    color: var(--color-foreground);
+  }
+
+  .kernel-compare__footnote {
+    margin: 16px 0 0;
+    font-size: 0.75rem;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70, 0.7));
+  }
+
+  .kernel-compare__media {
+    min-height: 320px;
+  }
+
+  .kernel-compare__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-compare__image {
+      aspect-ratio: auto;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel comparison",
+  "class": "kernel-compare-section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Most protein granola is built in a lab. <em>Ours</em> grew." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "claim_column_label", "label": "Claim column label (screen readers)", "default": "Claim" },
+    { "type": "text", "id": "ours_label", "label": "Our column label", "default": "Kernel" },
+    { "type": "text", "id": "theirs_label", "label": "Other column label", "default": "Others" },
+    { "type": "text", "id": "footnote", "label": "Footnote" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Claim", "default": "No protein isolates" },
+        { "type": "select", "id": "ours", "label": "Our score", "options": [ { "value": "full", "label": "Full" }, { "value": "half", "label": "Half" }, { "value": "empty", "label": "Empty" } ], "default": "full" },
+        { "type": "select", "id": "theirs", "label": "Others' score", "options": [ { "value": "full", "label": "Full" }, { "value": "half", "label": "Half" }, { "value": "empty", "label": "Empty" } ], "default": "empty" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kernel comparison",
+      "blocks": [
+        { "type": "row", "settings": { "label": "Protein from whole nuts and seeds", "ours": "full", "theirs": "half" } },
+        { "type": "row", "settings": { "label": "No protein isolates", "ours": "full", "theirs": "empty" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,150 @@
+{% comment %}
+  Section contract.
+  Frequently asked questions: heading and short intro on the left, a list of
+  question/answer dropdowns on the right. Each question is a block.
+  @example
+  <!-- templates/index.json: { "type": "kernel-faq", "blocks": { "q1": { "type": "question", "settings": { "question": "When does it launch?" } } } } -->
+{% endcomment %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-faq"
+  style="--kf-pad-start: {{ section.settings['padding-block-start'] }}px; --kf-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-faq__grid">
+    <div class="kernel-faq__intro">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="kernel-faq__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="kernel-faq__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+    <div class="kernel-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="kernel-faq__item" {{ block.shopify_attributes }} {% if block.settings.open %}open{% endif %}>
+          <summary class="kernel-faq__question">{{ block.settings.question | escape }}</summary>
+          <div class="kernel-faq__answer rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .kernel-faq {
+    padding-block: var(--kf-pad-start, 80px) var(--kf-pad-end, 80px);
+  }
+
+  .kernel-faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-faq__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 64px;
+    }
+  }
+
+  .kernel-faq__heading {
+    margin: 0 0 16px;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1.05;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-faq__text {
+    max-width: 40ch;
+  }
+
+  .kernel-faq__text p {
+    margin: 0;
+  }
+
+  .kernel-faq__list {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .kernel-faq__item {
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .kernel-faq__question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 22px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .kernel-faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .kernel-faq__question::after {
+    content: '+';
+    flex: 0 0 auto;
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .kernel-faq__item[open] > .kernel-faq__question::after {
+    content: '\2212';
+  }
+
+  .kernel-faq__answer {
+    max-width: 62ch;
+    padding-block-end: 22px;
+  }
+
+  .kernel-faq__answer > :first-child {
+    margin-block-start: 0;
+  }
+
+  .kernel-faq__answer > :last-child {
+    margin-block-end: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel FAQ",
+  "class": "kernel-faq-section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Questions, <em>answered</em>." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "When does it launch?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Join the waitlist and we'll email you the day it's ready.</p>" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kernel FAQ",
+      "blocks": [
+        { "type": "question" }
+      ]
+    }
+  ]
+}
+{% endschema %}

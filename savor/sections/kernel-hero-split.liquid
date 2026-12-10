@@ -1,0 +1,176 @@
+{% comment %}
+  Section contract.
+  Editorial split hero: headline with an optional italic accent word, a short
+  line and one button on the left, a large image on the right. On mobile the
+  image sits on top. Wrap a word in italics in the heading field to get the
+  brand serif's italic accent.
+  @example
+  <!-- templates/index.json: { "type": "kernel-hero-split", "settings": { "heading": "Granola that <em>actually</em> keeps up." } } -->
+{% endcomment %}
+
+{%- liquid
+  assign image = section.settings.image
+  assign mobile_image = section.settings.mobile_image | default: image
+-%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-hero-split kernel-hero-split--{{ section.settings.image_position }}"
+  style="--khs-pad-start: {{ section.settings['padding-block-start'] }}px; --khs-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-hero-split__grid">
+    <div class="kernel-hero-split__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="kernel-hero-split__eyebrow h6">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1 class="kernel-hero-split__heading">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="kernel-hero-split__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="button kernel-hero-split__button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="kernel-hero-split__media">
+      {%- if image != blank -%}
+        <picture>
+          {%- if section.settings.mobile_image != blank -%}
+            <source media="(max-width: 749px)" srcset="{{ mobile_image | image_url: width: 1000 }}">
+          {%- endif -%}
+          {{
+            image
+            | image_url: width: 2000
+            | image_tag:
+              widths: '600, 800, 1000, 1400, 1800, 2000',
+              sizes: '(min-width: 990px) 55vw, 100vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              class: 'kernel-hero-split__image'
+          }}
+        </picture>
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'kernel-hero-split__image kernel-hero-split__image--placeholder' }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .kernel-hero-split {
+    padding-block: var(--khs-pad-start, 32px) var(--khs-pad-end, 64px);
+  }
+
+  .kernel-hero-split__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .kernel-hero-split__media {
+    order: -1;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-hero-split__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 64px;
+      min-height: min(78vh, 760px);
+    }
+
+    .kernel-hero-split__media {
+      order: 0;
+      align-self: stretch;
+    }
+
+    .kernel-hero-split--left .kernel-hero-split__media {
+      order: -1;
+    }
+  }
+
+  .kernel-hero-split__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .kernel-hero-split__eyebrow,
+  .kernel-hero-split__heading {
+    margin: 0;
+  }
+
+  .kernel-hero-split__heading {
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+    text-wrap: balance;
+  }
+
+  .kernel-hero-split__text {
+    max-width: 44ch;
+    font-size: 1.0625rem;
+  }
+
+  .kernel-hero-split__text p {
+    margin: 0;
+  }
+
+  .kernel-hero-split__button {
+    margin-block-start: 8px;
+  }
+
+  .kernel-hero-split__media picture,
+  .kernel-hero-split__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .kernel-hero-split__image {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-hero-split__image {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+  }
+
+  .kernel-hero-split__image--placeholder {
+    background: var(--color-input-background);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel split hero",
+  "class": "kernel-hero-split-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label above heading" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Put one word in italics for the serif accent.", "default": "Granola that <em>actually</em> keeps up." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>High-protein granola from eight whole ingredients.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the waitlist" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image", "info": "Optional. Uses the main image if empty." },
+    { "type": "select", "id": "image_position", "label": "Image position on desktop", "options": [ { "value": "right", "label": "Right" }, { "value": "left", "label": "Left" } ], "default": "right" },
+    { "type": "header", "content": "Layout" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [ { "name": "Kernel split hero" } ]
+}
+{% endschema %}

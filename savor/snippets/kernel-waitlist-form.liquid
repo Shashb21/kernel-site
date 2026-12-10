@@ -5,6 +5,7 @@
 
   @param {object} block - The buy-buttons block that owns the waitlist copy settings
   @param {product} product - The product the visitor is waiting for
+  @param {string} [layout] - 'stacked' puts a full-width input above a full-width button
 
   @example
   {% render 'kernel-waitlist-form', block: block, product: product %}
@@ -12,7 +13,7 @@
 
 {%- assign form_id = 'KernelWaitlist-' | append: block.id -%}
 
-<div class="kernel-waitlist">
+<div class="kernel-waitlist{% if layout == 'stacked' %} kernel-waitlist--stacked{% endif %}">
   {%- if block.settings.coming_soon_heading != blank -%}
     <p class="kernel-waitlist__heading h4">{{ block.settings.coming_soon_heading | escape }}</p>
   {%- endif -%}
@@ -103,6 +104,17 @@
     .kernel-waitlist__button:active {
       transform: scale(0.97);
     }
+  }
+
+  .kernel-waitlist--stacked .kernel-waitlist__row {
+    flex-direction: column;
+  }
+
+  .kernel-waitlist--stacked .kernel-waitlist__input,
+  .kernel-waitlist--stacked .kernel-waitlist__button {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 54px;
   }
 
   .kernel-waitlist__status,
