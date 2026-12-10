@@ -62,7 +62,7 @@
             "text_003": {
               "type": "text",
               "settings": {
-                "text": "<p>High-protein granola from eight whole ingredients. For the 6am session, the desk after, and the summit at the weekend.</p>",
+                "text": "<p>A source of protein and high in fibre, from eight whole ingredients. For the 6am session, the desk after, and the summit at the weekend.</p>",
                 "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "narrow",
@@ -172,7 +172,7 @@
     "kernel_product": {
       "type": "kernel-product",
       "settings": {
-        "eyebrow": "High-protein granola · 350g",
+        "eyebrow": "Source of protein · High fibre · 350g",
         "status_note": "One email when the first batch is ready.",
         "reassurance": "One email at launch. Nothing else.",
         "show_view_link": true,
@@ -194,15 +194,15 @@
         "benefit_0": {
           "type": "benefit",
           "settings": {
-            "text": "Protein from whole nuts and seeds",
-            "value": "High"
+            "text": "Source of protein",
+            "value": "Nuts & seeds"
           }
         },
         "benefit_1": {
           "type": "benefit",
           "settings": {
-            "text": "Fibre from oats and chia",
-            "value": "High"
+            "text": "High fibre",
+            "value": "Oats & chia"
           }
         },
         "benefit_2": {
@@ -222,7 +222,7 @@
         "spec_0": {
           "type": "spec",
           "settings": {
-            "value": "High",
+            "value": "Source of",
             "label": "protein"
           }
         },

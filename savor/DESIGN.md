@@ -86,6 +86,6 @@ The storefront now runs dark, after David Protein, with the Puresport buy box an
 - **scheme-1** is the base: Ink `#1F1F1D` ground, Mist `#F5F5F3` text, Sand accent, Mist pill buttons with Ink text (Sand on hover).
 - **scheme-2** (Sand) is kept for the scrolling ticker strip; **scheme-3** (Olive) for the announcement bar, philosophy band, numbers band and waitlist close; **scheme-5** (White) for review cards.
 - The theme logo is the off-white primary logo; the black logo is the inverse. The footer repeats the logo oversized at low opacity.
-- Product titles are uppercase bold sans; headings stay Instrument Serif with one italic accent word.
+- Nutrition claims: "Source of protein" and "High fibre" (not "high protein"). Product titles are uppercase bold sans; headings stay Instrument Serif with one italic accent word.
 - The light version is preserved as the unpublished theme "Kernel Savor (light version)".
 - Photography: Unsplash licence placeholders in `brand/photos/`, to be replaced by Kernel's own shoot.
