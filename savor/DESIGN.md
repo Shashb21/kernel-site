@@ -2,7 +2,7 @@
 
 ## Brand overview
 
-Kernel makes high-protein granola from ten whole ingredients: oats, nuts, seeds, raw honey and real vanilla. The first product is Daily Blend Granola, 350g, currently in pre-launch (coming soon, waitlist only). The audience is men who train: office jobs, but in the gym before work, racing Hyrox, or in the mountains at the weekend. They read the back of the box. The store should sit between a modern supplement brand (AG1, IM8, Puresport, Neutonic) and a whole-food company, with the restraint of The North Face and Arc'teryx: bold colour fields, confident type, honest food.
+Kernel makes high-protein granola from eight whole ingredients: jumbo rolled oats, almonds, hemp, pumpkin, sunflower and chia seeds, date syrup and coconut oil. The first product is Daily Blend Granola, 350g, currently in pre-launch (coming soon, waitlist only). The audience is men who train: office jobs, but in the gym before work, racing Hyrox, or in the mountains at the weekend. They read the back of the box. The store should sit between a modern supplement brand (AG1, IM8, Puresport, Neutonic) and a whole-food company, with the restraint of The North Face and Arc'teryx: bold colour fields, confident type, honest food.
 
 ## Design thesis
 
@@ -58,7 +58,7 @@ Scale: h1 120, h2 56, h3 40, h4 20, h5 16, h6 12 (mono caps). Big stat numbers u
 
 - **Primary button**: pill, mono uppercase label, ink on light grounds, sand on olive and ink grounds, hover shifts to olive or mist.
 - **Secondary button**: pill outline in the text color, fills on hover.
-- **Spec grid**: 2×2 bordered grid of serif values over mono labels (Protein, Fibre, Ingredients, Additives).
+- **Product block** (`sections/kernel-product.liquid`): the one ecommerce buy box, used as the product page's main section and directly under the homepage hero. Swipeable 4:5 gallery with thumbnails, mono label, serif title, coming-soon badge or price, description, key benefits with check icons, a bordered spec row (Protein, Fibre, Ingredients, Additives), size, waitlist or add to cart, and detail dropdowns.
 - **Ingredient ledger**: rows of subheading name and mono benefit separated by hairline dividers.
 - **Product card**: white card, square image, "Coming soon" badge on olive while the product is tagged `coming-soon`.
 - **Waitlist form**: pill input with a primary pill button. On the product page it replaces the buy buttons while the product carries the `coming-soon` tag, and tags signups `waitlist` plus the product handle.

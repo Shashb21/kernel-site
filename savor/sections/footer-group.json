@@ -111,7 +111,7 @@
             "vertical_alignment_flex_direction_column": "center"
           },
           "blocks": {
-            "logo_130": {
+            "logo_099": {
               "type": "logo",
               "settings": {
                 "inverse": true,
@@ -119,10 +119,10 @@
                 "pixel_height": 32
               }
             },
-            "text_131": {
+            "text_100": {
               "type": "text",
               "settings": {
-                "text": "<p>High-protein granola made from ten real ingredients. Nothing extracted, nothing added back.</p>",
+                "text": "<p>High-protein granola made from eight whole ingredients. Nothing extracted, nothing added back.</p>",
                 "type_preset": "paragraph",
                 "width": "100%",
                 "max_width": "normal",
@@ -131,8 +131,8 @@
             }
           },
           "block_order": [
-            "logo_130",
-            "text_131"
+            "logo_099",
+            "text_100"
           ]
         }
       },
