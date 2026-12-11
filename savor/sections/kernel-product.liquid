@@ -477,15 +477,18 @@
         const unit = subscribing && planPrice != null ? planPrice : variant.price;
         const pack = $('[data-kp-pack]:checked');
         const qty = pack ? Number(pack.value) || 1 : 1;
-        const discount = pack ? Number(pack.dataset.discount) || 0 : 0;
+        // Pack discounts are automatic discounts on one-time purchases only.
+        const discount = pack && !subscribing ? Number(pack.dataset.discount) || 0 : 0;
         qtyInput.value = qty;
 
         $$('[data-kp-pack]').forEach((input) => {
           const tile = input.closest('.kernel-product__pack');
           const q = Number(input.value) || 1;
-          const d = Number(input.dataset.discount) || 0;
+          const d = subscribing ? 0 : Number(input.dataset.discount) || 0;
           const full = tile.querySelector('[data-kp-pack-full]');
-          if (full) full.textContent = money(unit * q);
+          if (full) { full.textContent = money(unit * q); full.hidden = d === 0; }
+          const badge = tile.querySelector('.kernel-product__pack-badge');
+          if (badge && Number(input.dataset.discount) > 0) badge.hidden = subscribing;
           tile.querySelector('[data-kp-pack-total]').textContent = money(unit * q * (100 - d) / 100);
           const each = tile.querySelector('[data-kp-pack-each]');
           if (each) each.textContent = money(unit * (100 - d) / 100);
@@ -1210,7 +1213,7 @@
         { "type": "number", "id": "quantity", "label": "Bags", "default": 1 },
         { "type": "text", "id": "label", "label": "Label", "default": "1 bag" },
         { "type": "text", "id": "badge", "label": "Badge", "info": "Optional, e.g. Best value." },
-        { "type": "range", "id": "discount_percent", "label": "Discount shown", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 0, "info": "Display only. Set this only if an automatic discount with the same percentage exists in Discounts, or customers will be charged a different price at checkout." }
+        { "type": "range", "id": "discount_percent", "label": "Discount shown", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 0, "info": "Display only, for one-time purchases. Set this only if an automatic discount with the same percentage and minimum quantity exists in Discounts, or customers will be charged a different price at checkout." }
       ]
     },
     {

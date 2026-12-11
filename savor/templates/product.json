@@ -136,8 +136,8 @@
           "settings": {
             "quantity": 2,
             "label": "2 bags",
-            "badge": "",
-            "discount_percent": 0
+            "badge": "Save 10%",
+            "discount_percent": 10
           }
         },
         "pack_2": {
@@ -145,8 +145,8 @@
           "settings": {
             "quantity": 3,
             "label": "3 bags",
-            "badge": "",
-            "discount_percent": 0
+            "badge": "Save 15%",
+            "discount_percent": 15
           }
         }
       },
