@@ -359,7 +359,7 @@
 
               {%- if launch_preview -%}
                 <button type="button" class="button kernel-product__add" disabled>
-                  {{ 'products.product.add_to_cart' | t }} · <span data-kp-total>{{ start_total | money }}</span>
+                  <span>{{ 'products.product.add_to_cart' | t }} · <span data-kp-total>{{ start_total | money }}</span></span>
                 </button>
                 <p class="kernel-product__preview-note">{{ section.settings.preview_note | escape }}</p>
               {%- else -%}
