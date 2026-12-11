@@ -81,9 +81,30 @@
     requestAnimationFrame(tick);
   };
 
+  // Items inside a sideways-scrolling row (review track, mobile tile rail) may never
+  // intersect the viewport horizontally, so they are revealed together with their row.
+  const rows = new Map();
+  const findScroller = (el, scope) => {
+    for (let p = el.parentElement; p && p !== scope; p = p.parentElement) {
+      const ox = getComputedStyle(p).overflowX;
+      if ((ox === 'auto' || ox === 'scroll') && p.scrollWidth > p.clientWidth + 4) return p;
+    }
+    return null;
+  };
+
   const io = new IntersectionObserver(
     (entries) => {
-      const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+      const visible = [];
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        if (rows.has(e.target)) {
+          visible.push(...rows.get(e.target));
+          rows.delete(e.target);
+          io.unobserve(e.target);
+        } else {
+          visible.push(e.target);
+        }
+      });
       visible.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
       visible.forEach((el, idx) => {
         el.style.setProperty('--k-delay', `${Math.min(idx, MAX_STEPS) * STEP}ms`);
@@ -118,7 +139,16 @@
       } else {
         el.classList.add('k-reveal');
       }
-      io.observe(el);
+      const row = findScroller(el, scope);
+      if (row) {
+        if (!rows.has(row)) {
+          rows.set(row, []);
+          io.observe(row);
+        }
+        rows.get(row).push(el);
+      } else {
+        io.observe(el);
+      }
     });
 
     // Large standalone images settle from a slight zoom.
