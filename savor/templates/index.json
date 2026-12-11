@@ -1,95 +1,20 @@
 {
   "sections": {
     "kernel_hero": {
-      "type": "hero",
+      "type": "kernel-hero-split",
       "settings": {
-        "media_type_1": "image",
-        "image_1": "shopify://shop_images/kernel-x-summit-view.jpg",
-        "custom_mobile_media": true,
-        "media_type_1_mobile": "image",
-        "image_1_mobile": "shopify://shop_images/kernel-x-summit-climb.jpg",
-        "content_direction": "column",
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 16,
-        "section_width": "page-width",
-        "section_height": "full-screen",
-        "color_scheme": "scheme-6",
-        "toggle_overlay": true,
-        "overlay_color": "#00000099",
-        "overlay_style": "gradient",
-        "gradient_direction": "to top",
-        "padding-block-start": 0,
+        "eyebrow": "Daily Blend Granola · Coming soon",
+        "heading": "Granola that <em>actually</em> keeps up.",
+        "text": "<p>A source of protein and high in fibre, from eight whole ingredients. For the 6am session, the desk after, and the summit at the weekend.</p>",
+        "button_label": "Join the waitlist",
+        "button_link": "/products/daily-blend-granola",
+        "image": "shopify://shop_images/kernel-hero-green-peak.jpg",
+        "mobile_image": "shopify://shop_images/kernel-hero-green-peak-wide.jpg",
+        "image_position": "right",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 24,
         "padding-block-end": 56
-      },
-      "blocks": {
-        "group_005": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "gap": 20,
-            "width": "custom",
-            "height": "fit",
-            "inherit_color_scheme": true,
-            "background_media": "none",
-            "border": "none",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "custom_width": 60,
-            "padding-block-end": 24
-          },
-          "blocks": {
-            "text_001": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Daily Blend Granola · Coming soon</p>",
-                "type_preset": "h6",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left"
-              }
-            },
-            "text_002": {
-              "type": "text",
-              "settings": {
-                "text": "<h1>Granola that <em>actually</em> keeps up.</h1>",
-                "type_preset": "h1",
-                "width": "100%",
-                "max_width": "narrow",
-                "alignment": "left"
-              }
-            },
-            "text_003": {
-              "type": "text",
-              "settings": {
-                "text": "<p>A source of protein and high in fibre, from eight whole ingredients. For the 6am session, the desk after, and the summit at the weekend.</p>",
-                "type_preset": "paragraph",
-                "width": "100%",
-                "max_width": "narrow",
-                "alignment": "left"
-              }
-            },
-            "button_004": {
-              "type": "button",
-              "settings": {
-                "label": "Join the waitlist",
-                "link": "/products/daily-blend-granola",
-                "style_class": "button",
-                "width": "fit-content"
-              }
-            }
-          },
-          "block_order": [
-            "text_001",
-            "text_002",
-            "text_003",
-            "button_004"
-          ]
-        }
-      },
-      "block_order": [
-        "group_005"
-      ]
+      }
     },
     "kernel_ticker": {
       "type": "marquee",
