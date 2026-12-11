@@ -129,7 +129,7 @@
       "type": "marquee",
       "settings": {
         "movement_direction": "normal",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-3",
         "padding-block-start": 14,
         "padding-block-end": 14,
         "gap_between_elements": 28
@@ -214,7 +214,7 @@
         "review_for_label": "Review for",
         "shop_label": "Shop",
         "verified_label": "Early taster",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "card_color_scheme": "scheme-5",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -633,7 +633,7 @@
       "settings": {
         "heading": "Questions, <em>answered</em>.",
         "text": "<p>Anything else? Get in touch and we'll reply ourselves.</p>",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "padding-block-start": 88,
         "padding-block-end": 88
       },
@@ -701,7 +701,7 @@
         "background_image": "shopify://shop_images/kernel-x-ridge-bw.jpg",
         "background_image_position": "cover",
         "toggle_overlay": true,
-        "overlay_color": "#1F1F1D66",
+        "overlay_color": "#00000033",
         "overlay_style": "solid",
         "padding-block-start": 88,
         "padding-block-end": 88

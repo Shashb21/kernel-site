@@ -32,6 +32,12 @@
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-schemes' -%}
     {%- render 'kernel-styles' -%}
+    {%- if settings.kernel_scroll_reveal -%}
+      <script>
+        window.KernelMotion = { parallax: {{ settings.kernel_parallax | json }}, countUp: {{ settings.kernel_count_up | json }} };
+      </script>
+      <script src="{{ 'kernel-motion.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}

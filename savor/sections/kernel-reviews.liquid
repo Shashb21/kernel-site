@@ -114,7 +114,7 @@
     justify-content: center;
     gap: 8px;
     margin: 0;
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .kernel-reviews__divider {
@@ -125,8 +125,9 @@
     margin: 0;
     font-family: var(--font-heading--family);
     font-weight: 400;
-    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    font-size: var(--font-h2--size);
     line-height: 1.02;
+    letter-spacing: -0.01em;
     color: var(--color-foreground-heading);
   }
 
@@ -208,7 +209,7 @@
   }
 
   .kernel-reviews__quote {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.55;
   }
 
@@ -224,7 +225,7 @@
   }
 
   .kernel-reviews__name {
-    font-weight: 700;
+    font-weight: 500;
   }
 
   .kernel-reviews__verified {
@@ -259,7 +260,7 @@
     flex: 1 1 auto;
     min-width: 0;
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 500;
   }
 
   .kernel-reviews__product-name span {
@@ -273,9 +274,9 @@
     border-radius: 999px;
     background: var(--color-foreground);
     color: var(--color-background);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: var(--k-label-size);
+    font-weight: 500;
+    letter-spacing: var(--k-label-tracking);
     text-decoration: none;
     text-transform: uppercase;
   }
@@ -305,7 +306,7 @@
   }
 
   .kernel-reviews__handle {
-    font-weight: 700;
+    font-weight: 500;
   }
 {% endstylesheet %}
 

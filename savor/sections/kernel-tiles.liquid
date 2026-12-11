@@ -71,8 +71,9 @@
     margin: 0;
     font-family: var(--font-heading--family);
     font-weight: 400;
-    font-size: clamp(2rem, 3.4vw, 3rem);
-    line-height: 1.05;
+    font-size: var(--font-h2--size);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
     color: var(--color-foreground-heading);
   }
 
@@ -151,9 +152,9 @@
     border-radius: 999px;
     background: var(--color-foreground);
     color: var(--color-background);
-    font-size: 0.75rem;
+    font-size: var(--k-label-size);
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--k-label-tracking);
     text-transform: uppercase;
     transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }

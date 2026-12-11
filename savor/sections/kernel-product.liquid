@@ -421,12 +421,11 @@
   }
 
   .kernel-product__title {
-    font-family: var(--font-body--family);
-    font-weight: 700;
-    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
-    line-height: 1.1;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
     color: var(--color-foreground-heading);
   }
 
@@ -444,12 +443,15 @@
 
   .kernel-product__price {
     margin: 0;
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-family: var(--font-heading--family);
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: var(--color-primary);
   }
 
   .kernel-product__compare {
-    font-size: 1.5rem;
+    font-family: var(--font-heading--family);
+    font-size: 1.75rem;
     opacity: 0.5;
   }
 
@@ -487,9 +489,9 @@
     gap: 14px;
     margin-block-start: 8px;
     padding: 24px 22px 22px;
-    border: 1.5px solid var(--color-foreground);
+    border: 1.5px solid var(--color-primary);
     border-radius: 4px;
-    background: rgb(var(--color-foreground-rgb) / 0.03);
+    background: rgb(var(--color-foreground-rgb) / 0.04);
   }
 
   .kernel-product__offer-badge {
@@ -501,9 +503,9 @@
     border-radius: 999px;
     background: var(--color-primary);
     color: var(--color-background);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: var(--k-label-size);
+    font-weight: 500;
+    letter-spacing: var(--k-label-tracking);
     text-transform: uppercase;
   }
 
@@ -524,10 +526,8 @@
   }
 
   .kernel-product__offer-title {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    font-size: 1.125rem;
+    font-weight: 500;
   }
 
   .kernel-product__offer-tag {
@@ -535,16 +535,17 @@
     border-radius: 999px;
     background: var(--color-foreground);
     color: var(--color-background);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-size: var(--k-label-size);
+    font-weight: 500;
+    letter-spacing: var(--k-label-tracking);
     text-transform: uppercase;
   }
 
   .kernel-product__offer-price {
     margin-inline-start: auto;
-    font-size: 1.0625rem;
-    font-weight: 700;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-primary);
   }
 
   .kernel-product__offer-note {
@@ -555,14 +556,15 @@
 
   .kernel-product__offer-label {
     margin: 6px 0 0;
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    font-size: var(--k-label-size);
+    font-weight: 500;
+    letter-spacing: var(--k-label-tracking);
     text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / 0.7);
   }
 
   .kernel-product__option-note {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
   .kernel-product__benefits {
@@ -587,9 +589,8 @@
 
   .kernel-product__benefit-value {
     margin-inline-start: auto;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    font-weight: 500;
+    color: var(--color-primary);
   }
 
   .kernel-product__trust {

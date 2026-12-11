@@ -1,38 +1,135 @@
 {%- doc -%}
-  Global Kernel type and button refinements, rendered once from layout/theme.liquid.
-  Loads the italic cut of the heading font so an <em> inside any heading reads as the
-  brand serif's true italic (the "one italic word" headline style), and sets buttons
-  and small labels in the medium weight of the body sans; also loads the bold cut
-  for uppercase product titles.
+  Global Kernel type, accent and motion rules, rendered once from layout/theme.liquid.
+
+  Type system (one serif, one sans, two weights):
+  - Display: the heading font (Instrument Serif 400) for h1-h3, product titles,
+    review titles, prices and big numbers. Never italic, never bold.
+  - Text: the body font (Instrument Sans) at 400 for reading and 500 for emphasis,
+    labels, buttons and navigation. Labels are 12px uppercase with 0.1em tracking.
+  - An <em> inside a heading marks the accent word: it keeps the same serif and
+    switches to the scheme's primary colour (sand on dark, olive on sand).
+
+  Motion: when "Reveal content on scroll" is on, assets/kernel-motion.js adds
+  html.k-motion and tags elements with .k-reveal; nothing is hidden without JS,
+  in the theme editor, or for visitors who prefer reduced motion.
 
   @example
   {% render 'kernel-styles' %}
 {%- enddoc -%}
 
-{%- assign kernel_heading_italic = settings.type_heading_font | font_modify: 'style', 'italic' -%}
 {%- assign kernel_body_medium = settings.type_body_font | font_modify: 'weight', '500' -%}
-{%- assign kernel_body_bold = settings.type_body_font | font_modify: 'weight', '700' -%}
 <style>
-  {%- if kernel_heading_italic -%}
-    {{ kernel_heading_italic | font_face: font_display: 'swap' }}
-  {%- endif -%}
   {%- if kernel_body_medium -%}
     {{ kernel_body_medium | font_face: font_display: 'swap' }}
   {%- endif -%}
-  {%- if kernel_body_bold -%}
-    {{ kernel_body_bold | font_face: font_display: 'swap' }}
-  {%- endif -%}
+
+  :root {
+    --k-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --k-label-size: 0.75rem;
+    --k-label-tracking: 0.1em;
+  }
+
+  /* ---------- Type ---------- */
 
   :where(h1, h2, h3, .h1, .h2, .h3) em,
   .kernel-italic em {
-    font-family: var(--font-heading--family);
-    font-style: italic;
+    font-family: inherit;
+    font-style: normal;
+    color: var(--color-primary);
+  }
+
+  b,
+  strong {
+    font-weight: 500;
   }
 
   .button,
   .button-secondary,
   button.button {
+    font-family: var(--font-body--family);
     font-weight: 500;
-    letter-spacing: 0.06em;
+    font-size: 0.8125rem;
+    letter-spacing: var(--k-label-tracking);
+  }
+
+  .k-label {
+    font-family: var(--font-body--family);
+    font-size: var(--k-label-size);
+    font-weight: 500;
+    letter-spacing: var(--k-label-tracking);
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  /* ---------- Motion ---------- */
+
+  {%- if settings.kernel_scroll_reveal -%}
+    html.k-motion .k-reveal {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0);
+      transition:
+        opacity 0.9s var(--k-ease),
+        transform 1.1s var(--k-ease);
+      transition-delay: var(--k-delay, 0ms);
+    }
+
+    html.k-motion .k-reveal--img {
+      transform: scale(1.08);
+      transition:
+        opacity 1.2s var(--k-ease),
+        transform 1.8s var(--k-ease);
+    }
+
+    html.k-motion .k-reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    html.k-motion .k-words .k-w {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: top;
+      padding-block-end: 0.12em;
+      margin-block-end: -0.12em;
+    }
+
+    html.k-motion .k-words .k-w > span {
+      display: inline-block;
+      transform: translate3d(0, 105%, 0);
+      transition: transform 1s var(--k-ease);
+      transition-delay: calc(var(--k-delay, 0ms) + var(--k-i, 0) * 55ms);
+    }
+
+    html.k-motion .k-words.is-in .k-w > span {
+      transform: none;
+    }
+
+    @supports (animation-timeline: view()) {
+      html.k-motion .k-parallax {
+        animation: k-parallax linear both;
+        animation-timeline: view();
+        animation-range: cover;
+      }
+
+      @keyframes k-parallax {
+        from {
+          transform: translate3d(0, -7%, 0) scale(1.14);
+        }
+        to {
+          transform: translate3d(0, 7%, 0) scale(1.14);
+        }
+      }
+    }
+  {%- endif -%}
+
+  @media (prefers-reduced-motion: reduce) {
+    html.k-motion .k-reveal,
+    html.k-motion .k-words .k-w > span,
+    html.k-motion .k-parallax {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
   }
 </style>
