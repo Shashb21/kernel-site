@@ -33,7 +33,13 @@
   const isBackground = (img) => {
     const cs = getComputedStyle(img);
     const box = img.getBoundingClientRect();
-    return (cs.position === 'absolute' || cs.objectFit === 'cover') && box.width >= window.innerWidth * 0.9 && box.height >= 320;
+    if (!((cs.position === 'absolute' || cs.objectFit === 'cover') && box.width >= window.innerWidth * 0.9 && box.height >= 320)) return false;
+    // Only drift photos whose frame clips them, so the zoomed image never widens the page.
+    for (let a = img.parentElement, i = 0; a && i < 3; a = a.parentElement, i++) {
+      const o = getComputedStyle(a).overflow;
+      if (o.includes('hidden') || o.includes('clip')) return true;
+    }
+    return false;
   };
 
   const splitWords = (el) => {
