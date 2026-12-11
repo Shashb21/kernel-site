@@ -19,6 +19,13 @@
   if product.tags contains 'coming-soon'
     assign coming_soon = true
   endif
+  # The launch-preview product template shows the after-launch buy box while the
+  # product is still tagged coming-soon. Its button stays disabled.
+  assign launch_preview = false
+  if template.suffix == 'launch-preview'
+    assign coming_soon = false
+    assign launch_preview = true
+  endif
   assign media_count = product.media.size
   assign heading_tag = 'h2'
   if template.name == 'product'
@@ -128,35 +135,37 @@
           </ul>
         {%- endif -%}
 
-        {%- assign benefits = section.blocks | where: 'type', 'benefit' -%}
-        <div class="kernel-product__offer">
-          {%- if section.settings.offer_badge != blank -%}
-            <span class="kernel-product__offer-badge">{{ section.settings.offer_badge | escape }}</span>
-          {%- endif -%}
-          <div class="kernel-product__offer-head">
-            <span class="kernel-product__radio" aria-hidden="true"></span>
-            <span class="kernel-product__offer-title">
-              {%- if coming_soon -%}
-                {{ section.settings.offer_title | default: section.settings.coming_soon_button | escape }}
-              {%- else -%}
-                {{ variant.title | replace: 'Default Title', product.title | escape }}
-              {%- endif -%}
-            </span>
-            {%- if section.settings.offer_tag != blank -%}
-              <span class="kernel-product__offer-tag">{{ section.settings.offer_tag | escape }}</span>
-            {%- endif -%}
-            {%- if coming_soon -%}
-              {%- if section.settings.offer_price_label != blank -%}
-                <span class="kernel-product__offer-price">{{ section.settings.offer_price_label | escape }}</span>
-              {%- endif -%}
-            {%- else -%}
-              <span class="kernel-product__offer-price">{{ variant.price | money }}</span>
-            {%- endif -%}
-          </div>
-          {%- if coming_soon and section.settings.status_note != blank -%}
-            <p class="kernel-product__offer-note">{{ section.settings.status_note | escape }}</p>
-          {%- endif -%}
+        {%- liquid
+          assign benefits = section.blocks | where: 'type', 'benefit'
+          assign packs = section.blocks | where: 'type', 'pack'
+          assign has_plans = false
+          if product.selling_plan_groups.size > 0
+            assign has_plans = true
+          endif
+          assign first_alloc = variant.selling_plan_allocations | first
+          assign subscribe_on = false
+          if has_plans
+            if section.settings.subscribe_default or product.requires_selling_plan
+              assign subscribe_on = true
+            endif
+          endif
+          assign start_unit = variant.price
+          if subscribe_on and first_alloc
+            assign start_unit = first_alloc.price
+          endif
+          assign start_qty = 1
+          assign start_discount = 0
+          if packs.size > 0
+            assign start_qty = packs.first.settings.quantity | default: 1
+            assign start_discount = packs.first.settings.discount_percent | default: 0
+          endif
+          assign pct_left = 100 | minus: start_discount
+          assign start_total = start_unit | times: start_qty | times: pct_left | divided_by: 100
+          assign buy_form_id = 'KernelBuy-' | append: section.id
+          assign servings = section.settings.servings_per_bag | default: 0
+        -%}
 
+        {%- capture benefit_list -%}
           {%- if benefits.size > 0 -%}
             {%- if section.settings.benefits_heading != blank -%}
               <p class="kernel-product__offer-label">{{ section.settings.benefits_heading | escape }}</p>
@@ -173,64 +182,242 @@
               {%- endfor -%}
             </ul>
           {%- endif -%}
+        {%- endcapture -%}
 
-          {%- unless product.has_only_default_variant -%}
-          {%- for option in product.options_with_values -%}
-            <div class="kernel-product__option">
-              <span class="kernel-product__offer-label">{{ 'products.product.select_label' | t: option: option.name }}</span>
-              {%- if section.settings.option_note != blank -%}
-                <span class="kernel-product__option-note">{{ section.settings.option_note | escape }}</span>
-              {%- endif -%}
-              <div class="kernel-product__option-values">
-                {%- for value in option.values -%}
-                  <span class="kernel-product__pill{% if option.selected_value == value %} is-selected{% endif %}">{{ value | escape }}</span>
-                {%- endfor -%}
-              </div>
-            </div>
-          {%- endfor -%}
-          {%- endunless -%}
-        </div>
-
-        <div class="kernel-product__buy">
-          {%- if coming_soon -%}
-            {% render 'kernel-waitlist-form', block: section, product: product, layout: 'stacked' %}
-          {%- else -%}
-            {%- form 'product', product, class: 'kernel-product__form' -%}
-              {%- if product.has_only_default_variant -%}
-                <input type="hidden" name="id" value="{{ variant.id }}">
-              {%- else -%}
-                <label class="visually-hidden" for="KernelVariant-{{ section.id }}">{{ 'products.product.variant_label' | t }}</label>
-                <select id="KernelVariant-{{ section.id }}" name="id" class="kernel-product__select">
-                  {%- for v in product.variants -%}
-                    <option value="{{ v.id }}" {% if v == variant %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>
-                      {{ v.title | escape }} · {{ v.price | money }}
-                    </option>
-                  {%- endfor -%}
-                </select>
-              {%- endif -%}
-              <button type="submit" name="add" class="button kernel-product__add" {% unless variant.available %}disabled{% endunless %}>
-                {%- if variant.available -%}
-                  {{ 'products.product.add_to_cart' | t }} · {{ variant.price | money }}
-                {%- else -%}
-                  {{ 'products.product.sold_out' | t }}
-                {%- endif -%}
-              </button>
-            {%- endform -%}
+        {%- capture per_serving -%}
+          {%- if servings > 0 -%}
+            {%- assign per_cents = start_unit | times: pct_left | divided_by: 100 | divided_by: servings -%}
+            <span class="kernel-product__per" data-kp-per>{{ per_cents | money }}</span> {{ section.settings.per_serving_label | escape }}
           {%- endif -%}
-        </div>
+        {%- endcapture -%}
 
-        {%- if section.settings.reassurance != blank or section.settings.trust_line != blank -%}
+        {%- if coming_soon -%}
+          <div class="kernel-product__offer">
+            {%- if section.settings.offer_badge != blank -%}
+              <span class="kernel-product__offer-badge">{{ section.settings.offer_badge | escape }}</span>
+            {%- endif -%}
+            <div class="kernel-product__offer-head">
+              <span class="kernel-product__radio" aria-hidden="true"></span>
+              <span class="kernel-product__offer-title">{{ section.settings.offer_title | default: section.settings.coming_soon_button | escape }}</span>
+              {%- if section.settings.offer_tag != blank -%}
+                <span class="kernel-product__offer-tag">{{ section.settings.offer_tag | escape }}</span>
+              {%- endif -%}
+              {%- if section.settings.offer_price_label != blank -%}
+                <span class="kernel-product__offer-price">{{ section.settings.offer_price_label | escape }}</span>
+              {%- endif -%}
+            </div>
+            {%- if section.settings.status_note != blank -%}
+              <p class="kernel-product__offer-note">{{ section.settings.status_note | escape }}</p>
+            {%- endif -%}
+            {{ benefit_list }}
+            {%- unless product.has_only_default_variant -%}
+              {%- for option in product.options_with_values -%}
+                <div class="kernel-product__option">
+                  <span class="kernel-product__offer-label">{{ 'products.product.select_label' | t: option: option.name }}</span>
+                  {%- if section.settings.option_note != blank -%}
+                    <span class="kernel-product__option-note">{{ section.settings.option_note | escape }}</span>
+                  {%- endif -%}
+                  <div class="kernel-product__option-values">
+                    {%- for value in option.values -%}
+                      <span class="kernel-product__pill{% if option.selected_value == value %} is-selected{% endif %}">{{ value | escape }}</span>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            {%- endunless -%}
+          </div>
+
+          <div class="kernel-product__buy">
+            {% render 'kernel-waitlist-form', block: section, product: product, layout: 'stacked' %}
+          </div>
+        {%- else -%}
+          <div class="kernel-product__buy">
+            {%- form 'product', product, id: buy_form_id, class: 'kernel-product__form', novalidate: 'novalidate' -%}
+              <input type="hidden" name="id" value="{{ variant.id }}" data-kp-variant-input>
+              <input type="hidden" name="quantity" value="{{ start_qty }}" data-kp-qty-input>
+
+              {%- unless product.has_only_default_variant -%}
+                <fieldset class="kernel-product__fieldset">
+                  <legend class="kernel-product__offer-label">{{ product.options.first | escape }}</legend>
+                  {%- if section.settings.option_note != blank -%}
+                    <span class="kernel-product__option-note">{{ section.settings.option_note | escape }}</span>
+                  {%- endif -%}
+                  <div class="kernel-product__option-values">
+                    {%- for v in product.variants -%}
+                      <label class="kernel-product__choice kernel-product__pill">
+                        <input type="radio" name="kp-variant-{{ section.id }}" value="{{ v.id }}" {% if v == variant %}checked{% endif %} {% unless v.available %}disabled{% endunless %} data-kp-variant>
+                        <span>{{ v.title | escape }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endunless -%}
+
+              {%- if packs.size > 0 -%}
+                <fieldset class="kernel-product__fieldset">
+                  {%- if section.settings.packs_heading != blank -%}
+                    <legend class="kernel-product__offer-label">{{ section.settings.packs_heading | escape }}</legend>
+                  {%- endif -%}
+                  <div class="kernel-product__packs">
+                    {%- for block in packs -%}
+                      {%- liquid
+                        assign q = block.settings.quantity | default: 1
+                        assign d = block.settings.discount_percent | default: 0
+                        assign left = 100 | minus: d
+                        assign full = start_unit | times: q
+                        assign each = start_unit | times: left | divided_by: 100
+                        assign tile_total = full | times: left | divided_by: 100
+                      -%}
+                      <label class="kernel-product__choice kernel-product__pack" {{ block.shopify_attributes }}>
+                        <input type="radio" name="kp-pack-{{ section.id }}" value="{{ q }}" data-discount="{{ d }}" {% if forloop.first %}checked{% endif %} data-kp-pack>
+                        {%- if block.settings.badge != blank -%}
+                          <span class="kernel-product__pack-badge">{{ block.settings.badge | escape }}</span>
+                        {%- endif -%}
+                        <span class="kernel-product__pack-label">{{ block.settings.label | default: q | escape }}</span>
+                        <span class="kernel-product__pack-price">
+                          {%- if d > 0 -%}<s data-kp-pack-full>{{ full | money }}</s> {% endif -%}
+                          <span data-kp-pack-total>{{ tile_total | money }}</span>
+                        </span>
+                        {%- if q > 1 -%}
+                          <span class="kernel-product__pack-each"><span data-kp-pack-each>{{ each | money }}</span> {{ section.settings.per_bag_label | escape }}</span>
+                        {%- endif -%}
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endif -%}
+
+              {%- if has_plans -%}
+                <div class="kernel-product__plans" role="radiogroup" aria-label="{{ section.settings.purchase_heading | escape }}">
+                  <label class="kernel-product__choice kernel-product__offer kernel-product__plan">
+                    <input type="radio" name="kp-purchase-{{ section.id }}" value="subscribe" {% if subscribe_on %}checked{% endif %} data-kp-purchase>
+                    {%- if section.settings.subscribe_badge != blank -%}
+                      <span class="kernel-product__offer-badge">{{ section.settings.subscribe_badge | escape }}</span>
+                    {%- endif -%}
+                    <span class="kernel-product__offer-head">
+                      <span class="kernel-product__radio" aria-hidden="true"></span>
+                      <span class="kernel-product__offer-title">{{ section.settings.subscribe_title | escape }}</span>
+                      <span class="kernel-product__offer-tag" data-kp-save hidden></span>
+                      <span class="kernel-product__offer-price">
+                        <s class="kernel-product__plan-was" data-kp-plan-was>{{ variant.price | money }}</s>
+                        <span data-kp-plan-price>{% if first_alloc %}{{ first_alloc.price | money }}{% endif %}</span>
+                      </span>
+                    </span>
+                    <span class="kernel-product__plan-body">
+                      {%- assign sub_lines = section.settings.subscribe_benefits | newline_to_br | split: '<br />' -%}
+                      {%- if section.settings.subscribe_benefits != blank -%}
+                        <span class="kernel-product__benefits" role="list">
+                          {%- for line in sub_lines -%}
+                            {%- assign line_text = line | strip -%}
+                            {%- if line_text != blank -%}
+                              <span class="kernel-product__benefit" role="listitem">
+                                <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <span class="kernel-product__benefit-text">{{ line_text | escape }}</span>
+                              </span>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </span>
+                      {%- endif -%}
+                      <span class="kernel-product__plan-select">
+                        <label class="visually-hidden" for="KernelPlan-{{ section.id }}">{{ section.settings.frequency_label | escape }}</label>
+                        <select id="KernelPlan-{{ section.id }}" name="selling_plan" class="kernel-product__select" data-kp-plan {% unless subscribe_on %}disabled{% endunless %}>
+                          {%- for group in product.selling_plan_groups -%}
+                            {%- for plan in group.selling_plans -%}
+                              <option value="{{ plan.id }}" {% if first_alloc and first_alloc.selling_plan.id == plan.id %}selected{% endif %}>{{ plan.name | escape }}</option>
+                            {%- endfor -%}
+                          {%- endfor -%}
+                        </select>
+                      </span>
+                    </span>
+                  </label>
+
+                  {%- unless product.requires_selling_plan -%}
+                    <label class="kernel-product__choice kernel-product__offer kernel-product__plan">
+                      <input type="radio" name="kp-purchase-{{ section.id }}" value="once" {% unless subscribe_on %}checked{% endunless %} data-kp-purchase>
+                      <span class="kernel-product__offer-head">
+                        <span class="kernel-product__radio" aria-hidden="true"></span>
+                        <span class="kernel-product__offer-title">{{ section.settings.onetime_title | escape }}</span>
+                        <span class="kernel-product__offer-price" data-kp-once-price>{{ variant.price | money }}</span>
+                      </span>
+                    </label>
+                  {%- endunless -%}
+                </div>
+              {%- else -%}
+                <div class="kernel-product__offer">
+                  <div class="kernel-product__offer-head">
+                    <span class="kernel-product__radio" aria-hidden="true"></span>
+                    <span class="kernel-product__offer-title">{{ section.settings.onetime_title | default: product.title | escape }}</span>
+                    <span class="kernel-product__offer-price" data-kp-unit>{{ variant.price | money }}</span>
+                  </div>
+                  {{ benefit_list }}
+                </div>
+              {%- endif -%}
+
+              {%- if per_serving != blank -%}
+                <p class="kernel-product__per-line">{{ per_serving }}</p>
+              {%- endif -%}
+
+              {%- if launch_preview -%}
+                <button type="button" class="button kernel-product__add" disabled>
+                  {{ 'products.product.add_to_cart' | t }} · <span data-kp-total>{{ start_total | money }}</span>
+                </button>
+                <p class="kernel-product__preview-note">{{ section.settings.preview_note | escape }}</p>
+              {%- else -%}
+                <button type="submit" name="add" class="button kernel-product__add" data-kp-add {% unless variant.available %}disabled{% endunless %}>
+                  <span data-kp-add-label>
+                    {%- if variant.available -%}
+                      {{ 'products.product.add_to_cart' | t }} · <span data-kp-total>{{ start_total | money }}</span>
+                    {%- else -%}
+                      {{ 'products.product.sold_out' | t }}
+                    {%- endif -%}
+                  </span>
+                </button>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+
+          <script type="application/json" id="KernelBuyData-{{ section.id }}">
+            {
+              "format": {{ shop.money_format | json }},
+              "servings": {{ servings | json }},
+              "addLabel": {{ 'products.product.add_to_cart' | t | json }},
+              "soldOut": {{ 'products.product.sold_out' | t | json }},
+              "saveLabel": {{ section.settings.save_label | json }},
+              "variants": [
+                {%- for v in product.variants -%}
+                  { "id": {{ v.id }}, "price": {{ v.price }}, "available": {{ v.available | json }}, "plans": { {%- for a in v.selling_plan_allocations -%}"{{ a.selling_plan.id }}": {{ a.price }}{% unless forloop.last %},{% endunless %}{%- endfor -%} } }{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]
+            }
+          </script>
+        {%- endif -%}
+
+        {%- liquid
+          assign trust_a = section.settings.reassurance
+          assign trust_b = section.settings.trust_line
+          if coming_soon == false
+            assign trust_a = section.settings.launch_trust_1
+            assign trust_b = section.settings.launch_trust_2
+          endif
+        -%}
+        {%- if trust_a != blank or trust_b != blank or section.settings.guarantee_line != blank -%}
           <ul class="kernel-product__trust" role="list">
-            {%- if section.settings.reassurance != blank -%}
+            {%- if trust_a != blank -%}
               <li>
                 <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M2 4l6 4.5L14 4"/></svg>
-                <span>{{ section.settings.reassurance | escape }}</span>
+                <span>{{ trust_a | escape }}</span>
               </li>
             {%- endif -%}
-            {%- if section.settings.trust_line != blank -%}
+            {%- if trust_b != blank -%}
               <li>
                 <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 1.5l5.5 2v4.2c0 3.3-2.3 5.8-5.5 6.8-3.2-1-5.5-3.5-5.5-6.8V3.5z"/><path d="M5.5 8l1.8 1.8L10.7 6.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>{{ section.settings.trust_line | escape }}</span>
+                <span>{{ trust_b | escape }}</span>
+              </li>
+            {%- endif -%}
+            {%- if section.settings.guarantee_line != blank -%}
+              <li>
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h7.5a3 3 0 010 6H7"/><path d="M5.5 3.5L2.5 6.5l3 3"/></svg>
+                <span>{{ section.settings.guarantee_line | escape }}</span>
               </li>
             {%- endif -%}
           </ul>
@@ -255,6 +442,94 @@
     </div>
   {%- endif -%}
 </div>
+
+{%- unless coming_soon -%}
+  <script>
+    (() => {
+      const form = document.getElementById('KernelBuy-{{ section.id }}');
+      const dataEl = document.getElementById('KernelBuyData-{{ section.id }}');
+      if (!form || !dataEl) return;
+      const data = JSON.parse(dataEl.textContent);
+      const decode = document.createElement('textarea');
+      decode.innerHTML = data.format;
+      const format = decode.value;
+      const money = (cents) => {
+        const v = Math.round(cents) / 100;
+        return format.replace(/\{\{\s*(\w+)\s*\}\}/, (m, key) => {
+          if (key === 'amount_no_decimals') return Math.round(v).toLocaleString('en-GB');
+          if (key.indexOf('comma') !== -1) return v.toFixed(2).replace('.', ',');
+          return v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        });
+      };
+      const $ = (sel) => form.querySelector(sel);
+      const $$ = (sel) => [...form.querySelectorAll(sel)];
+      const variantInput = $('[data-kp-variant-input]');
+      const qtyInput = $('[data-kp-qty-input]');
+      const planSelect = $('[data-kp-plan]');
+      const set = (sel, text) => $$(sel).forEach((el) => { el.textContent = text; });
+
+      const update = () => {
+        const variant = data.variants.find((v) => String(v.id) === variantInput.value) || data.variants[0];
+        const purchase = $('[data-kp-purchase]:checked');
+        const subscribing = !!purchase && purchase.value === 'subscribe';
+        if (planSelect) planSelect.disabled = !subscribing;
+        const planPrice = planSelect && variant.plans[planSelect.value];
+        const unit = subscribing && planPrice != null ? planPrice : variant.price;
+        const pack = $('[data-kp-pack]:checked');
+        const qty = pack ? Number(pack.value) || 1 : 1;
+        const discount = pack ? Number(pack.dataset.discount) || 0 : 0;
+        qtyInput.value = qty;
+
+        $$('[data-kp-pack]').forEach((input) => {
+          const tile = input.closest('.kernel-product__pack');
+          const q = Number(input.value) || 1;
+          const d = Number(input.dataset.discount) || 0;
+          const full = tile.querySelector('[data-kp-pack-full]');
+          if (full) full.textContent = money(unit * q);
+          tile.querySelector('[data-kp-pack-total]').textContent = money(unit * q * (100 - d) / 100);
+          const each = tile.querySelector('[data-kp-pack-each]');
+          if (each) each.textContent = money(unit * (100 - d) / 100);
+        });
+
+        if (planPrice != null) set('[data-kp-plan-price]', money(planPrice));
+        set('[data-kp-plan-was]', money(variant.price));
+        set('[data-kp-once-price]', money(variant.price));
+        set('[data-kp-unit]', money(variant.price));
+        const save = $('[data-kp-save]');
+        if (save && planPrice != null) {
+          const pct = Math.round((1 - planPrice / variant.price) * 100);
+          save.hidden = pct <= 0;
+          save.textContent = (data.saveLabel || 'Save [pct]%').replace('[pct]', pct);
+          const was = $('[data-kp-plan-was]');
+          if (was) was.hidden = pct <= 0;
+        }
+        const per = $('[data-kp-per]');
+        if (per && data.servings > 0) per.textContent = money(unit * (100 - discount) / 100 / data.servings);
+        set('[data-kp-total]', money(unit * qty * (100 - discount) / 100));
+
+        const add = $('[data-kp-add]');
+        if (add) {
+          add.disabled = !variant.available;
+          const label = add.querySelector('[data-kp-add-label]');
+          if (!variant.available) label.textContent = data.soldOut;
+          else if (!label.querySelector('[data-kp-total]')) {
+            label.textContent = data.addLabel + ' · ';
+            const span = document.createElement('span');
+            span.setAttribute('data-kp-total', '');
+            span.textContent = money(unit * qty * (100 - discount) / 100);
+            label.appendChild(span);
+          }
+        }
+      };
+
+      form.addEventListener('change', (event) => {
+        if (event.target.matches('[data-kp-variant]')) variantInput.value = event.target.value;
+        update();
+      });
+      update();
+    })();
+  </script>
+{%- endunless -%}
 
 {%- if media_count > 1 -%}
   <script>
@@ -702,6 +977,161 @@
     margin-block-start: 0;
   }
 
+  .kernel-product__fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .kernel-product__fieldset legend {
+    margin-block-end: 10px;
+    padding: 0;
+  }
+
+  .kernel-product__choice {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .kernel-product__choice > input[type='radio'] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .kernel-product__choice:has(input:focus-visible) {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+
+  .kernel-product__pill:has(input:checked) {
+    border: 1.5px solid var(--color-foreground);
+    font-weight: 500;
+  }
+
+  .kernel-product__packs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+  }
+
+  .kernel-product__pack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 18px 14px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    transition: border-color 150ms var(--k-ease, ease), background-color 150ms var(--k-ease, ease);
+  }
+
+  .kernel-product__pack:has(input:checked) {
+    border: 1.5px solid var(--color-primary);
+    background: rgb(var(--color-foreground-rgb) / 0.06);
+  }
+
+  .kernel-product__pack-badge {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 12px;
+    transform: translateY(-50%);
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--k-em-text, var(--color-background));
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--k-label-tracking);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .kernel-product__pack-label {
+    font-weight: 500;
+  }
+
+  .kernel-product__pack-price {
+    font-family: var(--font-heading--family);
+    font-size: 1.375rem;
+    color: var(--color-primary);
+  }
+
+  .kernel-product__pack-price s {
+    font-size: 1rem;
+    color: rgb(var(--color-foreground-rgb) / 0.5);
+  }
+
+  .kernel-product__pack-each {
+    font-size: 0.8125rem;
+    color: rgb(var(--color-foreground-rgb) / 0.7);
+  }
+
+  .kernel-product__plans {
+    display: grid;
+    gap: 12px;
+  }
+
+  .kernel-product__plan {
+    border-color: var(--color-border);
+    background: transparent;
+    transition: border-color 150ms var(--k-ease, ease), background-color 150ms var(--k-ease, ease);
+  }
+
+  .kernel-product__plan:has(input:checked) {
+    border-color: var(--color-primary);
+    background: rgb(var(--color-foreground-rgb) / 0.05);
+  }
+
+  .kernel-product__plan .kernel-product__radio {
+    background: none;
+  }
+
+  .kernel-product__plan:has(input:checked) .kernel-product__radio {
+    background: radial-gradient(circle, var(--color-foreground) 0 4px, transparent 4.5px);
+  }
+
+  .kernel-product__plan-body {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .kernel-product__plan:has(input:checked) .kernel-product__plan-body {
+    display: flex;
+  }
+
+  .kernel-product__plan-was {
+    margin-inline-end: 6px;
+    font-weight: 400;
+    color: rgb(var(--color-foreground-rgb) / 0.5);
+  }
+
+  .kernel-product__plan-select .kernel-product__select {
+    width: 100%;
+  }
+
+  .kernel-product__per-line,
+  .kernel-product__preview-note {
+    margin: 0;
+    font-size: 0.875rem;
+    color: rgb(var(--color-foreground-rgb) / 0.7);
+  }
+
+  .kernel-product__per {
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+
   .kernel-product__view-link {
     color: var(--color-foreground);
     text-underline-offset: 4px;
@@ -716,8 +1146,8 @@
     { "type": "product", "id": "product", "label": "Product", "info": "Used on pages without their own product, such as the home page. On the product page the page's product is always shown." },
     { "type": "text", "id": "eyebrow", "label": "Label above title", "default": "Source of protein · High fibre · 350g" },
     { "type": "text", "id": "status_note", "label": "Coming soon note", "default": "Launching soon. Join the waitlist for first access." },
-    { "type": "text", "id": "reassurance", "label": "Trust line 1 (under the button)", "default": "One email at launch. Nothing else." },
-    { "type": "text", "id": "trust_line", "label": "Trust line 2 (under the button)", "default": "Unsubscribe anytime." },
+    { "type": "text", "id": "reassurance", "label": "Trust line 1 (coming soon)", "default": "One email at launch. Nothing else." },
+    { "type": "text", "id": "trust_line", "label": "Trust line 2 (coming soon)", "default": "Unsubscribe anytime." },
     { "type": "text", "id": "offer_title", "label": "Offer card title (coming soon)", "default": "Join the waitlist" },
     { "type": "text", "id": "offer_tag", "label": "Offer card tag", "default": "First access" },
     { "type": "text", "id": "offer_badge", "label": "Offer card corner badge", "default": "Launching soon" },
@@ -730,6 +1160,24 @@
     { "type": "text", "id": "coming_soon_heading", "label": "Waitlist heading" },
     { "type": "richtext", "id": "coming_soon_text", "label": "Waitlist text" },
     { "type": "text", "id": "coming_soon_button", "label": "Waitlist button label", "default": "Join the waitlist" },
+    { "type": "header", "content": "Buying (after launch)" },
+    { "type": "paragraph", "content": "Subscription cards appear once the product has a subscription plan (for example from the Shopify Subscriptions app). Preview this part before launch at /products/your-product?view=launch-preview." },
+    { "type": "text", "id": "purchase_heading", "label": "Purchase options label", "default": "Purchase options" },
+    { "type": "checkbox", "id": "subscribe_default", "label": "Select subscription by default", "default": true },
+    { "type": "text", "id": "subscribe_title", "label": "Subscription title", "default": "Subscribe and save" },
+    { "type": "text", "id": "subscribe_badge", "label": "Subscription corner badge", "default": "Best value" },
+    { "type": "text", "id": "save_label", "label": "Saving tag", "default": "Save [pct]%", "info": "[pct] is replaced with the subscription discount." },
+    { "type": "textarea", "id": "subscribe_benefits", "label": "Subscription benefits", "info": "One per line. Only list what your subscription app actually offers.", "default": "Delivered on your schedule\nSkip, pause or cancel anytime" },
+    { "type": "text", "id": "frequency_label", "label": "Delivery frequency label", "default": "Deliver every" },
+    { "type": "text", "id": "onetime_title", "label": "One-time title", "default": "One-time purchase" },
+    { "type": "text", "id": "packs_heading", "label": "Pack picker heading", "default": "Choose your pack" },
+    { "type": "text", "id": "per_bag_label", "label": "Per-bag label", "default": "per bag" },
+    { "type": "number", "id": "servings_per_bag", "label": "Servings per bag", "info": "Shows a price per serving under the options. Leave empty to hide." },
+    { "type": "text", "id": "per_serving_label", "label": "Per-serving label", "default": "per bowl" },
+    { "type": "text", "id": "launch_trust_1", "label": "Trust line 1 (after launch)", "info": "For example your dispatch time." },
+    { "type": "text", "id": "launch_trust_2", "label": "Trust line 2 (after launch)", "default": "Secure checkout" },
+    { "type": "text", "id": "guarantee_line", "label": "Guarantee line (after launch)", "default": "First-bag guarantee: not for you, we'll refund it.", "info": "Make sure this matches your refund policy." },
+    { "type": "text", "id": "preview_note", "label": "Launch preview note", "default": "Preview only. Ordering opens at launch." },
     { "type": "header", "content": "Layout" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
@@ -752,6 +1200,17 @@
       "settings": [
         { "type": "text", "id": "value", "label": "Value", "default": "8" },
         { "type": "text", "id": "label", "label": "Label", "default": "Ingredients" }
+      ]
+    },
+    {
+      "type": "pack",
+      "name": "Pack option",
+      "limit": 4,
+      "settings": [
+        { "type": "number", "id": "quantity", "label": "Bags", "default": 1 },
+        { "type": "text", "id": "label", "label": "Label", "default": "1 bag" },
+        { "type": "text", "id": "badge", "label": "Badge", "info": "Optional, e.g. Best value." },
+        { "type": "range", "id": "discount_percent", "label": "Discount shown", "min": 0, "max": 50, "step": 1, "unit": "%", "default": 0, "info": "Display only. Set this only if an automatic discount with the same percentage exists in Discounts, or customers will be charged a different price at checkout." }
       ]
     },
     {

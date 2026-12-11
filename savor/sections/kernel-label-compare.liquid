@@ -1,0 +1,267 @@
+{% comment %}
+  Section contract.
+  "Turn the bag over": Kernel's ingredient list set beside what a typical protein
+  granola label carries. Two back-of-pack style cards: Kernel's list with its count,
+  and the typical count with the ingredients found on other labels but not on ours.
+  The Kernel count is worked out from the list, so it always matches.
+  Keep the comparison factual: the defaults come from four UK protein granola labels
+  read on Ocado in December 2026; update the figures and footnote if you re-check.
+  @example
+  <!-- templates/index.json: { "type": "kernel-label-compare" } -->
+{% endcomment %}
+
+{%- liquid
+  assign kernel_items = section.settings.kernel_list | newline_to_br | replace: '<br />', ',' | split: ','
+  assign kernel_count = 0
+  for item in kernel_items
+    assign t = item | strip
+    if t != blank
+      assign kernel_count = kernel_count | plus: 1
+    endif
+  endfor
+  assign left_out = section.settings.left_out | newline_to_br | replace: '<br />', ',' | split: ','
+-%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-labels"
+  style="--kl-pad-start: {{ section.settings['padding-block-start'] }}px; --kl-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-labels__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="kernel-labels__eyebrow k-label">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="kernel-labels__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="kernel-labels__text rte">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="kernel-labels__grid">
+    <article class="kernel-labels__card kernel-labels__card--ours">
+      <div class="kernel-labels__count">
+        <span class="kernel-labels__number">{{ kernel_count }}</span>
+        <span class="k-label">{{ section.settings.count_label | escape }}</span>
+      </div>
+      <h3 class="kernel-labels__title">{{ section.settings.kernel_title | escape }}</h3>
+      <p class="kernel-labels__list-label k-label">{{ section.settings.list_label | escape }}</p>
+      <ol class="kernel-labels__list" role="list">
+        {%- for item in kernel_items -%}
+          {%- assign t = item | strip -%}
+          {%- if t != blank -%}
+            <li>{{ t | escape }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+    </article>
+
+    <article class="kernel-labels__card kernel-labels__card--theirs">
+      <div class="kernel-labels__count">
+        <span class="kernel-labels__number">{{ section.settings.other_count | escape }}</span>
+        <span class="k-label">{{ section.settings.count_label | escape }}</span>
+      </div>
+      <h3 class="kernel-labels__title">{{ section.settings.other_title | escape }}</h3>
+      {%- if section.settings.left_out_heading != blank -%}
+        <p class="kernel-labels__list-label k-label">{{ section.settings.left_out_heading | escape }}</p>
+      {%- endif -%}
+      <ul class="kernel-labels__chips" role="list">
+        {%- for item in left_out -%}
+          {%- assign t = item | strip -%}
+          {%- if t != blank -%}
+            <li class="kernel-labels__chip">{{ t | escape }}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </article>
+  </div>
+
+  {%- if section.settings.footnote != blank -%}
+    <p class="kernel-labels__footnote">{{ section.settings.footnote | escape }}</p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kernel-labels {
+    padding-block: var(--kl-pad-start, 96px) var(--kl-pad-end, 96px);
+  }
+
+  .kernel-labels__header {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+    margin-block-end: 48px;
+  }
+
+  .kernel-labels__eyebrow,
+  .kernel-labels__heading {
+    margin: 0;
+  }
+
+  .kernel-labels__heading {
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-labels__text {
+    max-width: 58ch;
+    font-size: 1.0625rem;
+  }
+
+  .kernel-labels__text p {
+    margin: 0;
+  }
+
+  .kernel-labels__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kernel-labels__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  .kernel-labels__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(24px, 3vw, 40px);
+  }
+
+  .kernel-labels__card--ours {
+    background: var(--color-foreground-heading);
+    color: var(--color-background);
+  }
+
+  .kernel-labels__card--theirs {
+    border: 1.5px solid var(--color-border);
+    color: var(--color-foreground);
+  }
+
+  .kernel-labels__count {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding-block-end: 18px;
+    border-block-end: 1px solid currentColor;
+  }
+
+  .kernel-labels__card--theirs .kernel-labels__count {
+    border-color: var(--color-border);
+  }
+
+  .kernel-labels__number {
+    font-family: var(--font-heading--family);
+    font-size: clamp(4.5rem, 9vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  .kernel-labels__card--theirs .kernel-labels__number {
+    color: rgb(var(--color-foreground-rgb) / 0.55);
+  }
+
+  .kernel-labels__title {
+    margin: 6px 0 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: inherit;
+  }
+
+  .kernel-labels__list-label {
+    margin: 4px 0 0;
+    opacity: 0.7;
+  }
+
+  .kernel-labels__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: kl;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .kernel-labels__list li {
+    counter-increment: kl;
+    display: flex;
+    gap: 10px;
+  }
+
+  .kernel-labels__list li::before {
+    content: counter(kl, decimal-leading-zero);
+    min-width: 1.6em;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.9;
+    opacity: 0.6;
+  }
+
+  .kernel-labels__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-labels__chip {
+    padding: 8px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+    color: rgb(var(--color-foreground-rgb) / 0.75);
+  }
+
+  .kernel-labels__footnote {
+    margin: 24px 0 0;
+    max-width: 90ch;
+    font-size: 0.75rem;
+    color: rgb(var(--color-foreground-rgb) / 0.7);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel label comparison",
+  "class": "kernel-labels-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Turn the bag over" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Eight ingredients. <em>That's the list.</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Most protein granolas get their protein from an added protein ingredient. Ours comes from oats, nuts and seeds.</p>" },
+    { "type": "text", "id": "count_label", "label": "Count label", "default": "ingredients" },
+    { "type": "text", "id": "list_label", "label": "Ingredient list label", "default": "Ingredients" },
+    { "type": "header", "content": "Kernel" },
+    { "type": "text", "id": "kernel_title", "label": "Title", "default": "Kernel Daily Blend" },
+    { "type": "textarea", "id": "kernel_list", "label": "Ingredients", "info": "Separate with commas or new lines. The count is worked out from this list.", "default": "Jumbo rolled oats, Almonds, Hemp seeds, Pumpkin seeds, Sunflower seeds, Chia seeds, Date syrup, Coconut oil" },
+    { "type": "header", "content": "Typical protein granola" },
+    { "type": "text", "id": "other_title", "label": "Title", "default": "A typical protein granola" },
+    { "type": "text", "id": "other_count", "label": "Ingredient count", "default": "15–23" },
+    { "type": "text", "id": "left_out_heading", "label": "List heading", "default": "Found on their labels. Not on ours." },
+    { "type": "textarea", "id": "left_out", "label": "Ingredients we leave out", "info": "Only list ingredients you have seen on other protein granola labels. Separate with commas.", "default": "Soya protein isolate, Pea protein, Wheat protein, Wheat gluten, Glucose syrup, Dextrose, Fructose, Maltitol, Sucralose, Chicory fibre, Soluble corn fibre, Emulsifiers, Flavourings, Raising agents" },
+    { "type": "text", "id": "footnote", "label": "Footnote", "default": "Typical figures from the ingredient lists of four widely sold UK protein granolas (Ocado, December 2026), counting every ingredient, including those inside compound ingredients and each added vitamin." },
+    { "type": "header", "content": "Layout" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "Kernel label comparison" }]
+}
+{% endschema %}

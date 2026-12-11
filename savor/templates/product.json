@@ -18,7 +18,20 @@
         "benefits_heading": "In every 350g bag:",
         "offer_badge": "Launching soon",
         "offer_price_label": "Free",
-        "option_note": "Daily Blend Granola"
+        "option_note": "Daily Blend Granola",
+        "subscribe_default": true,
+        "subscribe_title": "Subscribe and save",
+        "subscribe_badge": "Best value",
+        "save_label": "Save [pct]%",
+        "subscribe_benefits": "Delivered on your schedule\nSkip, pause or cancel anytime",
+        "onetime_title": "One-time purchase",
+        "packs_heading": "Choose your pack",
+        "per_bag_label": "per bag",
+        "per_serving_label": "per bowl",
+        "launch_trust_1": "",
+        "launch_trust_2": "Secure checkout",
+        "guarantee_line": "First-bag guarantee: not for you, we'll refund it.",
+        "preview_note": "Preview only. Ordering opens at launch."
       },
       "blocks": {
         "benefit_0": {
@@ -108,6 +121,33 @@
             "content": "<p>Over Greek yoghurt after a session, with cold milk before the 6am alarm, or by the handful at your desk and on the hill.</p>",
             "open": false
           }
+        },
+        "pack_0": {
+          "type": "pack",
+          "settings": {
+            "quantity": 1,
+            "label": "1 bag",
+            "badge": "",
+            "discount_percent": 0
+          }
+        },
+        "pack_1": {
+          "type": "pack",
+          "settings": {
+            "quantity": 2,
+            "label": "2 bags",
+            "badge": "",
+            "discount_percent": 0
+          }
+        },
+        "pack_2": {
+          "type": "pack",
+          "settings": {
+            "quantity": 3,
+            "label": "3 bags",
+            "badge": "",
+            "discount_percent": 0
+          }
         }
       },
       "block_order": [
@@ -119,6 +159,9 @@
         "spec_1",
         "spec_2",
         "spec_3",
+        "pack_0",
+        "pack_1",
+        "pack_2",
         "detail_0",
         "detail_1",
         "detail_2",
@@ -214,7 +257,7 @@
         "review_for_label": "Review for",
         "shop_label": "Shop",
         "verified_label": "Early taster",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "card_color_scheme": "scheme-5",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -295,77 +338,13 @@
         "review_4"
       ]
     },
-    "kernel_compare": {
-      "type": "kernel-compare",
-      "settings": {
-        "heading": "Most protein granola is built in a lab. <em>Ours</em> grew.",
-        "text": "<p>Plenty of high-protein cereals get there with powders, isolates and binders. We get there with oats, nuts and seeds.</p>",
-        "claim_column_label": "Claim",
-        "ours_label": "Kernel",
-        "theirs_label": "Others",
-        "footnote": "Others: typical high-protein granolas and cereals.",
-        "image": "shopify://shop_images/kernel-x-deadlift-dark.jpg",
-        "color_scheme": "scheme-1",
-        "padding-block-start": 88,
-        "padding-block-end": 88
-      },
-      "blocks": {
-        "row_0": {
-          "type": "row",
-          "settings": {
-            "label": "Protein from whole nuts and seeds",
-            "ours": "full",
-            "theirs": "half"
-          }
-        },
-        "row_1": {
-          "type": "row",
-          "settings": {
-            "label": "No protein isolates or powders",
-            "ours": "full",
-            "theirs": "empty"
-          }
-        },
-        "row_2": {
-          "type": "row",
-          "settings": {
-            "label": "No gums, thickeners or flavourings",
-            "ours": "full",
-            "theirs": "half"
-          }
-        },
-        "row_3": {
-          "type": "row",
-          "settings": {
-            "label": "Sweetened only with date syrup",
-            "ours": "full",
-            "theirs": "empty"
-          }
-        },
-        "row_4": {
-          "type": "row",
-          "settings": {
-            "label": "Eight ingredients, all whole foods",
-            "ours": "full",
-            "theirs": "empty"
-          }
-        }
-      },
-      "block_order": [
-        "row_0",
-        "row_1",
-        "row_2",
-        "row_3",
-        "row_4"
-      ]
-    },
     "kernel_numbers": {
       "type": "section",
       "settings": {
         "content_direction": "column",
         "gap": 40,
         "section_width": "page-width",
-        "color_scheme": "scheme-3",
+        "color_scheme": "scheme-2",
         "padding-block-start": 88,
         "padding-block-end": 88
       },
@@ -633,7 +612,7 @@
       "settings": {
         "heading": "Questions, <em>answered</em>.",
         "text": "<p>Anything else? Get in touch and we'll reply ourselves.</p>",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-4",
         "padding-block-start": 88,
         "padding-block-end": 88
       },
@@ -742,15 +721,81 @@
         "text_143",
         "button_144"
       ]
+    },
+    "kernel_labels": {
+      "type": "kernel-label-compare",
+      "settings": {
+        "eyebrow": "Turn the bag over",
+        "heading": "Eight ingredients. <em>That's the list.</em>",
+        "text": "Most protein granolas get their protein from an added protein ingredient. Ours comes from oats, nuts and seeds.",
+        "color_scheme": "scheme-2",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      }
+    },
+    "kernel_proof": {
+      "type": "kernel-proof",
+      "settings": {
+        "eyebrow": "The Kernel standard",
+        "heading": "No shortcuts. <em>Nothing to hide.</em>",
+        "testers_heading": "Tested by people who train",
+        "guarantee_heading": "The first-bag guarantee",
+        "guarantee_text": "<p>Eat the first bag. If it doesn't earn a place in your cupboard, tell us and we'll refund it.</p>",
+        "guarantee_link_label": "",
+        "color_scheme": "scheme-3",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "promise_0": {
+          "type": "promise",
+          "settings": {
+            "icon": "leaf",
+            "title": "Eight whole ingredients",
+            "text": "Oats, almonds, four seeds, date syrup and coconut oil. Nothing else goes in."
+          }
+        },
+        "promise_1": {
+          "type": "promise",
+          "settings": {
+            "icon": "no",
+            "title": "No protein isolates",
+            "text": "The protein comes from almonds, hemp, pumpkin, sunflower and chia, plus the oats."
+          }
+        },
+        "promise_2": {
+          "type": "promise",
+          "settings": {
+            "icon": "drop",
+            "title": "Sweetened with dates only",
+            "text": "Date syrup is the only sweetener. No sugar alcohols, no sucralose."
+          }
+        },
+        "promise_3": {
+          "type": "promise",
+          "settings": {
+            "icon": "person",
+            "title": "Tasted before launch",
+            "text": "Early tasters ate the test batch before a single bag went on sale."
+          }
+        }
+      },
+      "block_order": [
+        "promise_0",
+        "promise_1",
+        "promise_2",
+        "promise_3"
+      ]
     }
   },
   "order": [
     "main",
     "kernel_ticker",
+    "kernel_labels",
     "kernel_reviews",
-    "kernel_compare",
-    "kernel_numbers",
+    "kernel_proof",
     "kernel_ingredients",
+    "kernel_numbers",
     "kernel_faq",
     "kernel_banner"
   ]

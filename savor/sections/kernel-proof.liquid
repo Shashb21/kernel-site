@@ -1,0 +1,337 @@
+{% comment %}
+  Section contract.
+  Proof and promise: a row of short, checkable commitments (icon, two-line title,
+  one sentence), an optional "Tested by" row of real testers, and a guarantee panel.
+  Tester cards only appear once added, so nothing is shown until there are real
+  people to show. Only state what is true of every bag.
+  @example
+  <!-- templates/index.json: { "type": "kernel-proof" } -->
+{% endcomment %}
+
+{%- liquid
+  assign promises = section.blocks | where: 'type', 'promise'
+  assign testers = section.blocks | where: 'type', 'tester'
+-%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-proof"
+  style="--kpr-pad-start: {{ section.settings['padding-block-start'] }}px; --kpr-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-proof__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="kernel-proof__eyebrow k-label">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="kernel-proof__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+  </div>
+
+  {%- if promises.size > 0 -%}
+    <ul class="kernel-proof__promises" role="list">
+      {%- for block in promises -%}
+        <li class="kernel-proof__promise" {{ block.shopify_attributes }}>
+          <span class="kernel-proof__icon" aria-hidden="true">
+            {%- case block.settings.icon -%}
+              {%- when 'leaf' -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 23C5 12 11 5 23 5c0 12-7 18-18 18z"/><path d="M5 23L16 12"/></svg>
+              {%- when 'no' -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="14" cy="14" r="10"/><path d="M7 7l14 14"/></svg>
+              {%- when 'drop' -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M14 3.5C10 9 7 12.5 7 16.5a7 7 0 0014 0c0-4-3-7.5-7-13z"/></svg>
+              {%- when 'return' -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14a5 5 0 010 10h-6"/><path d="M9 6l-5 5 5 5"/></svg>
+              {%- when 'mountain' -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.5 23l8-13 4.5 7 3-4.5 7.5 10.5z"/></svg>
+              {%- when 'person' -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="14" cy="9" r="4.5"/><path d="M5 24c1-5 4.5-7.5 9-7.5s8 2.5 9 7.5"/></svg>
+              {%- else -%}
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="10"/><path d="M9 14.5l3.2 3.2L19 11"/></svg>
+            {%- endcase -%}
+          </span>
+          <span class="kernel-proof__promise-title">{{ block.settings.title | escape }}</span>
+          {%- if block.settings.text != blank -%}
+            <span class="kernel-proof__promise-text">{{ block.settings.text | escape }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if testers.size > 0 -%}
+    <div class="kernel-proof__testers">
+      {%- if section.settings.testers_heading != blank -%}
+        <h3 class="kernel-proof__subheading">{{ section.settings.testers_heading | escape }}</h3>
+      {%- endif -%}
+      <ul class="kernel-proof__tester-list" role="list">
+        {%- for block in testers -%}
+          <li class="kernel-proof__tester" {{ block.shopify_attributes }}>
+            <div class="kernel-proof__tester-media">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 70vw', loading: 'lazy', class: 'kernel-proof__tester-image' }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'kernel-proof__tester-image' }}
+              {%- endif -%}
+            </div>
+            {%- if block.settings.discipline != blank -%}
+              <span class="k-label kernel-proof__tester-discipline">{{ block.settings.discipline | escape }}</span>
+            {%- endif -%}
+            <span class="kernel-proof__tester-name">{{ block.settings.name | escape }}</span>
+            {%- if block.settings.quote != blank -%}
+              <span class="kernel-proof__tester-quote">{{ block.settings.quote | escape }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.guarantee_heading != blank -%}
+    <div class="kernel-proof__guarantee">
+      <div class="kernel-proof__guarantee-mark" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="22" stroke-dasharray="2 4"/><path d="M22 33l7 7 14-15" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="kernel-proof__guarantee-copy">
+        <h3 class="kernel-proof__guarantee-heading">{{ section.settings.guarantee_heading | escape }}</h3>
+        {%- if section.settings.guarantee_text != blank -%}
+          <div class="kernel-proof__guarantee-text rte">{{ section.settings.guarantee_text }}</div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.guarantee_link != blank and section.settings.guarantee_link_label != blank -%}
+        <a class="button kernel-proof__guarantee-link" href="{{ section.settings.guarantee_link }}">{{ section.settings.guarantee_link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kernel-proof {
+    padding-block: var(--kpr-pad-start, 96px) var(--kpr-pad-end, 96px);
+  }
+
+  .kernel-proof__header {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+    margin-block-end: 48px;
+  }
+
+  .kernel-proof__eyebrow,
+  .kernel-proof__heading {
+    margin: 0;
+  }
+
+  .kernel-proof__heading {
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-proof__promises {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-proof__promise {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    row-gap: 8px;
+    align-items: start;
+    padding-block-start: 20px;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .kernel-proof__icon {
+    grid-row: span 2;
+    color: var(--color-primary);
+  }
+
+  .kernel-proof__promise-title {
+    font-family: var(--font-heading--family);
+    font-size: 1.625rem;
+    line-height: 1.05;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-proof__promise-text {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: rgb(var(--color-foreground-rgb) / 0.75);
+  }
+
+  .kernel-proof__testers {
+    margin-block-start: 64px;
+  }
+
+  .kernel-proof__subheading {
+    margin: 0 0 24px;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h3--size, 2rem);
+    line-height: 1.05;
+  }
+
+  .kernel-proof__tester-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(220px, 1fr);
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .kernel-proof__tester {
+    display: grid;
+    gap: 6px;
+    scroll-snap-align: start;
+  }
+
+  .kernel-proof__tester-media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    margin-block-end: 8px;
+    background: rgb(var(--color-foreground-rgb) / 0.08);
+  }
+
+  .kernel-proof__tester-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kernel-proof__tester-discipline {
+    color: var(--color-primary);
+  }
+
+  .kernel-proof__tester-name {
+    font-weight: 500;
+    font-size: 1.0625rem;
+  }
+
+  .kernel-proof__tester-quote {
+    font-size: 0.9375rem;
+    color: rgb(var(--color-foreground-rgb) / 0.75);
+  }
+
+  .kernel-proof__guarantee {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    margin-block-start: 64px;
+    padding: clamp(28px, 4vw, 48px);
+    background: var(--color-primary);
+    color: var(--k-em-text, var(--color-background));
+  }
+
+  @media screen and (min-width: 750px) {
+    .kernel-proof__guarantee {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 32px;
+    }
+  }
+
+  .kernel-proof__guarantee-heading {
+    margin: 0 0 8px;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    line-height: 1.02;
+    color: inherit;
+  }
+
+  .kernel-proof__guarantee-text {
+    max-width: 60ch;
+    font-size: 1.0625rem;
+  }
+
+  .kernel-proof__guarantee-text p {
+    margin: 0;
+  }
+
+  .kernel-proof .kernel-proof__guarantee-link {
+    background: var(--color-foreground-heading);
+    color: var(--color-background);
+    border-color: var(--color-foreground-heading);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel proof and promise",
+  "class": "kernel-proof-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "The Kernel standard" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Proof, not <em>promises</em>." },
+    { "type": "text", "id": "testers_heading", "label": "Testers heading", "default": "Tested by people who train", "info": "Shown once you add tester blocks." },
+    { "type": "header", "content": "Guarantee" },
+    { "type": "paragraph", "content": "Leave the heading empty to hide the guarantee panel. Make sure the wording matches your refund policy." },
+    { "type": "text", "id": "guarantee_heading", "label": "Heading", "default": "The first-bag guarantee" },
+    { "type": "richtext", "id": "guarantee_text", "label": "Text", "default": "<p>Eat the first bag. If it doesn't earn a place in your cupboard, tell us and we'll refund it.</p>" },
+    { "type": "url", "id": "guarantee_link", "label": "Link" },
+    { "type": "text", "id": "guarantee_link_label", "label": "Link label", "default": "How it works" },
+    { "type": "header", "content": "Layout" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Promise",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "check", "label": "Tick" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "no", "label": "Crossed circle" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "return", "label": "Return" },
+            { "value": "mountain", "label": "Mountain" },
+            { "value": "person", "label": "Person" }
+          ],
+          "default": "check"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Eight whole ingredients" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "tester",
+      "name": "Tester",
+      "limit": 8,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "discipline", "label": "Discipline", "info": "For example Hyrox, Climbing, Strength." },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "quote", "label": "What they said", "info": "Use their own words." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kernel proof and promise",
+      "blocks": [
+        { "type": "promise", "settings": { "icon": "leaf", "title": "Eight whole ingredients" } },
+        { "type": "promise", "settings": { "icon": "no", "title": "No protein isolates" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
