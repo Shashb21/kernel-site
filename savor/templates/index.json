@@ -692,7 +692,7 @@
         "background_image": "shopify://shop_images/Beige_Pattern.png",
         "background_image_position": "cover",
         "toggle_overlay": true,
-        "overlay_color": "#3E4A34D9",
+        "overlay_color": "#16683AD9",
         "overlay_style": "solid",
         "padding-block-start": 96,
         "padding-block-end": 96

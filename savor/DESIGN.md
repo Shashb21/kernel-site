@@ -17,7 +17,7 @@ All colors live in the theme's color schemes (`config/settings_data.json`). Comp
 | Name | Value | Role |
 | --- | --- | --- |
 | Ink | `#1F1F1D` | Primary text, dark grounds, primary buttons on light |
-| Olive | `#3E4A34` | Brand accent, links, highlight grounds |
+| Green | `#16683A` | Brand accent, links, highlight grounds (was olive `#3E4A34`; brightened for more pop) |
 | Sand | `#E2DCD3` | Warm ground, accent on dark grounds |
 | Mist | `#F5F5F3` | Default page ground, text on dark |
 | White | `#FFFFFF` | Cards, popovers |
