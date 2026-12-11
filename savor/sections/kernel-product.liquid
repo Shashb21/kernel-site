@@ -231,7 +231,7 @@
             {% render 'kernel-waitlist-form', block: section, product: product, layout: 'stacked' %}
           </div>
         {%- else -%}
-          <div class="kernel-product__buy">
+          <div class="kernel-product__buy" data-kp-buy="{{ section.id }}">
             {%- form 'product', product, id: buy_form_id, class: 'kernel-product__form', novalidate: 'novalidate' -%}
               <input type="hidden" name="id" value="{{ variant.id }}" data-kp-variant-input>
               <input type="hidden" name="quantity" value="{{ start_qty }}" data-kp-qty-input>
@@ -446,7 +446,7 @@
 {%- unless coming_soon -%}
   <script>
     (() => {
-      const form = document.getElementById('KernelBuy-{{ section.id }}');
+      const form = document.querySelector('[data-kp-buy="{{ section.id }}"] form');
       const dataEl = document.getElementById('KernelBuyData-{{ section.id }}');
       if (!form || !dataEl) return;
       const data = JSON.parse(dataEl.textContent);
