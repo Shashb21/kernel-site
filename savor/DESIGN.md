@@ -98,3 +98,9 @@ Supersedes the colour and typography tables above where they differ.
 - **Type**: Instrument Serif 400 for every heading, product title, price and big number; Instrument Sans for everything else at two weights (400 text, 500 emphasis). One label style: 12px, 500, uppercase, 0.1em tracking. No italics, no bold, no mono.
 - **Accent word**: an `<em>` in a heading is set on a block of the scheme's primary colour (sand on black and olive, olive on sand). Mark it in the theme editor by italicising the word.
 - **Motion** (`assets/kernel-motion.js`, settings under Theme settings > Animations): headings rise word by word and the accent block sweeps in; text, cards and rows fade up in a short stagger; large photos settle from a slight zoom; big numbers count up; full-width background photos drift (parallax). Off in the theme editor and for visitors who prefer reduced motion.
+
+## Proof, comparison and buying (current)
+
+- **kernel-label-compare**: Kernel's ingredient list (count computed from the list) beside a bordered card of what typical UK protein granolas add, shown struck through. Source: the ingredient lists of four protein granolas on Ocado, December 2026 (Lizi's 20, Myprotein 15, Surreal 18, FUEL10K 23). Keep that evidence on file; update the range if those products change.
+- **kernel-proof**: promise row (icon, serif title, one sentence), optional tester cards (only real people, in their own words) and the first-bag guarantee panel on the primary colour. The guarantee wording must match the refund policy.
+- **kernel-product, after launch**: pack tiles (pack blocks; the discount shown is display only and needs a matching automatic discount), subscribe-and-save and one-time cards when the product has selling plans, otherwise a single one-time card, then a full-width button with the live total and a guarantee line. Preview with `?view=launch-preview` on the product URL.
