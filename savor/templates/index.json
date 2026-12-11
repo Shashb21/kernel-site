@@ -803,7 +803,7 @@
       "settings": {
         "eyebrow": "Turn the bag over",
         "heading": "Eight ingredients. <em>That's the list.</em>",
-        "text": "Most protein granolas get their protein from an added protein ingredient. Ours comes from oats, nuts and seeds.",
+        "text": "<p>Most protein granolas get their protein from an added protein ingredient. Ours comes from oats, nuts and seeds.</p>",
         "color_scheme": "scheme-2",
         "padding-block-start": 96,
         "padding-block-end": 96
