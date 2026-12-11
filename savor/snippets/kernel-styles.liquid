@@ -6,8 +6,8 @@
     review titles, prices and big numbers. Never italic, never bold.
   - Text: the body font (Instrument Sans) at 400 for reading and 500 for emphasis,
     labels, buttons and navigation. Labels are 12px uppercase with 0.1em tracking.
-  - An <em> inside a heading marks the accent word: it keeps the same serif and
-    switches to the scheme's primary colour (sand on dark, olive on sand).
+  - An <em> inside a heading marks the accent word: same serif, set on a block of the
+    scheme's primary colour (sand on black and olive, olive on sand).
 
   Motion: when "Reveal content on scroll" is on, assets/kernel-motion.js adds
   html.k-motion and tags elements with .k-reveal; nothing is hidden without JS,
@@ -35,7 +35,24 @@
   .kernel-italic em {
     font-family: inherit;
     font-style: normal;
-    color: var(--color-primary);
+    padding: 0 0.12em 0.02em;
+    background: var(--color-primary);
+    color: var(--k-em-text, var(--color-background));
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Over photography the scheme background is transparent, so set the accent text explicitly. */
+  .color-scheme-6 {
+    --k-em-text: #000000;
+  }
+
+  .color-scheme-7 {
+    --k-em-text: #f5f5f3;
+  }
+
+  th {
+    font-weight: 500;
   }
 
   b,

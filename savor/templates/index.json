@@ -16,7 +16,7 @@
         "section_height": "full-screen",
         "color_scheme": "scheme-6",
         "toggle_overlay": true,
-        "overlay_color": "#00000059",
+        "overlay_color": "#00000099",
         "overlay_style": "gradient",
         "gradient_direction": "to top",
         "padding-block-start": 0,
