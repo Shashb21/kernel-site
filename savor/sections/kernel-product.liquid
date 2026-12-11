@@ -160,7 +160,9 @@
             assign start_discount = packs.first.settings.discount_percent | default: 0
           endif
           assign pct_left = 100 | minus: start_discount
-          assign start_total = start_unit | times: start_qty | times: pct_left | divided_by: 100
+          assign start_full = start_unit | times: start_qty
+          assign start_off = start_full | times: start_discount | plus: 50 | divided_by: 100
+          assign start_total = start_full | minus: start_off
           assign buy_form_id = 'KernelBuy-' | append: section.id
           assign servings = section.settings.servings_per_bag | default: 0
         -%}
@@ -263,10 +265,10 @@
                       {%- liquid
                         assign q = block.settings.quantity | default: 1
                         assign d = block.settings.discount_percent | default: 0
-                        assign left = 100 | minus: d
                         assign full = start_unit | times: q
-                        assign each = start_unit | times: left | divided_by: 100
-                        assign tile_total = full | times: left | divided_by: 100
+                        assign tile_off = full | times: d | plus: 50 | divided_by: 100
+                        assign tile_total = full | minus: tile_off
+                        assign each = tile_total | times: 1.0 | divided_by: q | round
                       -%}
                       <label class="kernel-product__choice kernel-product__pack" {{ block.shopify_attributes }}>
                         <input type="radio" name="kp-pack-{{ section.id }}" value="{{ q }}" data-discount="{{ d }}" {% if forloop.first %}checked{% endif %} data-kp-pack>
@@ -461,6 +463,8 @@
           return v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         });
       };
+      // Total after a percentage discount, rounded the way checkout rounds it.
+      const off = (cents, pct) => cents - Math.round(cents * pct / 100);
       const $ = (sel) => form.querySelector(sel);
       const $$ = (sel) => [...form.querySelectorAll(sel)];
       const variantInput = $('[data-kp-variant-input]');
@@ -489,9 +493,9 @@
           if (full) { full.textContent = money(unit * q); full.hidden = d === 0; }
           const badge = tile.querySelector('.kernel-product__pack-badge');
           if (badge && Number(input.dataset.discount) > 0) badge.hidden = subscribing;
-          tile.querySelector('[data-kp-pack-total]').textContent = money(unit * q * (100 - d) / 100);
+          tile.querySelector('[data-kp-pack-total]').textContent = money(off(unit * q, d));
           const each = tile.querySelector('[data-kp-pack-each]');
-          if (each) each.textContent = money(unit * (100 - d) / 100);
+          if (each) each.textContent = money(Math.round(off(unit * q, d) / q));
         });
 
         if (planPrice != null) set('[data-kp-plan-price]', money(planPrice));
@@ -507,8 +511,8 @@
           if (was) was.hidden = pct <= 0;
         }
         const per = $('[data-kp-per]');
-        if (per && data.servings > 0) per.textContent = money(unit * (100 - discount) / 100 / data.servings);
-        set('[data-kp-total]', money(unit * qty * (100 - discount) / 100));
+        if (per && data.servings > 0) per.textContent = money(off(unit * qty, discount) / qty / data.servings);
+        set('[data-kp-total]', money(off(unit * qty, discount)));
 
         const add = $('[data-kp-add]');
         if (add) {
@@ -519,7 +523,7 @@
             label.textContent = data.addLabel + ' · ';
             const span = document.createElement('span');
             span.setAttribute('data-kp-total', '');
-            span.textContent = money(unit * qty * (100 - discount) / 100);
+            span.textContent = money(off(unit * qty, discount));
             label.appendChild(span);
           }
         }
