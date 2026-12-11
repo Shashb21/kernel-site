@@ -89,3 +89,12 @@ The storefront now runs dark, after David Protein, with the Puresport buy box an
 - Nutrition claims: "Source of protein" and "High fibre" (not "high protein"). Product titles are uppercase bold sans; headings stay Instrument Serif with one italic accent word.
 - The light version is preserved as the unpublished theme "Kernel Savor (light version)".
 - Photography: Unsplash licence placeholders in `brand/photos/`, to be replaced by Kernel's own shoot.
+
+## Colour, type and motion system (current)
+
+Supersedes the colour and typography tables above where they differ.
+
+- **Grounds** (all from the brand palette, no new colours): `scheme-1` Black `#000000` base; `scheme-2` Sand with black headings and olive accents; `scheme-3` Olive with sand buttons; `scheme-4` Charcoal `#1F1F1D`; `scheme-5` White cards; `scheme-6` over photography. Sections alternate black, sand and olive so no two neighbours share a ground. Primary buttons are sand on black and olive, black on sand.
+- **Type**: Instrument Serif 400 for every heading, product title, price and big number; Instrument Sans for everything else at two weights (400 text, 500 emphasis). One label style: 12px, 500, uppercase, 0.1em tracking. No italics, no bold, no mono.
+- **Accent word**: an `<em>` in a heading is set on a block of the scheme's primary colour (sand on black and olive, olive on sand). Mark it in the theme editor by italicising the word.
+- **Motion** (`assets/kernel-motion.js`, settings under Theme settings > Animations): headings rise word by word and the accent block sweeps in; text, cards and rows fade up in a short stagger; large photos settle from a slight zoom; big numbers count up; full-width background photos drift (parallax). Off in the theme editor and for visitors who prefer reduced motion.
