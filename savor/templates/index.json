@@ -354,12 +354,12 @@
       "settings": {
         "rating_value": "",
         "rating_count": "",
-        "heading": "Join the <em>first</em> batch.",
-        "text": "<p>Reviews from our first customers will live here.</p>",
+        "heading": "Tried by the <em>first</em> few.",
+        "text": "<p>What our early tasters said about the test batch.</p>",
         "product": "daily-blend-granola",
         "review_for_label": "Review for",
         "shop_label": "Shop",
-        "verified_label": "Verified buyer",
+        "verified_label": "Early taster",
         "color_scheme": "scheme-1",
         "card_color_scheme": "scheme-5",
         "padding-block-start": 88,
@@ -370,10 +370,10 @@
           "type": "review",
           "settings": {
             "stars": 5,
-            "title": "Your first review goes here",
-            "body": "<p>Sample card. Replace it with a real customer review after launch, or hide this section until you have them.</p>",
-            "author": "Sample customer",
-            "verified": false
+            "title": "Tastes like proper granola",
+            "body": "<p>Not too sweet, which is what I was worried about. You can taste the dates but it doesn't feel like dessert. Been having it with Greek yoghurt most mornings.</p>",
+            "author": "Armaan",
+            "verified": true
           }
         },
         "photo_1": {
@@ -388,10 +388,10 @@
           "type": "review",
           "settings": {
             "stars": 5,
-            "title": "Your second review goes here",
-            "body": "<p>Sample card. Replace it with a real customer review after launch, or hide this section until you have them.</p>",
-            "author": "Sample customer",
-            "verified": false
+            "title": "Good crunch",
+            "body": "<p>Big clusters that stay crunchy in milk for longer than I expected. Not much dust at the bottom of the bag either.</p>",
+            "author": "Arjun",
+            "verified": true
           }
         },
         "photo_2": {
@@ -406,10 +406,10 @@
           "type": "review",
           "settings": {
             "stars": 5,
-            "title": "Your third review goes here",
-            "body": "<p>Sample card. Replace it with a real customer review after launch, or hide this section until you have them.</p>",
-            "author": "Sample customer",
-            "verified": false
+            "title": "Fits around training",
+            "body": "<p>I keep an eye on what I eat around sessions and this slots in easily. Decent protein and fibre for a granola, and it keeps me going until lunch.</p>",
+            "author": "Toby",
+            "verified": true
           }
         },
         "photo_3": {
@@ -419,6 +419,16 @@
             "handle": "",
             "caption": ""
           }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Short ingredient list",
+            "body": "<p>Turned the bag over and recognised everything on it. No powders, gums or anything I couldn't pronounce. That's the main reason I'd buy it.</p>",
+            "author": "Robert",
+            "verified": true
+          }
         }
       },
       "block_order": [
@@ -427,7 +437,8 @@
         "review_2",
         "photo_2",
         "review_3",
-        "photo_3"
+        "photo_3",
+        "review_4"
       ]
     },
     "kernel_philosophy": {
