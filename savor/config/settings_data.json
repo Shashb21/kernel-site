@@ -9,6 +9,7 @@
  */
 {
   "current": {
+    "kernel_share_image": "shopify://shop_images/kernel-share.jpg",
     "type_body_font": "instrument_sans_n4",
     "type_subheading_font": "instrument_sans_n5",
     "type_heading_font": "instrument_serif_n4",

@@ -53,6 +53,12 @@
         "type": "image_picker",
         "id": "favicon",
         "label": "t:settings.favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "kernel_share_image",
+        "label": "Default social sharing image",
+        "info": "Used when a page has no image of its own, such as the homepage. 1200 x 630px works best."
       }
     ]
   },

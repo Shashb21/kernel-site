@@ -34,9 +34,38 @@
 -%}
 
 {%- if template.name == 'product' and product != blank -%}
-  <script type="application/ld+json">
-    {{ product | structured_data }}
-  </script>
+  {%- if product.tags contains 'coming-soon' -%}
+    {%- comment -%}
+      Not on sale yet: describe the product without an offer, so search engines
+      don't show a price or stock status before launch.
+    {%- endcomment -%}
+    {%- liquid
+      assign ld_description = product.description | strip_html | strip_newlines | strip | truncate: 500
+      assign ld_url = request.origin | append: product.url
+    -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": {{ ld_url | append: '#product' | json }},
+        "name": {{ product.title | json }},
+        "url": {{ ld_url | json }},
+        "description": {{ ld_description | json }},
+        {%- if product.featured_media -%}
+          "image": [{{ product.featured_media | image_url: width: 1600 | prepend: 'https:' | json }}],
+        {%- endif -%}
+        {%- if variant.sku != blank -%}
+          "sku": {{ variant.sku | json }},
+        {%- endif -%}
+        "category": {{ product.type | default: 'Granola' | json }},
+        "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} }
+      }
+    </script>
+  {%- else -%}
+    <script type="application/ld+json">
+      {{ product | structured_data }}
+    </script>
+  {%- endif -%}
 {%- endif -%}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
@@ -1151,7 +1180,7 @@
   "class": "kernel-product-section",
   "settings": [
     { "type": "product", "id": "product", "label": "Product", "info": "Used on pages without their own product, such as the home page. On the product page the page's product is always shown." },
-    { "type": "text", "id": "eyebrow", "label": "Label above title", "default": "Source of protein · High fibre · 350g" },
+    { "type": "text", "id": "eyebrow", "label": "Label above title", "default": "350g · Eight whole ingredients" },
     { "type": "text", "id": "status_note", "label": "Coming soon note", "default": "Launching soon. Join the waitlist for first access." },
     { "type": "text", "id": "reassurance", "label": "Trust line 1 (coming soon)", "default": "One email at launch. Nothing else." },
     { "type": "text", "id": "trust_line", "label": "Trust line 2 (coming soon)", "default": "Unsubscribe anytime." },
@@ -1183,7 +1212,7 @@
     { "type": "text", "id": "per_serving_label", "label": "Per-serving label", "default": "per bowl" },
     { "type": "text", "id": "launch_trust_1", "label": "Trust line 1 (after launch)", "info": "For example your dispatch time." },
     { "type": "text", "id": "launch_trust_2", "label": "Trust line 2 (after launch)", "default": "Secure checkout" },
-    { "type": "text", "id": "guarantee_line", "label": "Guarantee line (after launch)", "default": "First-bag guarantee: not for you, we'll refund it.", "info": "Make sure this matches your refund policy." },
+    { "type": "text", "id": "guarantee_line", "label": "Guarantee line (after launch)", "default": "", "info": "Make sure this matches your refund policy." },
     { "type": "text", "id": "preview_note", "label": "Launch preview note", "default": "Preview only. Ordering opens at launch." },
     { "type": "header", "content": "Layout" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
@@ -1196,7 +1225,7 @@
       "name": "Key benefit",
       "limit": 6,
       "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Source of protein from nuts and seeds" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Eight whole ingredients" },
         { "type": "text", "id": "value", "label": "Right-hand value", "info": "Optional, e.g. 350g or Free." }
       ]
     },
@@ -1234,8 +1263,8 @@
     {
       "name": "Kernel product",
       "blocks": [
-        { "type": "benefit", "settings": { "text": "Source of protein from nuts and seeds" } },
-        { "type": "benefit", "settings": { "text": "High fibre, nothing added" } },
+        { "type": "benefit", "settings": { "text": "Eight whole ingredients" } },
+        { "type": "benefit", "settings": { "text": "Sweetened with date syrup" } },
         { "type": "spec", "settings": { "value": "8", "label": "ingredients" } },
         { "type": "detail", "settings": { "heading": "Ingredients", "open": true } }
       ]

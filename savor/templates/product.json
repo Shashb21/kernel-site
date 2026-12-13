@@ -3,7 +3,7 @@
     "main": {
       "type": "kernel-product",
       "settings": {
-        "eyebrow": "Source of protein · High fibre · 350g",
+        "eyebrow": "350g · Eight whole ingredients",
         "status_note": "One email when the first batch is ready.",
         "reassurance": "One email at launch. Nothing else.",
         "show_view_link": false,
@@ -30,64 +30,64 @@
         "per_serving_label": "per bowl",
         "launch_trust_1": "",
         "launch_trust_2": "Secure checkout",
-        "guarantee_line": "First-bag guarantee: not for you, we'll refund it.",
+        "guarantee_line": "",
         "preview_note": "Preview only. Ordering opens at launch."
       },
       "blocks": {
         "benefit_0": {
           "type": "benefit",
           "settings": {
-            "text": "Source of protein",
-            "value": "Nuts & seeds"
-          }
-        },
-        "benefit_1": {
-          "type": "benefit",
-          "settings": {
-            "text": "High fibre",
-            "value": "Oats & chia"
-          }
-        },
-        "benefit_2": {
-          "type": "benefit",
-          "settings": {
             "text": "Whole-food ingredients",
             "value": "8"
           }
         },
-        "benefit_3": {
+        "benefit_1": {
           "type": "benefit",
           "settings": {
             "text": "Isolates, gums or flavourings",
             "value": "0"
           }
         },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "text": "Sweetened with",
+            "value": "Date syrup"
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "text": "Bag",
+            "value": "350g"
+          }
+        },
         "spec_0": {
-          "type": "spec",
-          "settings": {
-            "value": "Source of",
-            "label": "protein"
-          }
-        },
-        "spec_1": {
-          "type": "spec",
-          "settings": {
-            "value": "High",
-            "label": "fibre"
-          }
-        },
-        "spec_2": {
           "type": "spec",
           "settings": {
             "value": "8",
             "label": "ingredients"
           }
         },
-        "spec_3": {
+        "spec_1": {
+          "type": "spec",
+          "settings": {
+            "value": "0",
+            "label": "isolates"
+          }
+        },
+        "spec_2": {
           "type": "spec",
           "settings": {
             "value": "Date",
             "label": "sweetened"
+          }
+        },
+        "spec_3": {
+          "type": "spec",
+          "settings": {
+            "value": "350g",
+            "label": "bag"
           }
         },
         "detail_0": {
@@ -304,7 +304,7 @@
           "settings": {
             "stars": 5,
             "title": "Fits around training",
-            "body": "<p>I keep an eye on what I eat around sessions and this slots in easily. Decent protein and fibre for a granola, and it keeps me going until lunch.</p>",
+            "body": "<p>I keep an eye on what I eat around sessions and this slots in easily. Goes over Greek yoghurt after the gym and keeps me going until lunch.</p>",
             "author": "Toby",
             "verified": true
           }
@@ -543,42 +543,42 @@
           "type": "ingredient",
           "settings": {
             "name": "Jumbo rolled oats",
-            "note": "Beta-glucan fibre"
+            "note": "Whole grain"
           }
         },
         "ing_1": {
           "type": "ingredient",
           "settings": {
             "name": "Almonds",
-            "note": "Protein, vitamin E"
+            "note": "Tree nut"
           }
         },
         "ing_2": {
           "type": "ingredient",
           "settings": {
             "name": "Hemp seeds",
-            "note": "Complete protein"
+            "note": "Seed, 1 of 4"
           }
         },
         "ing_3": {
           "type": "ingredient",
           "settings": {
             "name": "Pumpkin seeds",
-            "note": "Zinc, magnesium"
+            "note": "Seed, 2 of 4"
           }
         },
         "ing_4": {
           "type": "ingredient",
           "settings": {
             "name": "Sunflower seeds",
-            "note": "Vitamin E, crunch"
+            "note": "Seed, 3 of 4"
           }
         },
         "ing_5": {
           "type": "ingredient",
           "settings": {
             "name": "Chia seeds",
-            "note": "Fibre, omega-3"
+            "note": "Seed, 4 of 4"
           }
         },
         "ing_6": {
@@ -727,7 +727,7 @@
       "settings": {
         "eyebrow": "Turn the bag over",
         "heading": "Eight ingredients. <em>That's the list.</em>",
-        "text": "<p>Most protein granolas get their protein from an added protein ingredient. Ours comes from oats, nuts and seeds.</p>",
+        "text": "<p>Most protein granolas add a protein ingredient. Ours is made from oats, almonds and four seeds, with nothing added back.</p>",
         "color_scheme": "scheme-2",
         "padding-block-start": 96,
         "padding-block-end": 96
@@ -739,8 +739,8 @@
         "eyebrow": "The Kernel standard",
         "heading": "No shortcuts. <em>Nothing to hide.</em>",
         "testers_heading": "Tested by people who train",
-        "guarantee_heading": "The first-bag guarantee",
-        "guarantee_text": "<p>Eat the first bag. If it doesn't earn a place in your cupboard, tell us and we'll refund it.</p>",
+        "guarantee_heading": "",
+        "guarantee_text": "",
         "guarantee_link_label": "",
         "color_scheme": "scheme-3",
         "padding-block-start": 96,
@@ -760,7 +760,7 @@
           "settings": {
             "icon": "no",
             "title": "No protein isolates",
-            "text": "The protein comes from almonds, hemp, pumpkin, sunflower and chia, plus the oats."
+            "text": "No isolates, powders or added protein. Just oats, almonds and four seeds."
           }
         },
         "promise_2": {
