@@ -241,7 +241,7 @@
               <p class="kernel-product__offer-note">{{ section.settings.status_note | escape }}</p>
             {%- endif -%}
             {{ benefit_list }}
-            {%- unless product.has_only_default_variant -%}
+            {%- if product.variants.size > 1 -%}
               {%- for option in product.options_with_values -%}
                 <div class="kernel-product__option">
                   <span class="kernel-product__offer-label">{{ 'products.product.select_label' | t: option: option.name }}</span>
@@ -255,7 +255,7 @@
                   </div>
                 </div>
               {%- endfor -%}
-            {%- endunless -%}
+            {%- endif -%}
           </div>
 
           <div class="kernel-product__buy">
@@ -267,7 +267,7 @@
               <input type="hidden" name="id" value="{{ variant.id }}" data-kp-variant-input>
               <input type="hidden" name="quantity" value="{{ start_qty }}" data-kp-qty-input>
 
-              {%- unless product.has_only_default_variant -%}
+              {%- if product.variants.size > 1 -%}
                 <fieldset class="kernel-product__fieldset">
                   <legend class="kernel-product__offer-label">{{ product.options.first | escape }}</legend>
                   {%- if section.settings.option_note != blank -%}
@@ -282,7 +282,7 @@
                     {%- endfor -%}
                   </div>
                 </fieldset>
-              {%- endunless -%}
+              {%- endif -%}
 
               {%- if packs.size > 0 -%}
                 <fieldset class="kernel-product__fieldset">
