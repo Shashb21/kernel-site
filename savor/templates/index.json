@@ -480,7 +480,7 @@
         "col_5_label": "Surreal",
         "footnote": "<p>This table shows four of the eight granolas we compared. Ingredient lists checked on Ocado on 11 December 2026 (Fuel10K, Surreal) and 17 December 2026 (Jordans, Bio&amp;Me). Each different ingredient is counted once, including those inside compound ingredients such as chocolate.</p><p>*Ultra-processed ingredients means ingredients the NOVA food classification lists as markers of ultra-processed food, such as protein isolates, gluten, fruit juice concentrates, fructose, dextrose, added fibres, flavourings, emulsifiers and sweeteners such as sucralose. Sugar, honey and plant oils are not on that list.</p><p>Brand and product names belong to their owners and are used only to identify the products compared. Recipes change, so always check the pack.</p><p><a href=\"/products/daily-blend-granola#compare\">See all eight granolas</a></p>",
         "anchor": "compare",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-5",
         "highlight_scheme": "scheme-3",
         "padding-block-start": 88,
         "padding-block-end": 88,
@@ -488,7 +488,9 @@
         "usp_text": "<p>We compared Daily Blend with eight other granolas. It is the only one of the nine with no ultra-processed ingredients that is sweetened only with date syrup.</p>",
         "usp_points": "No ultra-processed ingredients\nSweetened only with date syrup\nNo added protein, fibre or flavourings\nSource of protein and high in fibre",
         "col_4_note": "Chocolate Chunks Protein Granola",
-        "col_5_note": "High Protein Low Sugar Chocolate Hazelnut Granola"
+        "col_5_note": "High Protein Low Sugar Chocolate Hazelnut Granola",
+        "legend_ours": "Daily Blend",
+        "legend_theirs": "Differs from Daily Blend"
       },
       "blocks": {
         "row_0": {
@@ -500,7 +502,8 @@
             "value_2": "7",
             "value_3": "16",
             "value_4": "23",
-            "value_5": "18"
+            "value_5": "18",
+            "flag": "higher"
           }
         },
         "row_1": {
@@ -512,7 +515,9 @@
             "value_2": "None",
             "value_3": "None",
             "value_4": "Wheat protein",
-            "value_5": "Wheat gluten"
+            "value_5": "Wheat gluten",
+            "flag": "auto",
+            "neutral_values": "None"
           }
         },
         "row_2": {
@@ -524,7 +529,9 @@
             "value_2": "Sugar, honey",
             "value_3": "Dates",
             "value_4": "Sugar, glucose syrup, dextrose, caramelised sugar syrup",
-            "value_5": "Maltitol, sucralose, barley malt extract"
+            "value_5": "Maltitol, sucralose, barley malt extract",
+            "flag": "auto",
+            "neutral_values": "None, Dates"
           }
         },
         "row_3": {
@@ -536,7 +543,9 @@
             "value_2": "None",
             "value_3": "Chicory root fibre",
             "value_4": "None",
-            "value_5": "Soluble corn fibre"
+            "value_5": "Soluble corn fibre",
+            "flag": "auto",
+            "neutral_values": "None"
           }
         },
         "row_4": {
@@ -548,7 +557,9 @@
             "value_2": "Natural flavouring",
             "value_3": "Natural flavouring",
             "value_4": "Natural flavourings",
-            "value_5": "Flavourings, natural vanilla flavouring"
+            "value_5": "Flavourings, natural vanilla flavouring",
+            "flag": "auto",
+            "neutral_values": "None"
           }
         },
         "row_5": {
@@ -560,7 +571,9 @@
             "value_2": "None",
             "value_3": "None",
             "value_4": "Lecithins",
-            "value_5": "Soya lecithin"
+            "value_5": "Soya lecithin",
+            "flag": "auto",
+            "neutral_values": "None"
           }
         },
         "row_6": {
@@ -572,7 +585,9 @@
             "value_2": "Yes",
             "value_3": "Yes",
             "value_4": "Yes",
-            "value_5": "Yes"
+            "value_5": "Yes",
+            "flag": "auto",
+            "neutral_values": "None"
           }
         }
       },

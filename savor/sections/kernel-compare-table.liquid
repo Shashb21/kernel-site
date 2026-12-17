@@ -117,6 +117,17 @@
     </div>
   {%- endif -%}
 
+  {%- if section.settings.legend_ours != blank or section.settings.legend_theirs != blank -%}
+    <ul class="kernel-ct__legend" role="list">
+      {%- if section.settings.legend_ours != blank -%}
+        <li><span class="kernel-ct__mark kernel-ct__mark--tick color-{{ section.settings.highlight_scheme }}"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{ section.settings.legend_ours | escape }}</li>
+      {%- endif -%}
+      {%- if section.settings.legend_theirs != blank -%}
+        <li><span class="kernel-ct__mark kernel-ct__mark--cross"><svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>{{ section.settings.legend_theirs | escape }}</li>
+      {%- endif -%}
+    </ul>
+  {%- endif -%}
+
   {%- for gi in (0..last_group) -%}
     {%- if gi == 0 and first_rows == 0 -%}{%- continue -%}{%- endif -%}
     {%- liquid
@@ -192,17 +203,50 @@
                 {%- continue -%}
               {%- endif -%}
               {%- if cur != gi -%}{%- continue -%}{%- endif -%}
+              {%- liquid
+                assign flag_mode = block.settings.flag | default: 'auto'
+                assign neutral_list = block.settings.neutral_values | default: 'None, No' | downcase | split: ','
+                assign ours_num = block.settings.value_1 | plus: 0
+              -%}
               <tr {{ block.shopify_attributes }}>
                 <th scope="row" class="kernel-ct__label">{{ block.settings.label | escape }}</th>
                 <td class="kernel-ct__ours color-{{ section.settings.highlight_scheme }}">
                   {%- if block.settings.tick_ours -%}
-                    <svg class="kernel-ct__tick" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="kernel-ct__mark kernel-ct__mark--tick"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   {%- endif -%}
-                  <span>{{ block.settings.value_1 | default: '–' | escape }}</span>
+                  <span class="kernel-ct__value">{{ block.settings.value_1 | default: '–' | escape }}</span>
                 </td>
                 {%- for i in (2..col_count) -%}
-                  {%- assign vk = 'value_' | append: i -%}
-                  <td class="kernel-ct__theirs">{{ block.settings[vk] | default: '–' | escape }}</td>
+                  {%- liquid
+                    assign vk = 'value_' | append: i
+                    assign v = block.settings[vk] | default: '–'
+                    assign vd = v | downcase | strip
+                    assign state = 'plain'
+                    if vd == '–' or vd == '-'
+                      assign state = 'plain'
+                    elsif flag_mode == 'higher'
+                      assign theirs_num = v | plus: 0
+                      if theirs_num > ours_num
+                        assign state = 'differs'
+                      else
+                        assign state = 'same'
+                      endif
+                    elsif flag_mode == 'auto'
+                      assign state = 'differs'
+                      for nv in neutral_list
+                        assign nvs = nv | strip
+                        if vd == nvs
+                          assign state = 'same'
+                        endif
+                      endfor
+                    endif
+                  -%}
+                  <td class="kernel-ct__theirs kernel-ct__theirs--{{ state }}">
+                    {%- if state == 'differs' -%}
+                      <span class="kernel-ct__mark kernel-ct__mark--cross"><svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                    {%- endif -%}
+                    <span class="kernel-ct__value">{{ v | escape }}</span>
+                  </td>
                 {%- endfor -%}
               </tr>
             {%- endfor -%}
@@ -500,10 +544,59 @@
     border-end-end-radius: 12px;
   }
 
-  .kernel-ct__tick {
-    display: block;
-    margin: 0 auto 4px;
-    color: var(--color-primary);
+  .kernel-ct__mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+  }
+
+  td .kernel-ct__mark {
+    margin: 0 auto 6px;
+  }
+
+  .kernel-ct__mark--tick {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .kernel-ct__mark--cross {
+    width: 20px;
+    height: 20px;
+    background: rgb(var(--color-foreground-rgb) / 0.86);
+    color: var(--color-background);
+  }
+
+  .kernel-ct__theirs--differs {
+    color: var(--color-foreground) !important;
+  }
+
+  .kernel-ct__theirs--same {
+    color: rgb(var(--color-foreground-rgb) / 0.45) !important;
+  }
+
+  .kernel-ct__legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    margin: 0 auto 20px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+  }
+
+  .kernel-ct__legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kernel-ct__legend .kernel-ct__mark--tick {
+    background: var(--color-background);
+    color: var(--color-foreground);
   }
 
   .kernel-ct__theirs {
@@ -588,6 +681,8 @@
     { "type": "text", "id": "row_column_label", "label": "Row column label (screen readers)", "default": "Comparison" },
     { "type": "text", "id": "swipe_hint", "label": "Mobile scroll hint", "default": "Swipe to compare" },
     { "type": "text", "id": "anchor", "label": "Anchor", "default": "compare" },
+    { "type": "text", "id": "legend_ours", "label": "Legend: tick", "default": "Daily Blend" },
+    { "type": "text", "id": "legend_theirs", "label": "Legend: cross", "default": "Differs from Daily Blend" },
     { "type": "header", "content": "Highlight", "info": "A band above the table, in the highlighted column's colours. Leave both empty to hide it." },
     { "type": "richtext", "id": "usp_text", "label": "Statement" },
     { "type": "textarea", "id": "usp_points", "label": "Points", "info": "One per line. Each gets a tick." },
@@ -618,6 +713,8 @@
       "settings": [
         { "type": "text", "id": "label", "label": "Row label", "default": "Ingredients" },
         { "type": "checkbox", "id": "tick_ours", "label": "Show a tick in column 1", "default": false },
+        { "type": "select", "id": "flag", "label": "Mark differences", "options": [ { "value": "auto", "label": "Cross every value not listed below" }, { "value": "higher", "label": "Cross numbers higher than column 1" }, { "value": "off", "label": "Don't mark" } ], "default": "auto" },
+        { "type": "text", "id": "neutral_values", "label": "Values that match column 1", "info": "Comma-separated. These are shown without a cross.", "default": "None, No" },
         { "type": "text", "id": "value_1", "label": "Column 1 value", "default": "8" },
         { "type": "text", "id": "value_2", "label": "Column 2 value", "default": "15 to 23" },
         { "type": "text", "id": "value_3", "label": "Column 3 value" },
