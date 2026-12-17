@@ -51,7 +51,7 @@
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
-  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-pain{% if section.blocks.size == 0 %} kernel-pain--statement{% endif %}{% if has_groups %} kernel-pain--grouped{% endif %}"
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-pain{% if section.blocks.size == 0 %} kernel-pain--statement{% endif %}{% if has_groups %} kernel-pain--grouped{% endif %}{% if section.settings.heading_alignment == 'center' %} kernel-pain--center{% endif %}"
   style="--kpn-pad-start: {{ section.settings['padding-block-start'] }}px; --kpn-pad-end: {{ section.settings['padding-block-end'] }}px; --kpn-cols: {{ grid_cols }}; --kpn-rows: {{ item_rows }}; --kpn-span: {{ group_span }};"
 >
   <div class="kernel-pain__header">
@@ -123,6 +123,16 @@
     margin-block-end: 0;
     text-align: center;
     justify-items: center;
+  }
+
+  .kernel-pain--center .kernel-pain__header,
+  .kernel-pain--center .kernel-pain__title {
+    text-align: center;
+    justify-items: center;
+  }
+
+  .kernel-pain--center .kernel-pain__text {
+    max-width: 640px;
   }
 
   .kernel-pain__eyebrow,
@@ -256,6 +266,15 @@
       grid-column: -2 / -1;
     }
 
+    .kernel-pain--center:not(.kernel-pain--statement) .kernel-pain__header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .kernel-pain--center:not(.kernel-pain--statement) .kernel-pain__title,
+    .kernel-pain--center:not(.kernel-pain--statement) .kernel-pain__text {
+      grid-column: 1 / -1;
+    }
+
     .kernel-pain__list--flat {
       grid-template-columns: repeat(var(--kpn-cols, 2), minmax(0, 1fr));
     }
@@ -289,6 +308,16 @@
     { "type": "text", "id": "eyebrow", "label": "Label", "default": "Why Daily Blend" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "What makes Daily Blend <em>different</em>." },
     { "type": "richtext", "id": "text", "label": "Intro", "info": "With no blocks added, this section shows as a centred statement." },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Centre" }
+      ],
+      "default": "left"
+    },
     { "type": "product", "id": "product", "label": "Product for [price]", "info": "Write [price] in a point to show this product's current price. On a product page the page's product is used if this is empty." },
     {
       "type": "select",

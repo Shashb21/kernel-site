@@ -22,7 +22,6 @@
         "show_product_card": true,
         "card_link_label": "View product",
         "card_color_scheme": "scheme-5",
-        "pattern": "shopify://shop_images/Black_Pattern.png",
         "pattern_opacity": 4
       },
       "blocks": {
@@ -839,36 +838,6 @@
             "title": "Easy to take with you",
             "text": "Snacks for long days out are usually bars. Daily Blend can be eaten by the handful, at your desk or on the hill."
           }
-        },
-        "group_2": {
-          "type": "group",
-          "settings": {
-            "title": "Before you buy"
-          }
-        },
-        "point_2_0": {
-          "type": "point",
-          "settings": {
-            "icon": "label",
-            "title": "The full label is published",
-            "text": "Front-of-pack claims rarely give the whole picture. The full ingredient list is published here, and the nutrition panel will follow once lab analysis is complete."
-          }
-        },
-        "point_2_1": {
-          "type": "point",
-          "settings": {
-            "icon": "alert",
-            "title": "Allergens stated clearly",
-            "text": "Allergen information can be hard to find online. Daily Blend contains oats and almonds (tree nuts). Facility information will be confirmed on the pack at launch."
-          }
-        },
-        "point_2_3": {
-          "type": "point",
-          "settings": {
-            "icon": "return",
-            "title": "Returns",
-            "text": "Unopened bags can be returned within 14 days of delivery. If an order arrives damaged or wrong, we replace it or refund you in full, including delivery."
-          }
         }
       },
       "block_order": [
@@ -881,21 +850,17 @@
         "point_1_0",
         "point_1_1",
         "point_1_2",
-        "point_1_3",
-        "group_2",
-        "point_2_0",
-        "point_2_1",
-        "point_2_3"
+        "point_1_3"
       ],
       "settings": {
         "eyebrow": "Why Daily Blend",
         "heading": "What makes Daily Blend <em>different</em>.",
-        "text": "<p>How Daily Blend compares with the protein granolas we looked at, how it fits into a working week, and what to know before you buy.</p>",
         "product": "daily-blend-granola",
         "columns": "3",
         "color_scheme": "scheme-3",
         "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-end": 96,
+        "heading_alignment": "center"
       }
     },
     "kernel_mission": {
