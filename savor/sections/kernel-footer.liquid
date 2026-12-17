@@ -271,10 +271,11 @@
 
   .kernel-footer__big-logo {
     margin-block-start: 56px;
-    opacity: var(--kfo-big-logo-opacity, 0.16);
   }
 
+  /* Opacity sits on the image so the scroll reveal (which animates the wrapper to full opacity) can't override it. */
   .kernel-footer__big-logo img {
+    opacity: var(--kfo-big-logo-opacity, 0.16);
     display: block;
     width: 100%;
     height: auto;
