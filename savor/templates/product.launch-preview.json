@@ -1042,21 +1042,6 @@
         "q_k1",
         "q_k2"
       ]
-    },
-    "kernel_signup": {
-      "type": "kernel-signup-band",
-      "settings": {
-        "eyebrow": "Launch updates",
-        "heading": "Be first to <em>know</em>.",
-        "text": "<p>Daily Blend isn't on sale yet. Leave your email address and we'll tell you when it is.</p>",
-        "product": "daily-blend-granola",
-        "coming_soon_button": "Email me at launch",
-        "trust_line": "Unsubscribe at any time.",
-        "anchor": "waitlist",
-        "color_scheme": "scheme-4",
-        "padding-block-start": 80,
-        "padding-block-end": 80
-      }
     }
   },
   "order": [
@@ -1069,7 +1054,6 @@
     "kernel_compare",
     "kernel_subscription",
     "kernel_reviews",
-    "kernel_faq",
-    "kernel_signup"
+    "kernel_faq"
   ]
 }

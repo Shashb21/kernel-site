@@ -282,7 +282,7 @@
             {%- endif -%}
           </div>
 
-          <div class="kernel-product__buy">
+          <div class="kernel-product__buy" id="waitlist">
             {% render 'kernel-waitlist-form', block: section, product: product, layout: 'stacked' %}
           </div>
         {%- else -%}
@@ -1100,6 +1100,10 @@
   .kernel-product__buy .kernel-waitlist {
     padding-block-start: 0;
     border-block-start: 0;
+  }
+
+  #waitlist.kernel-product__buy {
+    scroll-margin-top: 120px;
   }
 
   .kernel-product__form {
