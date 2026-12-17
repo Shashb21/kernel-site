@@ -14,6 +14,7 @@
   id="{{ section.settings.anchor | default: 'waitlist' | handleize }}"
   style="--ksb-pad-start: {{ section.settings['padding-block-start'] }}px; --ksb-pad-end: {{ section.settings['padding-block-end'] }}px;"
 >
+  <div class="kernel-sb__layout">
   <div class="kernel-sb__copy">
     {%- if section.settings.eyebrow != blank -%}
       <p class="k-label kernel-sb__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -34,14 +35,18 @@
       {%- endif -%}
     {%- endif -%}
   </div>
+  </div>
 </div>
 
 {% stylesheet %}
   .kernel-sb {
-    display: grid;
-    gap: 28px;
     padding-block: var(--ksb-pad-start, 80px) var(--ksb-pad-end, 80px);
     scroll-margin-top: 100px;
+  }
+
+  .kernel-sb__layout {
+    display: grid;
+    gap: 28px;
   }
 
   .kernel-sb__copy {
@@ -92,7 +97,7 @@
   }
 
   @media screen and (min-width: 990px) {
-    .kernel-sb {
+    .kernel-sb__layout {
       grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
       align-items: center;
       column-gap: 72px;

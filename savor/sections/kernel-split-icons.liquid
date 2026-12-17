@@ -12,6 +12,7 @@
   class="section section--page-width color-{{ section.settings.color_scheme }} kernel-si{% if section.settings.image_position == 'right' %} kernel-si--right{% endif %}"
   style="--ksi-pad-start: {{ section.settings['padding-block-start'] }}px; --ksi-pad-end: {{ section.settings['padding-block-end'] }}px;"
 >
+  <div class="kernel-si__layout">
   <div class="kernel-si__media">
     {%- if section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400' }}
@@ -45,13 +46,17 @@
       </ul>
     {%- endif -%}
   </div>
+  </div>
 </div>
 
 {% stylesheet %}
   .kernel-si {
+    padding-block: var(--ksi-pad-start, 88px) var(--ksi-pad-end, 88px);
+  }
+
+  .kernel-si__layout {
     display: grid;
     gap: 32px;
-    padding-block: var(--ksi-pad-start, 88px) var(--ksi-pad-end, 88px);
   }
 
   .kernel-si__media {
@@ -144,7 +149,7 @@
   }
 
   @media screen and (min-width: 990px) {
-    .kernel-si {
+    .kernel-si__layout {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 72px;
       align-items: stretch;

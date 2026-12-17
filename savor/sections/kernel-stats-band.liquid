@@ -9,29 +9,29 @@
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
-  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-sb"
-  style="--ksb-pad-start: {{ section.settings['padding-block-start'] }}px; --ksb-pad-end: {{ section.settings['padding-block-end'] }}px;"
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-fig"
+  style="--kfig-pad-start: {{ section.settings['padding-block-start'] }}px; --kfig-pad-end: {{ section.settings['padding-block-end'] }}px;"
 >
-  <div class="kernel-sb__grid">
-    <div class="kernel-sb__copy">
+  <div class="kernel-fig__grid">
+    <div class="kernel-fig__copy">
       {%- if section.settings.heading != blank -%}
-        <h2 class="kernel-sb__heading">{{ section.settings.heading }}</h2>
+        <h2 class="kernel-fig__heading">{{ section.settings.heading }}</h2>
       {%- endif -%}
       {%- if section.blocks.size > 0 -%}
-        <dl class="kernel-sb__stats">
+        <dl class="kernel-fig__stats">
           {%- for block in section.blocks -%}
-            <div class="kernel-sb__stat" {{ block.shopify_attributes }}>
-              <dt class="kernel-sb__value">{{ block.settings.value | escape }}</dt>
-              <dd class="kernel-sb__label">{{ block.settings.label | escape }}</dd>
+            <div class="kernel-fig__stat" {{ block.shopify_attributes }}>
+              <dt class="kernel-fig__value">{{ block.settings.value | escape }}</dt>
+              <dd class="kernel-fig__label">{{ block.settings.label | escape }}</dd>
             </div>
           {%- endfor -%}
         </dl>
       {%- endif -%}
       {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-        <a class="button kernel-sb__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+        <a class="button kernel-fig__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
       {%- endif -%}
     </div>
-    <div class="kernel-sb__media">
+    <div class="kernel-fig__media">
       {%- if section.settings.image != blank -%}
         {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: section.settings.image.alt | default: '' }}
       {%- else -%}
@@ -42,24 +42,24 @@
 </div>
 
 {% stylesheet %}
-  .kernel-sb {
-    padding-block: var(--ksb-pad-start, 88px) var(--ksb-pad-end, 88px);
+  .kernel-fig {
+    padding-block: var(--kfig-pad-start, 88px) var(--kfig-pad-end, 88px);
   }
 
-  .kernel-sb__grid {
+  .kernel-fig__grid {
     display: grid;
     gap: 40px;
     align-items: stretch;
   }
 
-  .kernel-sb__copy {
+  .kernel-fig__copy {
     display: grid;
     align-content: center;
     justify-items: start;
     gap: 32px;
   }
 
-  .kernel-sb__heading {
+  .kernel-fig__heading {
     margin: 0;
     font-family: var(--font-heading--family);
     font-weight: 400;
@@ -68,7 +68,7 @@
     color: var(--color-foreground-heading);
   }
 
-  .kernel-sb__stats {
+  .kernel-fig__stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 32px;
@@ -76,13 +76,13 @@
     margin: 0;
   }
 
-  .kernel-sb__stat {
+  .kernel-fig__stat {
     display: grid;
     gap: 6px;
     align-content: start;
   }
 
-  .kernel-sb__value {
+  .kernel-fig__value {
     margin: 0;
     font-family: var(--font-heading--family);
     font-size: clamp(2.5rem, 4vw, 3.5rem);
@@ -90,39 +90,39 @@
     color: var(--color-foreground-heading);
   }
 
-  .kernel-sb__label {
+  .kernel-fig__label {
     margin: 0;
     font-size: 0.9375rem;
     line-height: 1.4;
     opacity: 0.85;
   }
 
-  .kernel-sb__media {
+  .kernel-fig__media {
     position: relative;
     min-height: 360px;
     overflow: hidden;
     border-radius: 8px;
   }
 
-  .kernel-sb__media img,
-  .kernel-sb__media .kernel-ph {
+  .kernel-fig__media img,
+  .kernel-fig__media .kernel-ph {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
   }
 
-  .kernel-sb__media img {
+  .kernel-fig__media img {
     object-fit: cover;
   }
 
   @media screen and (min-width: 990px) {
-    .kernel-sb__grid {
+    .kernel-fig__grid {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 64px;
     }
 
-    .kernel-sb__media {
+    .kernel-fig__media {
       min-height: 520px;
     }
   }
@@ -131,7 +131,7 @@
 {% schema %}
 {
   "name": "Kernel figures band",
-  "class": "kernel-sb-section",
+  "class": "kernel-fig-section",
   "settings": [
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Granola, not a protein <em>powder</em>." },
     { "type": "text", "id": "button_label", "label": "Button label" },

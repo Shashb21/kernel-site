@@ -415,7 +415,8 @@
           "settings": {
             "size": "normal",
             "heading": "Date syrup, <em>nothing else</em>.",
-            "text": "Date syrup is the only sweetener. There is no sucralose, maltitol or glucose syrup."
+            "text": "Date syrup is the only sweetener. There is no sucralose, maltitol or glucose syrup.",
+            "placeholder": "Date syrup being poured from a spoon over a bowl of Daily Blend"
           }
         },
         "card_3": {
@@ -432,7 +433,8 @@
           "settings": {
             "size": "normal",
             "heading": "No gums or <em>flavourings</em>.",
-            "text": "No gums, flavourings or emulsifiers are added."
+            "text": "No gums, flavourings or emulsifiers are added.",
+            "placeholder": "The back of the Daily Blend bag showing the full ingredient list"
           }
         }
       },
