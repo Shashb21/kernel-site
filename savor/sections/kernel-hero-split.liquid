@@ -11,6 +11,7 @@
 {%- liquid
   assign image = section.settings.image
   assign mobile_image = section.settings.mobile_image | default: image
+  assign waitlist_product = section.settings.product
 -%}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
@@ -29,9 +30,21 @@
       {%- if section.settings.text != blank -%}
         <div class="kernel-hero-split__text">{{ section.settings.text }}</div>
       {%- endif -%}
-      {%- if section.settings.button_label != blank -%}
+      {%- if section.settings.show_waitlist and waitlist_product != blank -%}
+        <div class="kernel-hero-split__signup" id="hero-signup">
+          {% render 'kernel-waitlist-form', block: section, product: waitlist_product %}
+          {%- if section.settings.trust_line != blank -%}
+            <p class="kernel-hero-split__trust">{{ section.settings.trust_line | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- elsif section.settings.button_label != blank -%}
         <a class="button kernel-hero-split__button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
           {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.product_link_label != blank and waitlist_product != blank -%}
+        <a class="kernel-hero-split__product-link" href="{{ waitlist_product.url }}">
+          {{- section.settings.product_link_label | escape }} <span aria-hidden="true">&rarr;</span>
         </a>
       {%- endif -%}
     </div>
@@ -128,6 +141,31 @@
     margin-block-start: 8px;
   }
 
+  .kernel-hero-split__signup {
+    width: 100%;
+    max-width: 520px;
+    scroll-margin-top: 120px;
+  }
+
+  .kernel-hero-split__signup .kernel-waitlist {
+    padding-block: 4px 0;
+    border-block-start: 0;
+  }
+
+  .kernel-hero-split__trust {
+    margin: 10px 0 0;
+    font-size: 0.875rem;
+    opacity: 0.75;
+  }
+
+  .kernel-hero-split__product-link {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   .kernel-hero-split__media picture,
   .kernel-hero-split__image {
     display: block;
@@ -160,6 +198,13 @@
     { "type": "text", "id": "eyebrow", "label": "Label above heading" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Put one word in italics for the serif accent.", "default": "Granola that <em>actually</em> keeps up." },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Granola made with eight whole ingredients, sweetened with date syrup and made without protein isolates.</p>" },
+    { "type": "header", "content": "Waitlist signup" },
+    { "type": "checkbox", "id": "show_waitlist", "label": "Show the waitlist form in the hero", "default": false, "info": "Uses the same signup list as the product page. Replaces the button below." },
+    { "type": "product", "id": "product", "label": "Product people are signing up for" },
+    { "type": "text", "id": "coming_soon_button", "label": "Form button label", "default": "Email me at launch" },
+    { "type": "text", "id": "trust_line", "label": "Line under the form" },
+    { "type": "text", "id": "product_link_label", "label": "Product link label", "info": "Shown under the form, linking to the product page." },
+    { "type": "header", "content": "Button" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Join the waitlist" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     { "type": "header", "content": "Image" },

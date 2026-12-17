@@ -4,8 +4,8 @@
       "type": "kernel-hero-split",
       "settings": {
         "eyebrow": "Daily Blend Granola · Coming soon",
-        "heading": "Granola that <em>actually</em> keeps up.",
-        "text": "<p>Kernel Daily Blend is granola made with eight whole ingredients, sweetened with date syrup and made without protein isolates.</p>",
+        "heading": "Whole ingredients. Proper <em>crunch</em>.",
+        "text": "<p>Daily Blend Granola (350g). Made with eight whole ingredients, sweetened with date syrup and made without protein isolates.</p>",
         "button_label": "Join the waitlist",
         "button_link": "/products/daily-blend-granola",
         "image": "shopify://shop_images/kernel-hero-green-peak.jpg",
@@ -13,7 +13,12 @@
         "image_position": "right",
         "color_scheme": "scheme-2",
         "padding-block-start": 24,
-        "padding-block-end": 56
+        "padding-block-end": 56,
+        "show_waitlist": true,
+        "product": "daily-blend-granola",
+        "coming_soon_button": "Email me at launch",
+        "trust_line": "Unsubscribe anytime.",
+        "product_link_label": "View Daily Blend Granola"
       }
     },
     "kernel_ticker": {
@@ -97,12 +102,12 @@
     "kernel_product": {
       "type": "kernel-product",
       "settings": {
-        "eyebrow": "350g · Eight whole ingredients",
+        "eyebrow": "Eight whole ingredients",
         "status_note": "One email when the first batch is ready.",
         "reassurance": "One email at launch. Nothing else.",
         "show_view_link": true,
         "coming_soon_heading": "",
-        "coming_soon_button": "Join the waitlist",
+        "coming_soon_button": "Email me at launch",
         "color_scheme": "scheme-1",
         "padding-block-start": 72,
         "padding-block-end": 88,
@@ -112,7 +117,7 @@
         "offer_tag": "First access",
         "benefits_heading": "In every 350g bag:",
         "offer_badge": "Launching soon",
-        "offer_price_label": "Free",
+        "offer_price_label": "",
         "option_note": "Daily Blend Granola",
         "subscribe_default": true,
         "subscribe_title": "Subscribe and save",
@@ -189,7 +194,7 @@
           "type": "detail",
           "settings": {
             "heading": "Ingredients",
-            "content": "<p>Jumbo rolled oats, almonds, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup, coconut oil. That's the complete list.</p>",
+            "content": "<p>Jumbo rolled <strong>oats</strong>, <strong>almonds</strong>, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup, coconut oil. That's the complete list.</p><p>Allergens in bold.</p>",
             "open": true
           }
         },
@@ -206,15 +211,15 @@
           "settings": {
             "heading": "Allergens",
             "content": "<p>Contains almonds (tree nuts) and oats. Full allergen and facility information will be confirmed on the pack at launch.</p>",
-            "open": false
+            "open": true
           }
         },
         "detail_3": {
           "type": "detail",
           "settings": {
             "heading": "How to eat it",
-            "content": "<p>Over Greek yoghurt after a session, with cold milk before the 6am alarm, or by the handful at your desk and on the hill.</p>",
-            "open": false
+            "content": "<p>Spoon over Greek yoghurt for breakfast. Also good with cold milk, or by the handful at your desk.</p>",
+            "open": true
           }
         },
         "pack_0": {

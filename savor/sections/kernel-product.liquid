@@ -140,7 +140,10 @@
 
         <div class="kernel-product__status">
           {%- if coming_soon -%}
-            <span class="kernel-product__price">{{ 'products.product.coming_soon' | t }}</span>
+            <span class="kernel-product__price">
+              {%- unless product.has_only_default_variant -%}{{ variant.title | escape }} &middot; {% endunless -%}
+              {{- 'products.product.coming_soon' | t -}}
+            </span>
           {%- else -%}
             {%- if variant.compare_at_price > variant.price -%}
               <s class="kernel-product__compare">{{ variant.compare_at_price | money }}</s>
@@ -452,6 +455,37 @@
               </li>
             {%- endif -%}
           </ul>
+        {%- endif -%}
+
+        {%- comment -%}
+          After launch only: order details next to the buy button. Price per 100g comes
+          from the variant's unit price in Shopify; delivery and dispatch lines only show
+          once they're filled in, so nothing unconfirmed is published.
+        {%- endcomment -%}
+        {%- if coming_soon == false -%}
+          {%- liquid
+            assign upm = variant.unit_price_measurement
+            assign show_unit = false
+            if variant.unit_price and upm.reference_unit != blank
+              assign show_unit = true
+            endif
+          -%}
+          {%- if show_unit or section.settings.launch_delivery != blank or section.settings.launch_dispatch != blank or shop.refund_policy != blank -%}
+            <dl class="kernel-product__orderinfo">
+              {%- if show_unit -%}
+                <div><dt>Price per {% if upm.reference_value != 1 %}{{ upm.reference_value }}{% endif %}{{ upm.reference_unit }}</dt><dd>{{ variant.unit_price | money }}</dd></div>
+              {%- endif -%}
+              {%- if section.settings.launch_delivery != blank -%}
+                <div><dt>Delivery</dt><dd>{{ section.settings.launch_delivery | escape }}</dd></div>
+              {%- endif -%}
+              {%- if section.settings.launch_dispatch != blank -%}
+                <div><dt>Dispatch</dt><dd>{{ section.settings.launch_dispatch | escape }}</dd></div>
+              {%- endif -%}
+              {%- if shop.refund_policy != blank -%}
+                <div><dt>Returns</dt><dd><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></dd></div>
+              {%- endif -%}
+            </dl>
+          {%- endif -%}
         {%- endif -%}
 
         {%- assign details = section.blocks | where: 'type', 'detail' -%}
@@ -904,6 +938,34 @@
     color: var(--color-primary);
   }
 
+  .kernel-product__orderinfo {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+  }
+
+  .kernel-product__orderinfo div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .kernel-product__orderinfo dt {
+    opacity: 0.7;
+  }
+
+  .kernel-product__orderinfo dd {
+    margin: 0;
+    text-align: end;
+  }
+
+  .kernel-product__orderinfo a {
+    color: inherit;
+  }
+
   .kernel-product__trust {
     display: grid;
     justify-items: center;
@@ -1212,6 +1274,8 @@
     { "type": "text", "id": "per_serving_label", "label": "Per-serving label", "default": "per bowl" },
     { "type": "text", "id": "launch_trust_1", "label": "Trust line 1 (after launch)", "info": "For example your dispatch time." },
     { "type": "text", "id": "launch_trust_2", "label": "Trust line 2 (after launch)", "default": "Secure checkout" },
+    { "type": "text", "id": "launch_delivery", "label": "Delivery line (after launch)", "info": "Only shown when filled in. Must match your shipping rates." },
+    { "type": "text", "id": "launch_dispatch", "label": "Dispatch line (after launch)", "info": "Only shown when filled in." },
     { "type": "text", "id": "guarantee_line", "label": "Guarantee line (after launch)", "info": "Make sure this matches your refund policy." },
     { "type": "text", "id": "preview_note", "label": "Launch preview note", "default": "Preview only. Ordering opens at launch." },
     { "type": "header", "content": "Layout" },
