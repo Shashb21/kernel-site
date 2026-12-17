@@ -1,7 +1,7 @@
 # Comparison table evidence
 
-The comparison tables on the site name competitors by letter only. This is the key,
-with the ingredient counts used on the site. Each different ingredient is counted
+The comparison tables on the site name the brands and products below. This file
+lists the ingredient counts used on the site and what was counted. Each different ingredient is counted
 once, including those inside compound ingredients; group names such as "Seeds" or
 "Vegetable oil" are not counted, but the ingredients listed inside them are.
 
@@ -10,7 +10,7 @@ full-page screenshot of each Ocado product page sits next to them.
 
 ## Protein granolas (checked 11 December 2026)
 
-| Site label | Product | Ingredients |
+| Earlier label | Product | Ingredients |
 |---|---|---|
 | Protein granola A | Lizi's High Protein Nuts & Seeds Granola | 20 |
 | Protein granola B | Myprotein Peanut Butter & Chocolate Granola | 15 |
@@ -19,7 +19,7 @@ full-page screenshot of each Ocado product page sits next to them.
 
 ## Everyday granolas (checked 17 December 2026)
 
-| Site label | Product | Ingredients | Counted |
+| Earlier label | Product | Ingredients | Counted |
 |---|---|---|---|
 | Granola E | Jordans Simply Granola with a Hint of Honey | 7 | oat flakes, sugar, rapeseed oil, sunflower oil, honey, sunflower seeds, natural flavouring |
 | Granola F | Rude Health Crunchy Almond Granola | 10 | oats, raw cane sugar, spelt flakes, sunflower oil, barley flakes, almonds, rice flour, puffed wheat, wheat flour, rye flour |

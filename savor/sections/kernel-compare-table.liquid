@@ -62,6 +62,28 @@
     {%- endif -%}
   </div>
 
+  {%- assign usp_lines = section.settings.usp_points | newline_to_br | split: '<br />' -%}
+  {%- if section.settings.usp_text != blank or section.settings.usp_points != blank -%}
+    <div class="kernel-ct__usp color-{{ section.settings.highlight_scheme }}">
+      {%- if section.settings.usp_text != blank -%}
+        <div class="kernel-ct__usp-text">{{ section.settings.usp_text }}</div>
+      {%- endif -%}
+      {%- if section.settings.usp_points != blank -%}
+        <ul class="kernel-ct__usp-list" role="list">
+          {%- for line in usp_lines -%}
+            {%- assign point = line | strip -%}
+            {%- if point != blank -%}
+              <li>
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>{{ point | escape }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
   {%- if show_tabs -%}
     <div class="kernel-ct__tabs" role="tablist" aria-label="{{ section.settings.heading | strip_html | escape }}">
       {%- if first_rows > 0 -%}
@@ -270,6 +292,49 @@
     max-width: 56ch;
     font-size: 1rem;
     line-height: 1.55;
+  }
+
+  .kernel-ct__usp {
+    display: grid;
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    padding: 22px 24px;
+    border-radius: 12px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .kernel-ct__usp-text {
+    font-family: var(--font-heading--family);
+    font-size: 1.375rem;
+    line-height: 1.25;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-ct__usp-text p {
+    margin: 0;
+  }
+
+  .kernel-ct__usp-list {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .kernel-ct__usp-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .kernel-ct__usp-list svg {
+    flex: none;
+    margin-block-start: 3px;
   }
 
   .kernel-ct__tabs {
@@ -491,6 +556,22 @@
     .kernel-ct__hint {
       display: none;
     }
+
+    .kernel-ct__usp {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 32px;
+      padding: 28px 32px;
+    }
+
+    .kernel-ct__usp-text {
+      font-size: 1.75rem;
+    }
+
+    .kernel-ct__usp-list {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+    }
   }
 {% endstylesheet %}
 
@@ -507,6 +588,9 @@
     { "type": "text", "id": "row_column_label", "label": "Row column label (screen readers)", "default": "Comparison" },
     { "type": "text", "id": "swipe_hint", "label": "Mobile scroll hint", "default": "Swipe to compare" },
     { "type": "text", "id": "anchor", "label": "Anchor", "default": "compare" },
+    { "type": "header", "content": "Highlight", "info": "A band above the table, in the highlighted column's colours. Leave both empty to hide it." },
+    { "type": "richtext", "id": "usp_text", "label": "Statement" },
+    { "type": "textarea", "id": "usp_points", "label": "Points", "info": "One per line. Each gets a tick." },
     { "type": "header", "content": "Columns" },
     { "type": "text", "id": "col_1_label", "label": "Column 1 (highlighted)", "default": "Daily Blend" },
     { "type": "text", "id": "col_1_note", "label": "Column 1 note", "default": "Kernel" },

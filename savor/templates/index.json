@@ -468,86 +468,111 @@
       "settings": {
         "eyebrow": "Ingredient comparison",
         "heading": "Daily Blend against other <em>granolas</em>.",
-        "text": "<p>We read the labels of four protein granolas and four everyday granolas sold in the UK. This is how their ingredient lists compare with ours.</p>",
+        "text": "<p>Four of the granolas we compared, side by side. Every value comes from the ingredient list on the product's Ocado page.</p>",
         "product": "daily-blend-granola",
         "show_image": true,
         "col_1_label": "Daily Blend",
         "col_1_note": "Kernel",
-        "col_2_label": "Protein granola",
-        "col_2_note": "Four we compared",
-        "col_3_label": "Everyday granola",
-        "col_4_label": "",
-        "col_5_label": "",
-        "footnote": "<p>Based on the ingredient lists of eight granolas sold on Ocado: four protein granolas, checked on 11 December 2026, and four everyday granolas, checked on 17 December 2026. Each different ingredient is counted once, including those inside compound ingredients such as chocolate.</p><p>*Ultra-processed ingredients here means ingredients the NOVA food classification lists as markers of ultra-processed food, such as protein isolates, gluten, fruit juice concentrates, fructose, dextrose, added fibres, flavourings, emulsifiers and sweeteners. Sugar, honey and plant oils are not on that list.</p><p><a href=\"/products/daily-blend-granola#compare\">See the full comparison</a></p>",
+        "col_2_label": "Jordans",
+        "col_2_note": "Simply Granola with a Hint of Honey",
+        "col_3_label": "Bio&Me",
+        "col_4_label": "Fuel10K",
+        "col_5_label": "Surreal",
+        "footnote": "<p>This table shows four of the eight granolas we compared. Ingredient lists checked on Ocado on 11 December 2026 (Fuel10K, Surreal) and 17 December 2026 (Jordans, Bio&amp;Me). Each different ingredient is counted once, including those inside compound ingredients such as chocolate.</p><p>*Ultra-processed ingredients means ingredients the NOVA food classification lists as markers of ultra-processed food, such as protein isolates, gluten, fruit juice concentrates, fructose, dextrose, added fibres, flavourings, emulsifiers and sweeteners such as sucralose. Sugar, honey and plant oils are not on that list.</p><p>Brand and product names belong to their owners and are used only to identify the products compared. Recipes change, so always check the pack.</p><p><a href=\"/products/daily-blend-granola#compare\">See all eight granolas</a></p>",
         "anchor": "compare",
         "color_scheme": "scheme-2",
         "highlight_scheme": "scheme-3",
         "padding-block-start": 88,
         "padding-block-end": 88,
-        "col_3_note": "Four we compared"
+        "col_3_note": "Super Seedy & Nutty Granola",
+        "usp_text": "<p>We compared Daily Blend with eight other granolas. It is the only one of the nine with no ultra-processed ingredients that is sweetened only with date syrup.</p>",
+        "usp_points": "No ultra-processed ingredients\nSweetened only with date syrup\nNo added protein, fibre or flavourings\nSource of protein and high in fibre",
+        "col_4_note": "Chocolate Chunks Protein Granola",
+        "col_5_note": "High Protein Low Sugar Chocolate Hazelnut Granola"
       },
       "blocks": {
         "row_0": {
           "type": "row",
           "settings": {
             "label": "Ingredients",
+            "tick_ours": false,
             "value_1": "8",
-            "value_2": "15 to 23",
-            "value_3": "7 to 16"
+            "value_2": "7",
+            "value_3": "16",
+            "value_4": "23",
+            "value_5": "18"
           }
         },
         "row_1": {
           "type": "row",
           "settings": {
             "label": "Added protein",
+            "tick_ours": true,
             "value_1": "None",
-            "value_2": "Soya protein isolate, pea protein, wheat gluten or wheat protein",
-            "value_3": "None"
+            "value_2": "None",
+            "value_3": "None",
+            "value_4": "Wheat protein",
+            "value_5": "Wheat gluten"
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
             "label": "Sweeteners and sugars",
-            "value_1": "Date syrup only",
-            "value_2": "Up to four, including sugar, fructose, maltitol and sucralose",
-            "value_3": "Sugar, raw cane sugar, coconut sugar, honey or dates"
+            "tick_ours": true,
+            "value_1": "Date syrup",
+            "value_2": "Sugar, honey",
+            "value_3": "Dates",
+            "value_4": "Sugar, glucose syrup, dextrose, caramelised sugar syrup",
+            "value_5": "Maltitol, sucralose, barley malt extract"
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "label": "Flavourings",
+            "label": "Added fibre",
+            "tick_ours": true,
             "value_1": "None",
-            "value_2": "In all four",
-            "value_3": "In two of the four"
+            "value_2": "None",
+            "value_3": "Chicory root fibre",
+            "value_4": "None",
+            "value_5": "Soluble corn fibre"
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
-            "label": "Emulsifiers",
+            "label": "Flavourings",
+            "tick_ours": true,
             "value_1": "None",
-            "value_2": "In three of the four",
-            "value_3": "None"
+            "value_2": "Natural flavouring",
+            "value_3": "Natural flavouring",
+            "value_4": "Natural flavourings",
+            "value_5": "Flavourings, natural vanilla flavouring"
           }
         },
         "row_5": {
           "type": "row",
           "settings": {
-            "label": "Ultra-processed ingredients*",
+            "label": "Emulsifiers",
+            "tick_ours": true,
             "value_1": "None",
-            "value_2": "In all four",
-            "value_3": "In two of the four"
+            "value_2": "None",
+            "value_3": "None",
+            "value_4": "Lecithins",
+            "value_5": "Soya lecithin"
           }
         },
-        "row_fibre": {
+        "row_6": {
           "type": "row",
           "settings": {
-            "label": "Added fibre",
+            "label": "Ultra-processed ingredients*",
+            "tick_ours": true,
             "value_1": "None",
-            "value_2": "In two of the four",
-            "value_3": "In one of the four"
+            "value_2": "Yes",
+            "value_3": "Yes",
+            "value_4": "Yes",
+            "value_5": "Yes"
           }
         }
       },
@@ -555,10 +580,10 @@
         "row_0",
         "row_1",
         "row_2",
-        "row_fibre",
         "row_3",
         "row_4",
-        "row_5"
+        "row_5",
+        "row_6"
       ]
     },
     "kernel_reviews": {
