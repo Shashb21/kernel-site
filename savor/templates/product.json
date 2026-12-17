@@ -565,7 +565,7 @@
         "row_3": {
           "type": "row",
           "settings": {
-            "label": "Gums, flavourings, emulsifiers",
+            "label": "Flavourings and emulsifiers",
             "ours": "None",
             "theirs": "Found on some of the labels we compared"
           }
