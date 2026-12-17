@@ -467,23 +467,24 @@
       "type": "kernel-compare-table",
       "settings": {
         "eyebrow": "Ingredient comparison",
-        "heading": "Daily Blend against protein <em>granola</em>.",
-        "text": "<p>We read the labels of four protein granolas sold in the UK. This is how their ingredient lists compare with ours.</p>",
+        "heading": "Daily Blend against other <em>granolas</em>.",
+        "text": "<p>We read the labels of four protein granolas and four everyday granolas sold in the UK. This is how their ingredient lists compare with ours.</p>",
         "product": "daily-blend-granola",
         "show_image": true,
         "col_1_label": "Daily Blend",
         "col_1_note": "Kernel",
-        "col_2_label": "Typical protein granola",
+        "col_2_label": "Protein granola",
         "col_2_note": "Four we compared",
-        "col_3_label": "",
+        "col_3_label": "Everyday granola",
         "col_4_label": "",
         "col_5_label": "",
-        "footnote": "<p>Based on the ingredient lists of four protein granolas sold on Ocado, checked on 11 December 2026. Each different ingredient is counted once, including those inside compound ingredients such as chocolate.</p><p>*Ultra-processed ingredients here means ingredients the NOVA food classification lists as markers of ultra-processed food, such as protein isolates, gluten, fructose, dextrose, flavourings, emulsifiers and sweeteners.</p><p><a href=\"/products/daily-blend-granola#compare\">See the full comparison</a></p>",
+        "footnote": "<p>Based on the ingredient lists of eight granolas sold on Ocado: four protein granolas, checked on 11 December 2026, and four everyday granolas, checked on 17 December 2026. Each different ingredient is counted once, including those inside compound ingredients such as chocolate.</p><p>*Ultra-processed ingredients here means ingredients the NOVA food classification lists as markers of ultra-processed food, such as protein isolates, gluten, fruit juice concentrates, fructose, dextrose, added fibres, flavourings, emulsifiers and sweeteners. Sugar, honey and plant oils are not on that list.</p><p><a href=\"/products/daily-blend-granola#compare\">See the full comparison</a></p>",
         "anchor": "compare",
         "color_scheme": "scheme-2",
         "highlight_scheme": "scheme-3",
         "padding-block-start": 88,
-        "padding-block-end": 88
+        "padding-block-end": 88,
+        "col_3_note": "Four we compared"
       },
       "blocks": {
         "row_0": {
@@ -491,7 +492,8 @@
           "settings": {
             "label": "Ingredients",
             "value_1": "8",
-            "value_2": "15 to 23"
+            "value_2": "15 to 23",
+            "value_3": "7 to 16"
           }
         },
         "row_1": {
@@ -499,7 +501,8 @@
           "settings": {
             "label": "Added protein",
             "value_1": "None",
-            "value_2": "Soya protein isolate, pea protein, wheat gluten or wheat protein"
+            "value_2": "Soya protein isolate, pea protein, wheat gluten or wheat protein",
+            "value_3": "None"
           }
         },
         "row_2": {
@@ -507,7 +510,8 @@
           "settings": {
             "label": "Sweeteners and sugars",
             "value_1": "Date syrup only",
-            "value_2": "Up to four, including sugar, fructose, maltitol and sucralose"
+            "value_2": "Up to four, including sugar, fructose, maltitol and sucralose",
+            "value_3": "Sugar, raw cane sugar, coconut sugar, honey or dates"
           }
         },
         "row_3": {
@@ -515,7 +519,8 @@
           "settings": {
             "label": "Flavourings",
             "value_1": "None",
-            "value_2": "In all four"
+            "value_2": "In all four",
+            "value_3": "In two of the four"
           }
         },
         "row_4": {
@@ -523,7 +528,8 @@
           "settings": {
             "label": "Emulsifiers",
             "value_1": "None",
-            "value_2": "In three of the four"
+            "value_2": "In three of the four",
+            "value_3": "None"
           }
         },
         "row_5": {
@@ -531,7 +537,17 @@
           "settings": {
             "label": "Ultra-processed ingredients*",
             "value_1": "None",
-            "value_2": "In all four"
+            "value_2": "In all four",
+            "value_3": "In two of the four"
+          }
+        },
+        "row_fibre": {
+          "type": "row",
+          "settings": {
+            "label": "Added fibre",
+            "value_1": "None",
+            "value_2": "In two of the four",
+            "value_3": "In one of the four"
           }
         }
       },
@@ -539,6 +555,7 @@
         "row_0",
         "row_1",
         "row_2",
+        "row_fibre",
         "row_3",
         "row_4",
         "row_5"

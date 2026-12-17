@@ -5,6 +5,11 @@
   Written values only, no scores. Every value must come from the labels you compared;
   the footnote says what was compared and when. On small screens the table scrolls
   sideways with the row labels pinned.
+
+  Tabs: add a "Tab" block to start a second comparison. Rows after a Tab block
+  belong to that tab and use the tab's own column names; column 1 (Kernel) is
+  shared. Rows before the first Tab block use the section's columns and the
+  "First tab label". With no Tab blocks the section is a single table.
   @example
   <!-- templates/product.json: { "type": "kernel-compare-table" } -->
 {% endcomment %}
@@ -14,20 +19,36 @@
   if table_product == blank and product != blank
     assign table_product = product
   endif
-  assign col_count = 1
-  for i in (2..5)
-    assign key = 'col_' | append: i | append: '_label'
-    if section.settings[key] != blank
-      assign col_count = i
+
+  assign tab_blocks = section.blocks | where: 'type', 'tab'
+  assign last_group = tab_blocks.size
+
+  assign first_rows = 0
+  for block in section.blocks
+    if block.type == 'tab'
+      break
     endif
+    assign first_rows = first_rows | plus: 1
   endfor
+
+  assign first_group = 0
+  if first_rows == 0 and last_group > 0
+    assign first_group = 1
+  endif
+
+  assign show_tabs = false
+  if last_group > 0
+    assign show_tabs = true
+  endif
+  assign uid = 'kct-' | append: section.id
 -%}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
-  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-ct kernel-ct--cols-{{ col_count }}"
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-ct"
   id="{{ section.settings.anchor | default: 'compare' | handleize }}"
-  style="--kct-pad-start: {{ section.settings['padding-block-start'] }}px; --kct-pad-end: {{ section.settings['padding-block-end'] }}px; --kct-cols: {{ col_count }};"
+  style="--kct-pad-start: {{ section.settings['padding-block-start'] }}px; --kct-pad-end: {{ section.settings['padding-block-end'] }}px;"
+  data-kct
 >
   <div class="kernel-ct__header">
     {%- if section.settings.eyebrow != blank -%}
@@ -41,72 +62,180 @@
     {%- endif -%}
   </div>
 
-  {%- if section.blocks.size > 0 -%}
-    {%- if col_count > 2 -%}
-      <p class="kernel-ct__hint" aria-hidden="true">{{ section.settings.swipe_hint | escape }} <span>&rarr;</span></p>
-    {%- endif -%}
-    <div class="kernel-ct__wrap" tabindex="0" role="region" aria-label="{{ section.settings.heading | strip_html | escape }}">
-      <table class="kernel-ct__table">
-        <thead>
-          <tr>
-            <th scope="col" class="kernel-ct__corner"><span class="visually-hidden">{{ section.settings.row_column_label | escape }}</span></th>
-            {%- for i in (1..col_count) -%}
-              {%- liquid
-                assign lk = 'col_' | append: i | append: '_label'
-                assign nk = 'col_' | append: i | append: '_note'
-              -%}
-              {%- if i == 1 -%}
-                <th scope="col" class="kernel-ct__col kernel-ct__ours color-{{ section.settings.highlight_scheme }}">
-                  {%- if section.settings.show_image and table_product.featured_image != blank -%}
-                    <span class="kernel-ct__pack">
-                      {{ table_product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '96px', alt: '' }}
-                    </span>
-                  {%- endif -%}
-                  <span class="kernel-ct__col-name">{{ section.settings[lk] | escape }}</span>
-                  {%- if section.settings[nk] != blank -%}
-                    <span class="kernel-ct__col-note">{{ section.settings[nk] | escape }}</span>
-                  {%- endif -%}
-                </th>
-              {%- else -%}
-                <th scope="col" class="kernel-ct__col kernel-ct__theirs">
-                  <span class="kernel-ct__col-name">{{ section.settings[lk] | escape }}</span>
-                  {%- if section.settings[nk] != blank -%}
-                    <span class="kernel-ct__col-note">{{ section.settings[nk] | escape }}</span>
-                  {%- endif -%}
-                </th>
-              {%- endif -%}
-            {%- endfor -%}
-          </tr>
-        </thead>
-        <tbody>
-          {%- for block in section.blocks -%}
-            <tr {{ block.shopify_attributes }}>
-              <th scope="row" class="kernel-ct__label">{{ block.settings.label | escape }}</th>
-              {%- for i in (1..col_count) -%}
-                {%- assign vk = 'value_' | append: i -%}
-                {%- assign v = block.settings[vk] -%}
-                {%- if i == 1 -%}
-                  <td class="kernel-ct__ours color-{{ section.settings.highlight_scheme }}">
-                    {%- if block.settings.tick_ours -%}
-                      <svg class="kernel-ct__tick" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    {%- endif -%}
-                    <span>{{ v | default: '–' | escape }}</span>
-                  </td>
-                {%- else -%}
-                  <td class="kernel-ct__theirs">{{ v | default: '–' | escape }}</td>
-                {%- endif -%}
-              {%- endfor -%}
-            </tr>
-          {%- endfor -%}
-        </tbody>
-      </table>
+  {%- if show_tabs -%}
+    <div class="kernel-ct__tabs" role="tablist" aria-label="{{ section.settings.heading | strip_html | escape }}">
+      {%- if first_rows > 0 -%}
+        <button
+          type="button"
+          class="kernel-ct__tab"
+          role="tab"
+          id="{{ uid }}-tab-0"
+          aria-controls="{{ uid }}-panel-0"
+          aria-selected="true"
+        >
+          {{ section.settings.tab_1_label | default: section.settings.col_2_label | escape }}
+        </button>
+      {%- endif -%}
+      {%- for tb in tab_blocks -%}
+        {%- assign is_first = false -%}
+        {%- if first_group == forloop.index -%}{%- assign is_first = true -%}{%- endif -%}
+        <button
+          type="button"
+          class="kernel-ct__tab"
+          role="tab"
+          id="{{ uid }}-tab-{{ forloop.index }}"
+          aria-controls="{{ uid }}-panel-{{ forloop.index }}"
+          aria-selected="{{ is_first }}"
+          {% unless is_first %}tabindex="-1"{% endunless %}
+          {{ tb.shopify_attributes }}
+        >
+          {{ tb.settings.label | escape }}
+        </button>
+      {%- endfor -%}
     </div>
   {%- endif -%}
+
+  {%- for gi in (0..last_group) -%}
+    {%- if gi == 0 and first_rows == 0 -%}{%- continue -%}{%- endif -%}
+    {%- liquid
+      if gi == 0
+        assign cfg = section.settings
+        assign tab_note = section.settings.tab_1_note
+        assign tab_label = section.settings.tab_1_label
+      else
+        assign tb_index = gi | minus: 1
+        assign tb = tab_blocks[tb_index]
+        assign cfg = tb.settings
+        assign tab_note = tb.settings.note
+        assign tab_label = tb.settings.label
+      endif
+      assign col_count = 1
+      for i in (2..5)
+        assign key = 'col_' | append: i | append: '_label'
+        if cfg[key] != blank
+          assign col_count = i
+        endif
+      endfor
+      assign region_label = section.settings.heading | strip_html
+      if show_tabs and tab_label != blank
+        assign region_label = region_label | append: ' ' | append: tab_label
+      endif
+    -%}
+    <div
+      class="kernel-ct__panel kernel-ct--cols-{{ col_count }}"
+      style="--kct-cols: {{ col_count }};"
+      {% if show_tabs %}
+        id="{{ uid }}-panel-{{ gi }}" role="tabpanel" aria-labelledby="{{ uid }}-tab-{{ gi }}"
+        {% unless gi == first_group %}hidden{% endunless %}
+      {% endif %}
+    >
+      {%- if col_count > 2 -%}
+        <p class="kernel-ct__hint" aria-hidden="true">{{ section.settings.swipe_hint | escape }} <span>&rarr;</span></p>
+      {%- endif -%}
+      <div class="kernel-ct__wrap" tabindex="0" role="region" aria-label="{{ region_label | escape }}">
+        <table class="kernel-ct__table">
+          <thead>
+            <tr>
+              <th scope="col" class="kernel-ct__corner"><span class="visually-hidden">{{ section.settings.row_column_label | escape }}</span></th>
+              <th scope="col" class="kernel-ct__col kernel-ct__ours color-{{ section.settings.highlight_scheme }}">
+                {%- if section.settings.show_image and table_product.featured_image != blank -%}
+                  <span class="kernel-ct__pack">
+                    {{ table_product.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '96px', alt: '' }}
+                  </span>
+                {%- endif -%}
+                <span class="kernel-ct__col-name">{{ section.settings.col_1_label | escape }}</span>
+                {%- if section.settings.col_1_note != blank -%}
+                  <span class="kernel-ct__col-note">{{ section.settings.col_1_note | escape }}</span>
+                {%- endif -%}
+              </th>
+              {%- for i in (2..col_count) -%}
+                {%- liquid
+                  assign lk = 'col_' | append: i | append: '_label'
+                  assign nk = 'col_' | append: i | append: '_note'
+                -%}
+                <th scope="col" class="kernel-ct__col kernel-ct__theirs">
+                  <span class="kernel-ct__col-name">{{ cfg[lk] | escape }}</span>
+                  {%- if cfg[nk] != blank -%}
+                    <span class="kernel-ct__col-note">{{ cfg[nk] | escape }}</span>
+                  {%- endif -%}
+                </th>
+              {%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- assign cur = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'tab' -%}
+                {%- assign cur = cur | plus: 1 -%}
+                {%- continue -%}
+              {%- endif -%}
+              {%- if cur != gi -%}{%- continue -%}{%- endif -%}
+              <tr {{ block.shopify_attributes }}>
+                <th scope="row" class="kernel-ct__label">{{ block.settings.label | escape }}</th>
+                <td class="kernel-ct__ours color-{{ section.settings.highlight_scheme }}">
+                  {%- if block.settings.tick_ours -%}
+                    <svg class="kernel-ct__tick" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {%- endif -%}
+                  <span>{{ block.settings.value_1 | default: '–' | escape }}</span>
+                </td>
+                {%- for i in (2..col_count) -%}
+                  {%- assign vk = 'value_' | append: i -%}
+                  <td class="kernel-ct__theirs">{{ block.settings[vk] | default: '–' | escape }}</td>
+                {%- endfor -%}
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if tab_note != blank -%}
+        <div class="kernel-ct__footnote kernel-ct__tab-note">{{ tab_note }}</div>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
 
   {%- if section.settings.footnote != blank -%}
     <div class="kernel-ct__footnote">{{ section.settings.footnote }}</div>
   {%- endif -%}
 </div>
+
+{%- if show_tabs -%}
+  <script>
+    (() => {
+      const root = document.currentScript.previousElementSibling;
+      if (!root || !root.matches('[data-kct]') || root.dataset.kctReady) return;
+      root.dataset.kctReady = '1';
+      const tabs = [...root.querySelectorAll('[role="tab"]')];
+      const show = (tab, focus) => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => show(tab));
+        tab.addEventListener('keydown', (e) => {
+          let n = null;
+          if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+          if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+          if (e.key === 'Home') n = tabs[0];
+          if (e.key === 'End') n = tabs[tabs.length - 1];
+          if (n) { e.preventDefault(); show(n, true); }
+        });
+      });
+      document.addEventListener('shopify:block:select', (e) => {
+        if (!root.contains(e.target)) return;
+        if (tabs.includes(e.target)) return show(e.target);
+        const panel = e.target.closest('[role="tabpanel"]');
+        const tab = panel && tabs.find((t) => t.getAttribute('aria-controls') === panel.id);
+        if (tab) show(tab);
+      });
+    })();
+  </script>
+{%- endif -%}
 
 {% stylesheet %}
   .kernel-ct {
@@ -141,6 +270,51 @@
     max-width: 56ch;
     font-size: 1rem;
     line-height: 1.55;
+  }
+
+  .kernel-ct__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    margin: -12px auto 32px;
+    padding: 5px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.18);
+    border-radius: 999px;
+  }
+
+  .kernel-ct__tab {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-foreground);
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .kernel-ct__tab:hover {
+    background: rgb(var(--color-foreground-rgb) / 0.08);
+  }
+
+  .kernel-ct__tab[aria-selected='true'] {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .kernel-ct__tab:focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+
+  .kernel-ct__panel[hidden] {
+    display: none;
   }
 
   .kernel-ct__hint {
@@ -287,6 +461,14 @@
     margin: 0 0 6px;
   }
 
+  .kernel-ct__tab-note {
+    margin-block-start: 16px;
+  }
+
+  .kernel-ct__panel + .kernel-ct__footnote {
+    margin-block-start: 6px;
+  }
+
   @media screen and (min-width: 750px) {
     .kernel-ct__table {
       font-size: 0.9375rem;
@@ -336,7 +518,10 @@
     { "type": "text", "id": "col_4_note", "label": "Column 4 note" },
     { "type": "text", "id": "col_5_label", "label": "Column 5", "info": "Leave empty to hide." },
     { "type": "text", "id": "col_5_note", "label": "Column 5 note" },
-    { "type": "richtext", "id": "footnote", "label": "Footnote", "default": "<p>Based on the ingredient lists of four protein granolas we compared.</p>" },
+    { "type": "richtext", "id": "footnote", "label": "Footnote", "info": "Shown under every tab.", "default": "<p>Based on the ingredient lists of four protein granolas we compared.</p>" },
+    { "type": "header", "content": "Tabs", "info": "Add a Tab block to start a second comparison. Rows before the first Tab block appear under the first tab." },
+    { "type": "text", "id": "tab_1_label", "label": "First tab label", "default": "Protein granolas" },
+    { "type": "richtext", "id": "tab_1_note", "label": "First tab source note" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-8" },
     { "type": "color_scheme", "id": "highlight_scheme", "label": "Highlighted column color scheme", "default": "scheme-2" },
     { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 },
@@ -354,6 +539,23 @@
         { "type": "text", "id": "value_3", "label": "Column 3 value" },
         { "type": "text", "id": "value_4", "label": "Column 4 value" },
         { "type": "text", "id": "value_5", "label": "Column 5 value" }
+      ]
+    },
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "paragraph", "content": "Rows after this block appear under this tab. Column 1 (Kernel) is shared with the first tab." },
+        { "type": "text", "id": "label", "label": "Tab label", "default": "Everyday granolas" },
+        { "type": "text", "id": "col_2_label", "label": "Column 2", "default": "Granola A" },
+        { "type": "text", "id": "col_2_note", "label": "Column 2 note" },
+        { "type": "text", "id": "col_3_label", "label": "Column 3", "info": "Leave empty to hide." },
+        { "type": "text", "id": "col_3_note", "label": "Column 3 note" },
+        { "type": "text", "id": "col_4_label", "label": "Column 4", "info": "Leave empty to hide." },
+        { "type": "text", "id": "col_4_note", "label": "Column 4 note" },
+        { "type": "text", "id": "col_5_label", "label": "Column 5", "info": "Leave empty to hide." },
+        { "type": "text", "id": "col_5_note", "label": "Column 5 note" },
+        { "type": "richtext", "id": "note", "label": "Source note for this tab" }
       ]
     }
   ],

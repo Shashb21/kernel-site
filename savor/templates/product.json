@@ -567,7 +567,7 @@
       "settings": {
         "eyebrow": "Ingredient comparison",
         "heading": "How Daily Blend <em>compares</em>.",
-        "text": "<p>Daily Blend next to four protein granolas sold in the UK, taken from the ingredient lists on their labels.</p>",
+        "text": "<p>Daily Blend next to eight granolas sold in the UK: four protein granolas and four everyday granolas. Every value is taken from the ingredient lists on their labels.</p>",
         "show_image": true,
         "swipe_hint": "Swipe to compare",
         "col_1_label": "Daily Blend",
@@ -580,12 +580,14 @@
         "col_4_note": "",
         "col_5_label": "Protein granola D",
         "col_5_note": "",
-        "footnote": "<p>Protein granolas A to D are four protein granolas sold on Ocado. Values are taken from the ingredient lists on their Ocado product pages, checked on 11 December 2026. Each different ingredient is counted once, including those inside compound ingredients such as chocolate.</p><p>*Ultra-processed ingredients here means ingredients the NOVA food classification lists as markers of ultra-processed food, such as protein isolates, gluten, fructose, dextrose, flavourings, emulsifiers and sweeteners.</p>",
+        "footnote": "<p>Each different ingredient is counted once, including those inside compound ingredients such as chocolate.</p><p>*Ultra-processed ingredients here means ingredients the NOVA food classification lists as markers of ultra-processed food, such as protein isolates, gluten, fruit juice concentrates, fructose, dextrose, added fibres, flavourings, emulsifiers and sweeteners. Sugar, honey and plant oils are not on that list.</p>",
         "anchor": "compare",
         "color_scheme": "scheme-2",
         "highlight_scheme": "scheme-3",
         "padding-block-start": 88,
-        "padding-block-end": 88
+        "padding-block-end": 88,
+        "tab_1_label": "Protein granolas",
+        "tab_1_note": "<p>Protein granolas A to D are four protein granolas sold on Ocado. Ingredient lists checked on 11 December 2026.</p>"
       },
       "blocks": {
         "row_0": {
@@ -664,6 +666,98 @@
             "value_4": "Yes",
             "value_5": "Yes"
           }
+        },
+        "tab_everyday": {
+          "type": "tab",
+          "settings": {
+            "label": "Everyday granolas",
+            "col_2_label": "Granola E",
+            "col_2_note": "",
+            "col_3_label": "Granola F",
+            "col_3_note": "",
+            "col_4_label": "Granola G",
+            "col_4_note": "",
+            "col_5_label": "Granola H",
+            "col_5_note": "",
+            "note": "<p>Granolas E to H are four granolas sold on Ocado that are not sold as protein granolas. Ingredient lists checked on 17 December 2026.</p>"
+          }
+        },
+        "e_0": {
+          "type": "row",
+          "settings": {
+            "label": "Ingredients",
+            "value_1": "8",
+            "value_2": "7",
+            "value_3": "10",
+            "value_4": "13",
+            "value_5": "16"
+          }
+        },
+        "e_1": {
+          "type": "row",
+          "settings": {
+            "label": "Sweeteners and sugars",
+            "value_1": "Date syrup",
+            "value_2": "Sugar, honey",
+            "value_3": "Raw cane sugar",
+            "value_4": "Date paste, coconut sugar, honey",
+            "value_5": "Dates"
+          }
+        },
+        "e_2": {
+          "type": "row",
+          "settings": {
+            "label": "Nuts and seeds",
+            "value_1": "Almonds, hemp, pumpkin, sunflower, chia",
+            "value_2": "Sunflower seeds",
+            "value_3": "Almonds",
+            "value_4": "Cashews, almonds, sunflower, flax, pumpkin, chia, quinoa",
+            "value_5": "Almonds, cashews, hazelnuts, sunflower, pumpkin, linseed, chia"
+          }
+        },
+        "e_3": {
+          "type": "row",
+          "settings": {
+            "label": "Wheat, barley or rye",
+            "value_1": "None",
+            "value_2": "None",
+            "value_3": "Spelt (wheat), barley, wheat, rye",
+            "value_4": "None",
+            "value_5": "None"
+          }
+        },
+        "e_4": {
+          "type": "row",
+          "settings": {
+            "label": "Added fibre",
+            "value_1": "None",
+            "value_2": "None",
+            "value_3": "None",
+            "value_4": "None",
+            "value_5": "Chicory root fibre"
+          }
+        },
+        "e_5": {
+          "type": "row",
+          "settings": {
+            "label": "Flavourings",
+            "value_1": "None",
+            "value_2": "Natural flavouring",
+            "value_3": "None",
+            "value_4": "None",
+            "value_5": "Natural flavouring"
+          }
+        },
+        "e_6": {
+          "type": "row",
+          "settings": {
+            "label": "Ultra-processed ingredients*",
+            "value_1": "None",
+            "value_2": "Yes",
+            "value_3": "None",
+            "value_4": "None",
+            "value_5": "Yes"
+          }
         }
       },
       "block_order": [
@@ -673,7 +767,15 @@
         "row_3",
         "row_4",
         "row_5",
-        "row_6"
+        "row_6",
+        "tab_everyday",
+        "e_0",
+        "e_1",
+        "e_2",
+        "e_3",
+        "e_4",
+        "e_5",
+        "e_6"
       ]
     },
     "kernel_subscription": {
