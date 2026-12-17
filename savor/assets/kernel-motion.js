@@ -20,7 +20,7 @@
   const ITEMS = [
     'h1', 'h2', 'h3', 'h4', 'p', 'blockquote', 'form', 'details', 'table', '.button',
     '.kernel-product__gallery', '.kernel-product__chip', '.kernel-product__offer', '.kernel-product__trust', '.kernel-product__details',
-    '.kernel-tiles__item', '.kernel-reviews__card', '.kernel-reviews__stars',
+    '.kernel-tiles__item', '.kernel-pain__item', '.kernel-facts', '.kernel-reviews__card', '.kernel-reviews__stars',
     '.kernel-compare__media', '.kernel-compare__row', '.kernel-compare__table-wrap > :first-child',
     '.kernel-ingredients__media', '.kernel-ingredients__row', '.kernel-faq__item',
     '.kernel-labels__card', '.kernel-labels__footnote', '.kernel-proof__promise', '.kernel-proof__tester', '.kernel-proof__guarantee',

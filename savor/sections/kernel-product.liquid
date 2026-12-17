@@ -36,8 +36,8 @@
 {%- if template.name == 'product' and product != blank -%}
   {%- if product.tags contains 'coming-soon' -%}
     {%- comment -%}
-      Not on sale yet: describe the product without an offer, so search engines
-      don't show a price or stock status before launch.
+      Not on sale yet: the offer shows the real price and Shopify's actual
+      availability (out of stock until launch), matching what the page shows.
     {%- endcomment -%}
     {%- liquid
       assign ld_description = product.description | strip_html | strip_newlines | strip | truncate: 500
@@ -58,7 +58,14 @@
           "sku": {{ variant.sku | json }},
         {%- endif -%}
         "category": {{ product.type | default: 'Granola' | json }},
-        "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} }
+        "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
+        "offers": {
+          "@type": "Offer",
+          "url": {{ ld_url | json }},
+          "price": {{ variant.price | divided_by: 100.0 | json }},
+          "priceCurrency": {{ cart.currency.iso_code | json }},
+          "availability": {% if variant.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %}
+        }
       }
     </script>
   {%- else -%}
@@ -141,7 +148,7 @@
         <div class="kernel-product__status">
           {%- if coming_soon -%}
             <span class="kernel-product__price">
-              {%- unless product.has_only_default_variant -%}{{ variant.title | escape }} &middot; {% endunless -%}
+              {{- variant.price | money }} &middot; {% unless product.has_only_default_variant %}{{ variant.title | escape }} &middot; {% endunless -%}
               {{- 'products.product.coming_soon' | t -}}
             </span>
           {%- else -%}
@@ -458,11 +465,12 @@
         {%- endif -%}
 
         {%- comment -%}
-          After launch only: order details next to the buy button. Price per 100g comes
-          from the variant's unit price in Shopify; delivery and dispatch lines only show
-          once they're filled in, so nothing unconfirmed is published.
+          "At a glance": the plain facts a shopper or shopping agent needs, in readable text.
+          Product, size, price and availability come from Shopify's product and variant data;
+          price per unit only shows when the variant has a unit price. Text rows only show
+          once filled in, so nothing unconfirmed is published.
         {%- endcomment -%}
-        {%- if coming_soon == false -%}
+        {%- if section.settings.show_facts -%}
           {%- liquid
             assign upm = variant.unit_price_measurement
             assign show_unit = false
@@ -470,10 +478,36 @@
               assign show_unit = true
             endif
           -%}
-          {%- if show_unit or section.settings.launch_delivery != blank or section.settings.launch_dispatch != blank or shop.refund_policy != blank -%}
+          <div class="kernel-facts">
+            {%- if section.settings.facts_heading != blank -%}
+              <p class="kernel-facts__heading k-label">{{ section.settings.facts_heading | escape }}</p>
+            {%- endif -%}
             <dl class="kernel-product__orderinfo">
+              <div><dt>Product</dt><dd>{{ product.title | escape }}</dd></div>
+              {%- unless product.has_only_default_variant -%}
+                <div><dt>{{ product.options.first | escape }}</dt><dd>{{ variant.title | escape }}</dd></div>
+              {%- endunless -%}
+              <div><dt>Price</dt><dd>{{ variant.price | money }}</dd></div>
               {%- if show_unit -%}
                 <div><dt>Price per {% if upm.reference_value != 1 %}{{ upm.reference_value }}{% endif %}{{ upm.reference_unit }}</dt><dd>{{ variant.unit_price | money }}</dd></div>
+              {%- endif -%}
+              <div><dt>Availability</dt><dd>
+                {%- if coming_soon -%}
+                  {{ section.settings.facts_coming_soon | default: 'Coming soon' | escape }}
+                {%- elsif variant.available -%}
+                  In stock
+                {%- else -%}
+                  Out of stock
+                {%- endif -%}
+              </dd></div>
+              {%- if section.settings.facts_ingredients != blank -%}
+                <div><dt>Ingredients</dt><dd>{{ section.settings.facts_ingredients | escape }}</dd></div>
+              {%- endif -%}
+              {%- if section.settings.facts_sweetener != blank -%}
+                <div><dt>Sweetener</dt><dd>{{ section.settings.facts_sweetener | escape }}</dd></div>
+              {%- endif -%}
+              {%- if section.settings.facts_allergens != blank -%}
+                <div><dt>Allergens</dt><dd>{{ section.settings.facts_allergens | escape }}</dd></div>
               {%- endif -%}
               {%- if section.settings.launch_delivery != blank -%}
                 <div><dt>Delivery</dt><dd>{{ section.settings.launch_delivery | escape }}</dd></div>
@@ -485,7 +519,7 @@
                 <div><dt>Returns</dt><dd><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></dd></div>
               {%- endif -%}
             </dl>
-          {%- endif -%}
+          </div>
         {%- endif -%}
 
         {%- assign details = section.blocks | where: 'type', 'detail' -%}
@@ -938,12 +972,20 @@
     color: var(--color-primary);
   }
 
+  .kernel-facts {
+    margin: 20px 0 0;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .kernel-facts__heading {
+    margin: 0 0 10px;
+  }
+
   .kernel-product__orderinfo {
     display: grid;
     gap: 8px;
-    margin: 16px 0 0;
-    padding-block-start: 16px;
-    border-block-start: 1px solid var(--color-border);
+    margin: 0;
     font-size: 0.9375rem;
   }
 
@@ -957,8 +999,13 @@
     opacity: 0.7;
   }
 
+  .kernel-product__orderinfo dt {
+    flex: none;
+  }
+
   .kernel-product__orderinfo dd {
     margin: 0;
+    max-width: 70%;
     text-align: end;
   }
 
@@ -1274,8 +1321,16 @@
     { "type": "text", "id": "per_serving_label", "label": "Per-serving label", "default": "per bowl" },
     { "type": "text", "id": "launch_trust_1", "label": "Trust line 1 (after launch)", "info": "For example your dispatch time." },
     { "type": "text", "id": "launch_trust_2", "label": "Trust line 2 (after launch)", "default": "Secure checkout" },
-    { "type": "text", "id": "launch_delivery", "label": "Delivery line (after launch)", "info": "Only shown when filled in. Must match your shipping rates." },
-    { "type": "text", "id": "launch_dispatch", "label": "Dispatch line (after launch)", "info": "Only shown when filled in." },
+    { "type": "header", "content": "At a glance" },
+    { "type": "paragraph", "content": "Plain product facts near the buy box, for shoppers and shopping agents. Product, size, price and availability come from Shopify. Text rows only show when filled in." },
+    { "type": "checkbox", "id": "show_facts", "label": "Show at a glance", "default": false },
+    { "type": "text", "id": "facts_heading", "label": "Heading", "default": "At a glance" },
+    { "type": "text", "id": "facts_coming_soon", "label": "Availability while coming soon", "default": "Coming soon. Join the waitlist." },
+    { "type": "text", "id": "facts_ingredients", "label": "Ingredients row" },
+    { "type": "text", "id": "facts_sweetener", "label": "Sweetener row" },
+    { "type": "text", "id": "facts_allergens", "label": "Allergens row" },
+    { "type": "text", "id": "launch_delivery", "label": "Delivery row", "info": "Only shown when filled in. Must match your shipping rates." },
+    { "type": "text", "id": "launch_dispatch", "label": "Dispatch row", "info": "Only shown when filled in." },
     { "type": "text", "id": "guarantee_line", "label": "Guarantee line (after launch)", "info": "Make sure this matches your refund policy." },
     { "type": "text", "id": "preview_note", "label": "Launch preview note", "default": "Preview only. Ordering opens at launch." },
     { "type": "header", "content": "Layout" },

@@ -1,0 +1,207 @@
+{% comment %}
+  Section contract.
+  Problem and answer: short, plain pairs of "what's usually wrong" and "what Kernel does
+  instead". Written as readable text, not images, so shoppers and shopping agents can both
+  read it. With no blocks it becomes a centred statement (used for the mission line).
+  Only state what is true of every bag; no nutrition or health claims.
+  @example
+  <!-- templates/index.json: { "type": "kernel-pain-points" } -->
+{% endcomment %}
+
+{%- assign pairs = section.blocks | where: 'type', 'pair' -%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-pain{% if pairs.size == 0 %} kernel-pain--statement{% endif %}"
+  style="--kpn-pad-start: {{ section.settings['padding-block-start'] }}px; --kpn-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-pain__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="kernel-pain__eyebrow k-label">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="kernel-pain__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="kernel-pain__text rte">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- if pairs.size > 0 -%}
+    <ol class="kernel-pain__list" role="list">
+      {%- for block in pairs -%}
+        <li class="kernel-pain__item" {{ block.shopify_attributes }}>
+          <div class="kernel-pain__problem">
+            {%- if section.settings.problem_label != blank -%}
+              <span class="kernel-pain__label k-label">{{ section.settings.problem_label | escape }}</span>
+            {%- endif -%}
+            <p>{{ block.settings.problem | escape }}</p>
+          </div>
+          <div class="kernel-pain__answer">
+            {%- if section.settings.answer_label != blank -%}
+              <span class="kernel-pain__label k-label">{{ section.settings.answer_label | escape }}</span>
+            {%- endif -%}
+            <p>{{ block.settings.answer | escape }}</p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- endif -%}
+
+  {%- if section.settings.link_label != blank and section.settings.link != blank -%}
+    <p class="kernel-pain__cta">
+      <a class="button" href="{{ section.settings.link }}">{{ section.settings.link_label | escape }}</a>
+    </p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kernel-pain {
+    padding-block: var(--kpn-pad-start, 96px) var(--kpn-pad-end, 96px);
+  }
+
+  .kernel-pain__header {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+    margin-block-end: 48px;
+  }
+
+  .kernel-pain--statement .kernel-pain__header {
+    max-width: 880px;
+    margin-inline: auto;
+    margin-block-end: 0;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .kernel-pain__eyebrow,
+  .kernel-pain__heading,
+  .kernel-pain__text p {
+    margin: 0;
+  }
+
+  .kernel-pain__heading {
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-pain__text {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: rgb(var(--color-foreground-rgb) / 0.8);
+  }
+
+  .kernel-pain__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .kernel-pain__item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-block: 24px;
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .kernel-pain__problem,
+  .kernel-pain__answer {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+
+  .kernel-pain__problem p,
+  .kernel-pain__answer p {
+    margin: 0;
+  }
+
+  .kernel-pain__problem p {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgb(var(--color-foreground-rgb) / 0.7);
+  }
+
+  .kernel-pain__answer p {
+    font-family: var(--font-heading--family);
+    font-size: 1.5rem;
+    line-height: 1.15;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-pain__label {
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .kernel-pain__answer .kernel-pain__label {
+    color: var(--color-primary);
+  }
+
+  .kernel-pain__cta {
+    margin: 40px 0 0;
+  }
+
+  .kernel-pain--statement .kernel-pain__cta {
+    text-align: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kernel-pain__item {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+      padding-block: 28px;
+    }
+
+    .kernel-pain__answer p {
+      font-size: 1.75rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel problem and answer",
+  "class": "kernel-pain-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Why Kernel" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Breakfast, without the <em>small print</em>." },
+    { "type": "richtext", "id": "text", "label": "Text", "info": "With no problem and answer blocks, this section shows as a centred statement." },
+    { "type": "text", "id": "problem_label", "label": "Problem label", "default": "Usually" },
+    { "type": "text", "id": "answer_label", "label": "Answer label", "default": "Daily Blend" },
+    { "type": "text", "id": "link_label", "label": "Button label" },
+    { "type": "url", "id": "link", "label": "Button link" },
+    { "type": "header", "content": "Layout" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "pair",
+      "name": "Problem and answer",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "problem", "label": "Problem", "default": "Describe a common problem." },
+        { "type": "text", "id": "answer", "label": "Answer", "default": "Say plainly how Daily Blend answers it." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kernel problem and answer",
+      "blocks": [
+        { "type": "pair" },
+        { "type": "pair" },
+        { "type": "pair" }
+      ]
+    }
+  ]
+}
+{% endschema %}

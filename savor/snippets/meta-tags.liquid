@@ -82,8 +82,8 @@
   >
 {%- endif -%}
 
-{%- comment -%} Kernel: no price in share previews while the product is coming soon. {%- endcomment -%}
-{%- if request.page_type == 'product' and kernel_coming_soon == false -%}
+{%- comment -%} Kernel: the price shows in share previews, matching the page and structured data. {%- endcomment -%}
+{%- if request.page_type == 'product' -%}
   <meta
     property="og:price:amount"
     content="{{ product.price | money_without_currency | strip_html }}"

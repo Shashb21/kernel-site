@@ -31,7 +31,14 @@
         "launch_trust_1": "",
         "launch_trust_2": "Secure checkout",
         "guarantee_line": "",
-        "preview_note": "Preview only. Ordering opens at launch."
+        "preview_note": "Preview only. Ordering opens at launch.",
+        "show_facts": true,
+        "facts_heading": "At a glance",
+        "facts_coming_soon": "Coming soon. Join the waitlist.",
+        "facts_ingredients": "8: oats, almonds, hemp, pumpkin, sunflower and chia seeds, date syrup, coconut oil",
+        "facts_sweetener": "Date syrup only",
+        "facts_allergens": "Contains almonds (tree nuts) and oats",
+        "launch_delivery": "UK standard £4.99, free on orders of £50 or more. Express £6.99."
       },
       "blocks": {
         "benefit_0": {
@@ -656,6 +663,30 @@
             "answer": "<p>It contains almonds (tree nuts) and oats. Full allergen and facility information will be on the pack at launch.</p>",
             "open": false
           }
+        },
+        "q_k0": {
+          "type": "question",
+          "settings": {
+            "question": "Is it ultra-processed?",
+            "answer": "<p>Daily Blend is eight whole ingredients you'd recognise, mixed and baked together. There are no isolates, gums, flavourings or emulsifiers. Definitions of ultra-processed food vary, so we'd rather show you the full list and let you judge.</p>",
+            "open": false
+          }
+        },
+        "q_k1": {
+          "type": "question",
+          "settings": {
+            "question": "Why date syrup?",
+            "answer": "<p>It's the only sweetener in the bag. There's no sucralose, maltitol or other sweetener, and no glucose or other syrups.</p>",
+            "open": false
+          }
+        },
+        "q_k2": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I take it?",
+            "answer": "<p>Anywhere a bag fits: a desk drawer, a gym bag or a rucksack. Eat a handful straight from the bag, or pour it over yoghurt when you get there.</p>",
+            "open": false
+          }
         }
       },
       "block_order": [
@@ -663,7 +694,10 @@
         "q_1",
         "q_2",
         "q_3",
-        "q_4"
+        "q_4",
+        "q_k0",
+        "q_k1",
+        "q_k2"
       ]
     },
     "kernel_banner": {
@@ -786,11 +820,52 @@
         "promise_2",
         "promise_3"
       ]
+    },
+    "kernel_pain": {
+      "type": "kernel-pain-points",
+      "blocks": {
+        "pair_0": {
+          "type": "pair",
+          "settings": {
+            "problem": "\"Clean\" granola that tastes like a compromise.",
+            "answer": "Jumbo rolled oats, almonds and four seeds, baked in coconut oil for proper crunch."
+          }
+        },
+        "pair_1": {
+          "type": "pair",
+          "settings": {
+            "problem": "Big claims on the front, the real story in the small print.",
+            "answer": "The full ingredient list is on this page, with allergens in bold. The nutrition panel follows once lab analysis is complete."
+          }
+        },
+        "pair_2": {
+          "type": "pair",
+          "settings": {
+            "problem": "Allergy information that's hard to find before you buy.",
+            "answer": "Contains almonds (tree nuts) and oats, shown in bold in the ingredient list and under Allergens."
+          }
+        }
+      },
+      "block_order": [
+        "pair_0",
+        "pair_1",
+        "pair_2"
+      ],
+      "settings": {
+        "eyebrow": "Why Daily Blend",
+        "heading": "Nothing hidden in the <em>small print</em>.",
+        "problem_label": "Usually",
+        "answer_label": "Daily Blend",
+        "color_scheme": "scheme-4",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      }
     }
   },
   "order": [
     "main",
     "kernel_ticker",
+    "kernel_pain",
     "kernel_labels",
     "kernel_reviews",
     "kernel_proof",
