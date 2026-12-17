@@ -23,7 +23,7 @@
         "card_link_label": "View product",
         "card_color_scheme": "scheme-5",
         "pattern": "shopify://shop_images/Black_Pattern.png",
-        "pattern_opacity": 6
+        "pattern_opacity": 4
       },
       "blocks": {
         "fact_0": {
