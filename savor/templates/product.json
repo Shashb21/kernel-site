@@ -714,7 +714,7 @@
         "background_image": "shopify://shop_images/kernel-x-ridge-bw.jpg",
         "background_image_position": "cover",
         "toggle_overlay": true,
-        "overlay_color": "#00000033",
+        "overlay_color": "#00000073",
         "overlay_style": "solid",
         "padding-block-start": 88,
         "padding-block-end": 88

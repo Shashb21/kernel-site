@@ -42,6 +42,11 @@
     box-decoration-break: clone;
   }
 
+  /* The accent block is as tall as the font's ascent, so give wrapped headings room for it. */
+  :is(h1, h2, h3, .h1, .h2, .h3):has(em) {
+    line-height: 1.14;
+  }
+
   /* Over photography the scheme background is transparent, so set the accent text explicitly. */
   .color-scheme-6 {
     --k-em-text: #000000;
