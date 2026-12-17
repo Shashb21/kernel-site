@@ -264,7 +264,7 @@
         "review_for_label": "Review for",
         "shop_label": "Shop",
         "verified_label": "Early taster",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-3",
         "card_color_scheme": "scheme-5",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -668,7 +668,7 @@
           "type": "question",
           "settings": {
             "question": "Is it ultra-processed?",
-            "answer": "<p>Daily Blend is eight whole ingredients you'd recognise, mixed and baked together. There are no isolates, gums, flavourings or emulsifiers. Definitions of ultra-processed food vary, so we'd rather show you the full list and let you judge.</p>",
+            "answer": "<p>Daily Blend is made by mixing and baking eight whole ingredients. It contains no protein isolates, gums, flavourings or emulsifiers. Definitions of ultra-processed food vary, so we publish the full ingredient list for you to judge.</p>",
             "open": false
           }
         },
@@ -676,7 +676,7 @@
           "type": "question",
           "settings": {
             "question": "Why date syrup?",
-            "answer": "<p>It's the only sweetener in the bag. There's no sucralose, maltitol or other sweetener, and no glucose or other syrups.</p>",
+            "answer": "<p>Date syrup is the only sweetener in Daily Blend. It contains no sucralose, maltitol or other sweeteners, and no glucose or other syrups.</p>",
             "open": false
           }
         },
@@ -684,7 +684,7 @@
           "type": "question",
           "settings": {
             "question": "Where can I take it?",
-            "answer": "<p>Anywhere a bag fits: a desk drawer, a gym bag or a rucksack. Eat a handful straight from the bag, or pour it over yoghurt when you get there.</p>",
+            "answer": "<p>Keep a bag in a desk drawer, gym bag or rucksack and eat it by the handful, or pour it over yoghurt when you get there.</p>",
             "open": false
           }
         }
@@ -767,95 +767,49 @@
         "padding-block-end": 96
       }
     },
-    "kernel_proof": {
-      "type": "kernel-proof",
-      "settings": {
-        "eyebrow": "The Kernel standard",
-        "heading": "No shortcuts. <em>Nothing to hide.</em>",
-        "testers_heading": "Tested by people who train",
-        "guarantee_heading": "",
-        "guarantee_text": "",
-        "guarantee_link_label": "",
-        "color_scheme": "scheme-3",
-        "padding-block-start": 96,
-        "padding-block-end": 96
-      },
-      "blocks": {
-        "promise_0": {
-          "type": "promise",
-          "settings": {
-            "icon": "leaf",
-            "title": "Eight whole ingredients",
-            "text": "Oats, almonds, four seeds, date syrup and coconut oil. Nothing else goes in."
-          }
-        },
-        "promise_1": {
-          "type": "promise",
-          "settings": {
-            "icon": "no",
-            "title": "No protein isolates",
-            "text": "No isolates, powders or added protein. Just oats, almonds and four seeds."
-          }
-        },
-        "promise_2": {
-          "type": "promise",
-          "settings": {
-            "icon": "drop",
-            "title": "Sweetened with dates only",
-            "text": "Date syrup is the only sweetener. No sugar alcohols, no sucralose."
-          }
-        },
-        "promise_3": {
-          "type": "promise",
-          "settings": {
-            "icon": "person",
-            "title": "Tasted before launch",
-            "text": "Early tasters ate the test batch before a single bag went on sale."
-          }
-        }
-      },
-      "block_order": [
-        "promise_0",
-        "promise_1",
-        "promise_2",
-        "promise_3"
-      ]
-    },
     "kernel_pain": {
       "type": "kernel-pain-points",
       "blocks": {
-        "pair_0": {
-          "type": "pair",
+        "point_0": {
+          "type": "point",
           "settings": {
-            "problem": "\"Clean\" granola that tastes like a compromise.",
-            "answer": "Jumbo rolled oats, almonds and four seeds, baked in coconut oil for proper crunch."
+            "title": "Made to taste like granola",
+            "text": "Food made with fewer ingredients can taste plain or dry. Daily Blend is jumbo rolled oats, almonds and four seeds, baked with coconut oil and date syrup into crunchy clusters."
           }
         },
-        "pair_1": {
-          "type": "pair",
+        "point_1": {
+          "type": "point",
           "settings": {
-            "problem": "Big claims on the front, the real story in the small print.",
-            "answer": "The full ingredient list is on this page, with allergens in bold. The nutrition panel follows once lab analysis is complete."
+            "title": "The full label, on this page",
+            "text": "Front-of-pack claims rarely give the whole picture. The complete ingredient list is on this page, with allergens in bold. We will add the full nutrition panel once lab analysis is complete."
           }
         },
-        "pair_2": {
-          "type": "pair",
+        "point_2": {
+          "type": "point",
           "settings": {
-            "problem": "Allergy information that's hard to find before you buy.",
-            "answer": "Contains almonds (tree nuts) and oats, shown in bold in the ingredient list and under Allergens."
+            "title": "Allergens",
+            "text": "Allergen information can be hard to find when buying food online. Daily Blend contains oats and almonds (tree nuts), shown in bold in the ingredient list and in the Allergens section above. Information about the facility will be confirmed on the pack at launch."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Price",
+            "text": "Granola made with better ingredients is often priced as an occasional treat. A 350g bag of Daily Blend costs [price]. Two bags are 10% off and three bags are 15% off."
           }
         }
       },
       "block_order": [
-        "pair_0",
-        "pair_1",
-        "pair_2"
+        "point_0",
+        "point_1",
+        "point_2",
+        "point_3"
       ],
       "settings": {
-        "eyebrow": "Why Daily Blend",
-        "heading": "Nothing hidden in the <em>small print</em>.",
-        "problem_label": "Usually",
-        "answer_label": "Daily Blend",
+        "eyebrow": "Before you buy",
+        "heading": "Taste, labelling, allergens and <em>price</em>.",
+        "show_numbers": true,
+        "columns": "2",
         "color_scheme": "scheme-4",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -868,7 +822,6 @@
     "kernel_pain",
     "kernel_labels",
     "kernel_reviews",
-    "kernel_proof",
     "kernel_ingredients",
     "kernel_numbers",
     "kernel_faq",

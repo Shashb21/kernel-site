@@ -291,7 +291,7 @@
             "image": "shopify://shop_images/kernel-x-pullup.jpg",
             "label": "Gym",
             "link": "/products/daily-blend-granola",
-            "caption": "Breakfast sorted before the warm-up."
+            "caption": "Training days often run on shakes and bars. This is a breakfast made from whole foods."
           }
         },
         "tile_1": {
@@ -300,7 +300,7 @@
             "image": "shopify://shop_images/kernel-x-sled-push.jpg",
             "label": "Hyrox",
             "link": "/products/daily-blend-granola",
-            "caption": "Fuel for the long middle of race day."
+            "caption": "A bowl before an early session, or after it with yoghurt."
           }
         },
         "tile_2": {
@@ -309,7 +309,7 @@
             "image": "shopify://shop_images/kernel-x-granola-yoghurt.jpg",
             "label": "Desk",
             "link": "/products/daily-blend-granola",
-            "caption": "Holds you until lunch. No 11am biscuit."
+            "caption": "Breakfast is easy to skip on a busy morning. This needs no preparation."
           }
         },
         "tile_3": {
@@ -318,7 +318,7 @@
             "image": "shopify://shop_images/kernel-x-alpinists.jpg",
             "label": "Mountain",
             "link": "/products/daily-blend-granola",
-            "caption": "Real food in the pack, summit to car park."
+            "caption": "On long days out, snacks usually mean bars. This can be eaten by the handful from the bag."
           }
         }
       },
@@ -611,7 +611,7 @@
           "type": "question",
           "settings": {
             "question": "Is it ultra-processed?",
-            "answer": "<p>Daily Blend is eight whole ingredients you'd recognise, mixed and baked together. There are no isolates, gums, flavourings or emulsifiers. Definitions of ultra-processed food vary, so we'd rather show you the full list and let you judge.</p>",
+            "answer": "<p>Daily Blend is made by mixing and baking eight whole ingredients. It contains no protein isolates, gums, flavourings or emulsifiers. Definitions of ultra-processed food vary, so we publish the full ingredient list for you to judge.</p>",
             "open": false
           }
         },
@@ -619,7 +619,7 @@
           "type": "question",
           "settings": {
             "question": "Why date syrup?",
-            "answer": "<p>It's the only sweetener in the bag. There's no sucralose, maltitol or other sweetener, and no glucose or other syrups.</p>",
+            "answer": "<p>Date syrup is the only sweetener in Daily Blend. It contains no sucralose, maltitol or other sweeteners, and no glucose or other syrups.</p>",
             "open": false
           }
         },
@@ -627,7 +627,7 @@
           "type": "question",
           "settings": {
             "question": "Where can I take it?",
-            "answer": "<p>Anywhere a bag fits: a desk drawer, a gym bag or a rucksack. Eat a handful straight from the bag, or pour it over yoghurt when you get there.</p>",
+            "answer": "<p>Keep a bag in a desk drawer, gym bag or rucksack and eat it by the handful, or pour it over yoghurt when you get there.</p>",
             "open": false
           }
         }
@@ -708,60 +708,6 @@
         "email-signup_130"
       ]
     },
-    "kernel_proof": {
-      "type": "kernel-proof",
-      "settings": {
-        "eyebrow": "The Kernel standard",
-        "heading": "No shortcuts. <em>Nothing to hide.</em>",
-        "testers_heading": "Tested by people who train",
-        "guarantee_heading": "",
-        "guarantee_text": "",
-        "guarantee_link_label": "",
-        "color_scheme": "scheme-1",
-        "padding-block-start": 96,
-        "padding-block-end": 96
-      },
-      "blocks": {
-        "promise_0": {
-          "type": "promise",
-          "settings": {
-            "icon": "leaf",
-            "title": "Eight whole ingredients",
-            "text": "Oats, almonds, four seeds, date syrup and coconut oil. Nothing else goes in."
-          }
-        },
-        "promise_1": {
-          "type": "promise",
-          "settings": {
-            "icon": "no",
-            "title": "No protein isolates",
-            "text": "No isolates, powders or added protein. Just oats, almonds and four seeds."
-          }
-        },
-        "promise_2": {
-          "type": "promise",
-          "settings": {
-            "icon": "drop",
-            "title": "Sweetened with dates only",
-            "text": "Date syrup is the only sweetener. No sugar alcohols, no sucralose."
-          }
-        },
-        "promise_3": {
-          "type": "promise",
-          "settings": {
-            "icon": "person",
-            "title": "Tasted before launch",
-            "text": "Early tasters ate the test batch before a single bag went on sale."
-          }
-        }
-      },
-      "block_order": [
-        "promise_0",
-        "promise_1",
-        "promise_2",
-        "promise_3"
-      ]
-    },
     "kernel_labels": {
       "type": "kernel-label-compare",
       "settings": {
@@ -776,54 +722,47 @@
     "kernel_pain": {
       "type": "kernel-pain-points",
       "blocks": {
-        "pair_0": {
-          "type": "pair",
+        "point_0": {
+          "type": "point",
           "settings": {
-            "problem": "Popular protein granolas can list 15 to 23 ingredients.",
-            "answer": "Daily Blend has eight, and you'd recognise every one."
+            "title": "Eight ingredients",
+            "text": "The four protein granolas we compared on Ocado list between 15 and 23 ingredients. Daily Blend has eight: jumbo rolled oats, almonds, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup and coconut oil."
           }
         },
-        "pair_1": {
-          "type": "pair",
+        "point_1": {
+          "type": "point",
           "settings": {
-            "problem": "Protein is often extracted from soy or milk and added back as isolates, with gums and flavourings to hold it together.",
-            "answer": "No isolates, gums or flavourings. Nothing extracted, nothing added back."
+            "title": "No protein isolates",
+            "text": "Many protein granolas add protein extracted from soy or milk, along with gums and flavourings. Daily Blend contains none of these. Its protein comes from the oats, almonds and seeds."
           }
         },
-        "pair_2": {
-          "type": "pair",
+        "point_2": {
+          "type": "point",
           "settings": {
-            "problem": "Sweeteners like sucralose or maltitol, and syrups like glucose syrup, hide further down the list.",
-            "answer": "Date syrup is the only sweetener."
+            "title": "Date syrup is the only sweetener",
+            "text": "Some protein cereals are sweetened with sucralose, maltitol or glucose syrup. Daily Blend is sweetened with date syrup and nothing else."
           }
         },
-        "pair_3": {
-          "type": "pair",
+        "point_3": {
+          "type": "point",
           "settings": {
-            "problem": "No time for breakfast between the gym and the 9am meeting.",
-            "answer": "Pour it over yoghurt or milk in a minute, or keep a bag in your desk drawer."
-          }
-        },
-        "pair_4": {
-          "type": "pair",
-          "settings": {
-            "problem": "It's hard to tell what's actually in processed food.",
-            "answer": "Whole ingredients you'd recognise in your own kitchen, baked together. That's it."
+            "title": "Ingredients you could cook with",
+            "text": "Many people are trying to eat less heavily processed food. Every ingredient in Daily Blend is one you could buy in a shop and use in your own kitchen."
           }
         }
       },
       "block_order": [
-        "pair_0",
-        "pair_1",
-        "pair_2",
-        "pair_3",
-        "pair_4"
+        "point_0",
+        "point_1",
+        "point_2",
+        "point_3"
       ],
       "settings": {
-        "eyebrow": "Why Kernel",
-        "heading": "Breakfast, without the <em>small print</em>.",
-        "problem_label": "Usually",
-        "answer_label": "Daily Blend",
+        "eyebrow": "Why Daily Blend",
+        "heading": "What's in it, and what <em>isn't</em>.",
+        "text": "<p>Daily Blend is a granola made from eight whole ingredients. These are the main ways it differs from the protein granolas and cereals we compared it with.</p>",
+        "show_numbers": true,
+        "columns": "2",
         "color_scheme": "scheme-3",
         "padding-block-start": 96,
         "padding-block-end": 96
@@ -835,10 +774,10 @@
       "block_order": [],
       "settings": {
         "eyebrow": "Our mission",
-        "heading": "The foods you love, rebuilt from <em>whole</em> ingredients.",
-        "text": "<p>Kernel recreates the everyday foods people love using high-quality whole-food ingredients. Daily Blend Granola is the first.</p>",
-        "problem_label": "Usually",
-        "answer_label": "Daily Blend",
+        "heading": "Everyday foods, made with whole <em>ingredients</em>.",
+        "text": "<p>Many of the foods people eat every day are now made with cheaper, more processed ingredients than they used to be. Kernel makes those foods again using high-quality whole-food ingredients. We are starting with granola.</p>",
+        "show_numbers": false,
+        "columns": "2",
         "color_scheme": "scheme-1",
         "padding-block-start": 112,
         "padding-block-end": 112
@@ -852,7 +791,6 @@
     "kernel_pain",
     "kernel_tiles",
     "kernel_reviews",
-    "kernel_proof",
     "kernel_labels",
     "kernel_banner",
     "kernel_ingredients",
