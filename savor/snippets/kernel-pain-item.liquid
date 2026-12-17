@@ -1,0 +1,16 @@
+{%- comment -%}
+  One point in the Kernel reasons section: icon, heading and text.
+  Accepts:
+  - block {Object}: a "point" block
+  - price_text {String}: formatted price that replaces [price] in the text
+  Usage: {% render 'kernel-pain-item', block: block, price_text: price_text %}
+{%- endcomment -%}
+<li class="kernel-pain__item" {{ block.shopify_attributes }}>
+  <span class="kernel-pain__icon">{% render 'kernel-icon', name: block.settings.icon, size: 22 %}</span>
+  <div class="kernel-pain__body">
+    <h4 class="kernel-pain__item-title">{{ block.settings.title | escape }}</h4>
+    {%- if block.settings.text != blank -%}
+      <p class="kernel-pain__item-text">{{ block.settings.text | escape | replace: '[price]', price_text }}</p>
+    {%- endif -%}
+  </div>
+</li>

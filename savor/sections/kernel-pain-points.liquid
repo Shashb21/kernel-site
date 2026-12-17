@@ -1,17 +1,17 @@
 {% comment %}
   Section contract.
-  Reasons: a grid of short points, each a heading and one or two plain sentences that
-  state the common problem and what Kernel does about it. Written as readable text so
-  shoppers and shopping agents can both read it. "[price]" in a point's text is replaced
-  with the product's current price from Shopify, so the price is never typed twice.
-  With no blocks it becomes a centred statement (used for the mission).
+  Reasons: short points, each an icon, a heading and one or two plain sentences that
+  state the common problem and what Kernel does about it. Add "Group" blocks to split
+  the points into side-by-side columns whose rows line up; without groups the points
+  sit in a simple grid. Written as readable text so shoppers and shopping agents can
+  both read it. "[price]" in a point is replaced with the product's current price from
+  Shopify. With no blocks it becomes a centred statement (used for the mission).
   Only state what is true of every bag; no nutrition or health claims.
   @example
   <!-- templates/index.json: { "type": "kernel-pain-points" } -->
 {% endcomment %}
 
 {%- liquid
-  assign points = section.blocks | where: 'type', 'point'
   assign price_product = section.settings.product
   if price_product == blank
     assign price_product = product
@@ -20,12 +20,37 @@
   if price_product != blank
     assign price_text = price_product.selected_or_first_available_variant.price | money
   endif
+
+  assign group_count = 0
+  assign max_items = 0
+  assign current = 0
+  for block in section.blocks
+    if block.type == 'group'
+      assign group_count = group_count | plus: 1
+      assign current = 0
+    else
+      assign current = current | plus: 1
+      if current > max_items
+        assign max_items = current
+      endif
+    endif
+  endfor
+  assign has_groups = false
+  if group_count > 0 and section.blocks.first.type == 'group'
+    assign has_groups = true
+  endif
+  assign item_rows = max_items
+  assign group_span = max_items | plus: 1
+  assign grid_cols = section.settings.columns
+  if has_groups
+    assign grid_cols = group_count
+  endif
 -%}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
-  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-pain{% if points.size == 0 %} kernel-pain--statement{% endif %}"
-  style="--kpn-pad-start: {{ section.settings['padding-block-start'] }}px; --kpn-pad-end: {{ section.settings['padding-block-end'] }}px; --kpn-cols: {{ section.settings.columns }};"
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-pain{% if section.blocks.size == 0 %} kernel-pain--statement{% endif %}{% if has_groups %} kernel-pain--grouped{% endif %}"
+  style="--kpn-pad-start: {{ section.settings['padding-block-start'] }}px; --kpn-pad-end: {{ section.settings['padding-block-end'] }}px; --kpn-cols: {{ grid_cols }}; --kpn-rows: {{ item_rows }}; --kpn-span: {{ group_span }};"
 >
   <div class="kernel-pain__header">
     <div class="kernel-pain__title">
@@ -41,20 +66,30 @@
     {%- endif -%}
   </div>
 
-  {%- if points.size > 0 -%}
-    <ol class="kernel-pain__list" role="list">
-      {%- for block in points -%}
-        <li class="kernel-pain__item" {{ block.shopify_attributes }}>
-          {%- if section.settings.show_numbers -%}
-            <span class="kernel-pain__number k-label" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+  {%- if section.blocks.size > 0 -%}
+    {%- if has_groups -%}
+      <div class="kernel-pain__groups">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'group' -%}
+            {%- unless forloop.first -%}</ul></div>{%- endunless -%}
+            <div class="kernel-pain__group" {{ block.shopify_attributes }}>
+              <h3 class="kernel-pain__group-title">{{ block.settings.title | escape }}</h3>
+              <ul class="kernel-pain__list" role="list">
+          {%- else -%}
+            {% render 'kernel-pain-item', block: block, price_text: price_text %}
           {%- endif -%}
-          <h3 class="kernel-pain__item-title">{{ block.settings.title | escape }}</h3>
-          {%- if block.settings.text != blank -%}
-            <p class="kernel-pain__item-text">{{ block.settings.text | escape | replace: '[price]', price_text }}</p>
+          {%- if forloop.last -%}</ul></div>{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <ul class="kernel-pain__list kernel-pain__list--flat" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'point' -%}
+            {% render 'kernel-pain-item', block: block, price_text: price_text %}
           {%- endif -%}
-        </li>
-      {%- endfor -%}
-    </ol>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
   {%- endif -%}
 
   {%- if section.settings.link_label != blank and section.settings.link != blank -%}
@@ -78,7 +113,6 @@
   .kernel-pain__title {
     display: grid;
     gap: 16px;
-    max-width: 760px;
   }
 
   .kernel-pain--statement .kernel-pain__header {
@@ -109,7 +143,6 @@
   }
 
   .kernel-pain__text {
-    max-width: 520px;
     font-size: 1rem;
     line-height: 1.55;
     color: rgb(var(--color-foreground-rgb) / 0.8);
@@ -120,10 +153,24 @@
     font-size: 1.0625rem;
   }
 
+  .kernel-pain__groups {
+    display: grid;
+    gap: 40px;
+  }
+
+  .kernel-pain__group-title {
+    margin: 0;
+    padding-block-end: 14px;
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / 0.45);
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    color: var(--color-foreground-heading);
+  }
+
   .kernel-pain__list {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0 48px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -131,32 +178,50 @@
 
   .kernel-pain__item {
     display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 16px;
     align-content: start;
-    gap: 10px;
-    padding-block: 24px 28px;
-    border-block-start: 1px solid var(--color-border);
+    padding-block: 20px;
+    border-block-end: 1px solid var(--color-border);
   }
 
-  .kernel-pain__number {
-    color: rgb(var(--color-foreground-rgb) / 0.6);
+  .kernel-pain__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgb(var(--color-foreground-rgb) / 0.1);
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-pain__body {
+    display: grid;
+    gap: 6px;
+    align-content: start;
   }
 
   .kernel-pain__item-title {
     margin: 0;
+    padding-block-start: 2px;
     font-family: var(--font-heading--family);
     font-weight: 400;
-    font-size: 1.625rem;
-    line-height: 1.1;
+    font-size: 1.375rem;
+    line-height: 1.15;
     letter-spacing: 0;
     color: var(--color-foreground-heading);
   }
 
   .kernel-pain__item-text {
     margin: 0;
-    max-width: 560px;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.55;
     color: rgb(var(--color-foreground-rgb) / 0.8);
+  }
+
+  .kernel-pain__list--flat {
+    column-gap: 48px;
+    border-block-start: 1px solid var(--color-border);
   }
 
   .kernel-pain__cta {
@@ -168,20 +233,48 @@
   }
 
   @media screen and (min-width: 750px) {
-    .kernel-pain__list {
+    .kernel-pain__list--flat {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media screen and (min-width: 990px) {
+    /* The header uses the same columns as the points below, so the intro lines up with the last column. */
     .kernel-pain:not(.kernel-pain--statement) .kernel-pain__header {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+      grid-template-columns: repeat(var(--kpn-cols, 2), minmax(0, 1fr));
+      column-gap: 48px;
       align-items: end;
-      column-gap: 64px;
     }
 
-    .kernel-pain__list {
+    .kernel-pain:not(.kernel-pain--statement) .kernel-pain__title {
+      grid-column: 1 / -2;
+    }
+
+    .kernel-pain:not(.kernel-pain--statement) .kernel-pain__text {
+      grid-column: -2 / -1;
+    }
+
+    .kernel-pain__list--flat {
       grid-template-columns: repeat(var(--kpn-cols, 2), minmax(0, 1fr));
+    }
+
+    /* Grouped columns share row heights, so points line up across groups. */
+    .kernel-pain__groups {
+      grid-template-columns: repeat(var(--kpn-cols, 3), minmax(0, 1fr));
+      grid-template-rows: auto repeat(var(--kpn-rows, 4), auto);
+      column-gap: 48px;
+      row-gap: 0;
+    }
+
+    .kernel-pain__group {
+      display: grid;
+      grid-row: span var(--kpn-span, 5);
+      grid-template-rows: subgrid;
+    }
+
+    .kernel-pain__group .kernel-pain__list {
+      grid-row: span var(--kpn-rows, 4);
+      grid-template-rows: subgrid;
     }
   }
 {% endstylesheet %}
@@ -192,14 +285,13 @@
   "class": "kernel-pain-section",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Label", "default": "Why Daily Blend" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "What's in it, and what <em>isn't</em>." },
-    { "type": "richtext", "id": "text", "label": "Intro", "info": "With no points added, this section shows as a centred statement." },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "What makes Daily Blend <em>different</em>." },
+    { "type": "richtext", "id": "text", "label": "Intro", "info": "With no blocks added, this section shows as a centred statement." },
     { "type": "product", "id": "product", "label": "Product for [price]", "info": "Write [price] in a point to show this product's current price. On a product page the page's product is used if this is empty." },
-    { "type": "checkbox", "id": "show_numbers", "label": "Number the points", "default": true },
     {
       "type": "select",
       "id": "columns",
-      "label": "Columns on desktop",
+      "label": "Columns on desktop (without groups)",
       "options": [
         { "value": "2", "label": "2" },
         { "value": "3", "label": "3" },
@@ -216,10 +308,41 @@
   ],
   "blocks": [
     {
+      "type": "group",
+      "name": "Group",
+      "limit": 4,
+      "settings": [
+        { "type": "paragraph", "content": "Starts a new column. The points after it belong to this group. Put a group first if you use groups." },
+        { "type": "text", "id": "title", "label": "Heading", "default": "Group heading" }
+      ]
+    },
+    {
       "type": "point",
       "name": "Point",
-      "limit": 8,
+      "limit": 16,
       "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "list", "label": "List" },
+            { "value": "no", "label": "Crossed circle" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "bowl", "label": "Bowl" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "dumbbell", "label": "Dumbbell" },
+            { "value": "mountain", "label": "Mountain" },
+            { "value": "label", "label": "Label" },
+            { "value": "alert", "label": "Warning" },
+            { "value": "tag", "label": "Price tag" },
+            { "value": "return", "label": "Return" },
+            { "value": "bag", "label": "Bag" },
+            { "value": "check", "label": "Tick" }
+          ],
+          "default": "check"
+        },
         { "type": "text", "id": "title", "label": "Heading", "default": "Point heading" },
         { "type": "textarea", "id": "text", "label": "Text", "info": "One or two plain sentences: the common problem, then what Daily Blend does. [price] shows the product's price.", "default": "State the common problem, then what Daily Blend does about it." }
       ]

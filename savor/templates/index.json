@@ -3,23 +3,64 @@
     "kernel_hero": {
       "type": "kernel-hero-split",
       "settings": {
-        "eyebrow": "Daily Blend Granola · Coming soon",
+        "eyebrow": "Daily Blend Granola · 350g",
         "heading": "Eight whole ingredients. Big breakfast <em>crunch</em>.",
         "text": "<p>Daily Blend Granola (350g). Made with eight whole ingredients, sweetened with date syrup and made without protein isolates.</p>",
         "button_label": "Join the waitlist",
         "button_link": "/products/daily-blend-granola",
-        "image": "shopify://shop_images/kernel-hero-green-peak.jpg",
-        "mobile_image": "shopify://shop_images/kernel-hero-green-peak-wide.jpg",
+        "image": "shopify://shop_images/kernel-x-granola-yoghurt.jpg",
         "image_position": "right",
         "color_scheme": "scheme-2",
-        "padding-block-start": 24,
+        "padding-block-start": 32,
         "padding-block-end": 56,
         "show_waitlist": true,
         "product": "daily-blend-granola",
         "coming_soon_button": "Email me at launch",
         "trust_line": "Unsubscribe anytime.",
-        "product_link_label": "View Daily Blend Granola"
-      }
+        "product_link_label": "View Daily Blend Granola",
+        "badge": "Coming soon",
+        "show_product_card": true,
+        "card_link_label": "View product",
+        "card_color_scheme": "scheme-5",
+        "pattern": "shopify://shop_images/Black_Pattern.png",
+        "pattern_opacity": 6
+      },
+      "blocks": {
+        "fact_0": {
+          "type": "fact",
+          "settings": {
+            "icon": "list",
+            "text": "8 whole ingredients"
+          }
+        },
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "no",
+            "text": "No protein isolates"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "drop",
+            "text": "Sweetened only with date syrup"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "bag",
+            "text": "350g bag, [price]"
+          }
+        }
+      },
+      "block_order": [
+        "fact_0",
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ]
     },
     "kernel_ticker": {
       "type": "marquee",
@@ -291,7 +332,7 @@
             "image": "shopify://shop_images/kernel-x-pullup.jpg",
             "label": "Gym",
             "link": "/products/daily-blend-granola",
-            "caption": "Training days often run on shakes and bars. This is a breakfast made from whole foods."
+            "caption": "Before or after a morning session."
           }
         },
         "tile_1": {
@@ -300,16 +341,16 @@
             "image": "shopify://shop_images/kernel-x-sled-push.jpg",
             "label": "Hyrox",
             "link": "/products/daily-blend-granola",
-            "caption": "A bowl before an early session, or after it with yoghurt."
+            "caption": "With yoghurt after training."
           }
         },
         "tile_2": {
           "type": "tile",
           "settings": {
-            "image": "shopify://shop_images/kernel-x-granola-yoghurt.jpg",
+            "image": "shopify://shop_images/kernel-bowl-and-tea.jpg",
             "label": "Desk",
             "link": "/products/daily-blend-granola",
-            "caption": "Breakfast is easy to skip on a busy morning. This needs no preparation."
+            "caption": "Over yoghurt or milk at your desk."
           }
         },
         "tile_3": {
@@ -318,7 +359,7 @@
             "image": "shopify://shop_images/kernel-x-alpinists.jpg",
             "label": "Mountain",
             "link": "/products/daily-blend-granola",
-            "caption": "On long days out, snacks usually mean bars. This can be eaten by the handful from the bag."
+            "caption": "By the handful on a long day out."
           }
         }
       },
@@ -723,47 +764,144 @@
     "kernel_pain": {
       "type": "kernel-pain-points",
       "blocks": {
-        "point_0": {
+        "group_0": {
+          "type": "group",
+          "settings": {
+            "title": "What's in it"
+          }
+        },
+        "point_0_0": {
           "type": "point",
           "settings": {
+            "icon": "list",
             "title": "Eight ingredients",
-            "text": "The four protein granolas we compared on Ocado list between 15 and 23 ingredients. Daily Blend has eight: jumbo rolled oats, almonds, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup and coconut oil."
+            "text": "The four protein granolas we compared list 15 to 23 ingredients. Daily Blend has eight."
           }
         },
-        "point_1": {
+        "point_0_1": {
           "type": "point",
           "settings": {
+            "icon": "no",
             "title": "No protein isolates",
-            "text": "Many protein granolas add protein extracted from soy or milk, along with gums and flavourings. Daily Blend contains none of these. Its protein comes from the oats, almonds and seeds."
+            "text": "Many protein granolas add protein extracted from soya, peas or wheat. The protein in Daily Blend comes from its oats, almonds and seeds."
           }
         },
-        "point_2": {
+        "point_0_2": {
           "type": "point",
           "settings": {
+            "icon": "drop",
             "title": "Date syrup is the only sweetener",
-            "text": "Some protein cereals are sweetened with sucralose, maltitol or glucose syrup. Daily Blend is sweetened with date syrup and nothing else."
+            "text": "Some protein cereals use sucralose, maltitol or glucose syrup. Daily Blend is sweetened with date syrup and nothing else."
           }
         },
-        "point_3": {
+        "point_0_3": {
           "type": "point",
           "settings": {
-            "title": "Ingredients you could cook with",
-            "text": "Many people are trying to eat less heavily processed food. Every ingredient in Daily Blend is one you could buy in a shop and use in your own kitchen."
+            "icon": "leaf",
+            "title": "No gums, flavourings or emulsifiers",
+            "text": "Many people are trying to eat less heavily processed food. Every ingredient in Daily Blend is one you could buy and cook with at home."
+          }
+        },
+        "group_1": {
+          "type": "group",
+          "settings": {
+            "title": "How it fits your day"
+          }
+        },
+        "point_1_0": {
+          "type": "point",
+          "settings": {
+            "icon": "bowl",
+            "title": "Proper granola texture",
+            "text": "Food made with fewer ingredients can taste plain or dry. Daily Blend is baked with coconut oil and date syrup into crunchy clusters."
+          }
+        },
+        "point_1_1": {
+          "type": "point",
+          "settings": {
+            "icon": "clock",
+            "title": "No preparation",
+            "text": "Breakfast is easy to skip on a busy morning. Pour Daily Blend over yoghurt or milk and it is ready to eat."
+          }
+        },
+        "point_1_2": {
+          "type": "point",
+          "settings": {
+            "icon": "dumbbell",
+            "title": "Made for training days",
+            "text": "Training days often run on shakes and bars. Daily Blend is a breakfast made from whole foods, before or after a session."
+          }
+        },
+        "point_1_3": {
+          "type": "point",
+          "settings": {
+            "icon": "mountain",
+            "title": "Easy to take with you",
+            "text": "Snacks for long days out are usually bars. Daily Blend can be eaten by the handful, at your desk or on the hill."
+          }
+        },
+        "group_2": {
+          "type": "group",
+          "settings": {
+            "title": "Before you buy"
+          }
+        },
+        "point_2_0": {
+          "type": "point",
+          "settings": {
+            "icon": "label",
+            "title": "The full label is published",
+            "text": "Front-of-pack claims rarely give the whole picture. The full ingredient list is published here, and the nutrition panel will follow once lab analysis is complete."
+          }
+        },
+        "point_2_1": {
+          "type": "point",
+          "settings": {
+            "icon": "alert",
+            "title": "Allergens stated clearly",
+            "text": "Allergen information can be hard to find online. Daily Blend contains oats and almonds (tree nuts). Facility information will be confirmed on the pack at launch."
+          }
+        },
+        "point_2_2": {
+          "type": "point",
+          "settings": {
+            "icon": "tag",
+            "title": "Price",
+            "text": "Granola made with better ingredients is often priced as a treat. A 350g bag costs [price], with 10% off two bags and 15% off three."
+          }
+        },
+        "point_2_3": {
+          "type": "point",
+          "settings": {
+            "icon": "return",
+            "title": "Returns",
+            "text": "Unopened bags can be returned within 14 days of delivery. If an order arrives damaged or wrong, we replace it or refund you in full, including delivery."
           }
         }
       },
       "block_order": [
-        "point_0",
-        "point_1",
-        "point_2",
-        "point_3"
+        "group_0",
+        "point_0_0",
+        "point_0_1",
+        "point_0_2",
+        "point_0_3",
+        "group_1",
+        "point_1_0",
+        "point_1_1",
+        "point_1_2",
+        "point_1_3",
+        "group_2",
+        "point_2_0",
+        "point_2_1",
+        "point_2_2",
+        "point_2_3"
       ],
       "settings": {
         "eyebrow": "Why Daily Blend",
-        "heading": "What's in it, and what <em>isn't</em>.",
-        "text": "<p>Daily Blend is a granola made from eight whole ingredients. These are the main ways it differs from the protein granolas and cereals we compared it with.</p>",
-        "show_numbers": true,
-        "columns": "2",
+        "heading": "What makes Daily Blend <em>different</em>.",
+        "text": "<p>How Daily Blend compares with the protein granolas we looked at, how it fits into a working week, and what to know before you buy.</p>",
+        "product": "daily-blend-granola",
+        "columns": "3",
         "color_scheme": "scheme-3",
         "padding-block-start": 96,
         "padding-block-end": 96
@@ -777,7 +915,6 @@
         "eyebrow": "Our mission",
         "heading": "Everyday foods, made with whole <em>ingredients</em>.",
         "text": "<p>Many of the foods people eat every day are now made with cheaper, more processed ingredients than they used to be. Kernel makes those foods again using high-quality whole-food ingredients. We are starting with granola.</p>",
-        "show_numbers": false,
         "columns": "2",
         "color_scheme": "scheme-1",
         "padding-block-start": 112,
