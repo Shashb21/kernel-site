@@ -14,13 +14,15 @@ Influences, mixed deliberately: AG1, IM8, Puresport and Neutonic for saturated b
 
 All colors live in the theme's color schemes (`config/settings_data.json`). Components use the scheme tokens (`--color-foreground`, `--color-primary`, button tokens), never raw hex.
 
+**Palette (17 December 2026): black, white, grey and green only.** Sand and off-white are retired.
+
 | Name | Value | Role |
 | --- | --- | --- |
-| Ink | `#1F1F1D` | Primary text, dark grounds, primary buttons on light |
-| Green | `#16683A` | Brand accent, links, highlight grounds (was olive `#3E4A34`; brightened for more pop) |
-| Sand | `#E2DCD3` | Warm ground, accent on dark grounds |
-| Mist | `#F5F5F3` | Default page ground, text on dark |
-| White | `#FFFFFF` | Cards, popovers |
+| Black | `#000000` | Dark grounds (scheme-1) |
+| Ink | `#1F1F1D` | Text on light grounds, charcoal ground (scheme-4), primary buttons on light |
+| Green | `#16683A` | Brand accent, links, highlight grounds (scheme-3), accent word on light grounds |
+| Grey | `#E6E6E6` | Grey ground (scheme-2), buttons and accent word on black and green grounds |
+| White | `#FFFFFF` | Page ground (scheme-5 and scheme-8), text on dark grounds, cards |
 
 | Scheme | Ground | Use |
 | --- | --- | --- |
