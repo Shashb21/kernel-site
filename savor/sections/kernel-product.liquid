@@ -36,8 +36,8 @@
 {%- if template.name == 'product' and product != blank -%}
   {%- if product.tags contains 'coming-soon' -%}
     {%- comment -%}
-      Not on sale yet: the offer shows the real price and Shopify's actual
-      availability (out of stock until launch), matching what the page shows.
+      Not on sale yet: describe the product without an offer, so search engines
+      don't show a price or stock status before launch. The page itself still shows the price.
     {%- endcomment -%}
     {%- liquid
       assign ld_description = product.description | strip_html | strip_newlines | strip | truncate: 500
@@ -58,14 +58,7 @@
           "sku": {{ variant.sku | json }},
         {%- endif -%}
         "category": {{ product.type | default: 'Granola' | json }},
-        "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
-        "offers": {
-          "@type": "Offer",
-          "url": {{ ld_url | json }},
-          "price": {{ variant.price | divided_by: 100.0 | json }},
-          "priceCurrency": {{ cart.currency.iso_code | json }},
-          "availability": {% if variant.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %}
-        }
+        "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} }
       }
     </script>
   {%- else -%}
