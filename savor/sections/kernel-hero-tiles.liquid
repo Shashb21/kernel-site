@@ -1,0 +1,330 @@
+{% comment %}
+  Section contract.
+  Hero laid out headline-first: badge and label, headline, one short line on the left;
+  the launch waitlist form (or a button) on the right; then a row of image tiles, each
+  with a label and an arrow link. Tiles without an image show a grey placeholder that
+  describes the photo needed. Uses the same waitlist list as the product page.
+  @example
+  <!-- templates/index.json: { "type": "kernel-hero-tiles", "settings": { "heading": "Eight whole ingredients." } } -->
+{% endcomment %}
+
+{%- assign waitlist_product = section.settings.product -%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-ht"
+  style="--kht-pad-start: {{ section.settings['padding-block-start'] }}px; --kht-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-ht__top">
+    <div class="kernel-ht__copy">
+      {%- if section.settings.badge != blank or section.settings.eyebrow != blank -%}
+        <p class="kernel-ht__eyebrow">
+          {%- if section.settings.badge != blank -%}
+            <span class="kernel-ht__badge">{{ section.settings.badge | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="k-label">{{ section.settings.eyebrow | escape }}</span>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1 class="kernel-ht__heading">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="kernel-ht__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="kernel-ht__action" id="{{ section.settings.anchor | default: 'hero-signup' | handleize }}">
+      {%- if section.settings.show_waitlist and waitlist_product != blank -%}
+        {% render 'kernel-waitlist-form', block: section, product: waitlist_product %}
+        {%- if section.settings.trust_line != blank -%}
+          <p class="kernel-ht__trust">{{ section.settings.trust_line | escape }}</p>
+        {%- endif -%}
+      {%- elsif section.settings.button_label != blank -%}
+        <a class="button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+      {%- if section.settings.product_link_label != blank and waitlist_product != blank -%}
+        <a class="kernel-ht__link" href="{{ waitlist_product.url }}">{{ section.settings.product_link_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <ul class="kernel-ht__tiles" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign tile_link = block.settings.link
+          if tile_link == blank and waitlist_product != blank
+            assign tile_link = waitlist_product.url
+          endif
+          if tile_link == blank
+            assign tile_link = routes.all_products_collection_url
+          endif
+        -%}
+        <li class="kernel-ht__tile" {{ block.shopify_attributes }}>
+          <a class="kernel-ht__tile-link" href="{{ tile_link }}">
+            <span class="kernel-ht__media">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'eager', sizes: '(min-width: 990px) 25vw, 50vw', widths: '360, 540, 720, 900', alt: block.settings.image.alt | default: block.settings.label }}
+              {%- else -%}
+                {% render 'kernel-placeholder', text: block.settings.placeholder %}
+              {%- endif -%}
+            </span>
+            {%- if block.settings.label != blank -%}
+              <span class="kernel-ht__label">{{ block.settings.label | escape }}</span>
+            {%- endif -%}
+            <span class="kernel-ht__arrow" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kernel-ht {
+    padding-block: var(--kht-pad-start, 48px) var(--kht-pad-end, 48px);
+  }
+
+  .kernel-ht__top {
+    display: grid;
+    gap: 24px;
+    margin-block-end: 32px;
+  }
+
+  .kernel-ht__copy {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+
+  .kernel-ht__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .kernel-ht__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-background);
+    font-size: var(--k-label-size, 0.75rem);
+    font-weight: 500;
+    letter-spacing: var(--k-label-tracking, 0.1em);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .kernel-ht__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+    text-wrap: balance;
+  }
+
+  .kernel-ht__text {
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-ht__text p {
+    margin: 0;
+  }
+
+  .kernel-ht__action {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    scroll-margin-top: 120px;
+  }
+
+  .kernel-ht__action .kernel-waitlist {
+    padding-block: 0;
+    border-block-start: 0;
+  }
+
+  .kernel-ht__trust {
+    margin: 0;
+    font-size: 0.875rem;
+    opacity: 0.85;
+  }
+
+  .kernel-ht__link {
+    justify-self: start;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .kernel-ht__tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-ht__tile-link {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .kernel-ht__media,
+  .kernel-ht__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .kernel-ht__media img {
+    object-fit: cover;
+    transition: transform 0.6s var(--k-ease, ease);
+  }
+
+  .kernel-ht__media .kernel-ph {
+    padding: 56px 12px;
+  }
+
+  .kernel-ht__media .kernel-ph__text {
+    font-size: 0.8125rem;
+  }
+
+  .kernel-ht__label {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #000000;
+    color: #f5f5f3;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .kernel-ht__arrow {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-start: 12px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f5f5f3;
+    color: #000000;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+    transition: transform 0.3s var(--k-ease, ease);
+  }
+
+  @media (hover: hover) {
+    .kernel-ht__tile-link:hover .kernel-ht__arrow {
+      transform: translateX(4px);
+    }
+
+    .kernel-ht__tile-link:hover img {
+      transform: scale(1.04);
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .kernel-ht__tile-link {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-ht__top {
+      grid-template-columns: minmax(0, 1fr) minmax(340px, 460px);
+      align-items: end;
+      column-gap: 64px;
+      margin-block-end: 40px;
+    }
+
+    .kernel-ht__tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .kernel-ht__action .kernel-waitlist__input,
+    .kernel-ht__action .kernel-waitlist__button {
+      flex: 1 1 100%;
+      width: 100%;
+      min-height: 52px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel hero with tiles",
+  "class": "kernel-ht-section",
+  "settings": [
+    { "type": "text", "id": "badge", "label": "Badge", "default": "Coming soon" },
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Daily Blend Granola · 350g" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Eight whole ingredients. Big breakfast <em>crunch</em>." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "header", "content": "Signup" },
+    { "type": "product", "id": "product", "label": "Product", "info": "Used for the waitlist and the product link. Tiles link here unless they have their own link." },
+    { "type": "checkbox", "id": "show_waitlist", "label": "Show the waitlist form", "default": true, "info": "Uses the same signup list as the product page." },
+    { "type": "text", "id": "coming_soon_button", "label": "Form button label", "default": "Email me at launch" },
+    { "type": "text", "id": "trust_line", "label": "Line under the form", "default": "Unsubscribe anytime." },
+    { "type": "text", "id": "button_label", "label": "Button label (when the form is off)", "default": "View Daily Blend" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "product_link_label", "label": "Product link label", "default": "View Daily Blend Granola" },
+    { "type": "text", "id": "anchor", "label": "Anchor for links to the signup", "default": "hero-signup" },
+    { "type": "header", "content": "Layout" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-8" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "textarea", "id": "placeholder", "label": "Placeholder description", "info": "Shown in a grey box until an image is chosen.", "default": "Photo of Daily Blend in use" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Breakfast" },
+        { "type": "url", "id": "link", "label": "Link", "info": "Defaults to the product page." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Kernel hero with tiles",
+      "blocks": [
+        { "type": "tile", "settings": { "label": "Before training" } },
+        { "type": "tile", "settings": { "label": "After the gym" } },
+        { "type": "tile", "settings": { "label": "At your desk" } },
+        { "type": "tile", "settings": { "label": "On the hill" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

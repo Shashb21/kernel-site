@@ -1,0 +1,193 @@
+{% comment %}
+  Section contract.
+  A row of tall cards, each with a background image (or a grey placeholder describing
+  the image needed), a title and line at the top and a pill button at the bottom.
+  @example
+  <!-- templates/index.json: { "type": "kernel-promo-cards" } -->
+{% endcomment %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-pc"
+  style="--kpc-pad-start: {{ section.settings['padding-block-start'] }}px; --kpc-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  {%- if section.settings.heading != blank -%}
+    <h2 class="kernel-pc__heading">{{ section.settings.heading }}</h2>
+  {%- endif -%}
+  {%- if section.blocks.size > 0 -%}
+    <ul class="kernel-pc__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign has_image = false -%}
+        {%- if block.settings.image != blank -%}{%- assign has_image = true -%}{%- endif -%}
+        <li class="kernel-pc__card{% unless has_image %} kernel-pc__card--placeholder{% endunless %}" {{ block.shopify_attributes }}>
+          <div class="kernel-pc__media">
+            {%- if has_image -%}
+              {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw', widths: '400, 600, 800, 1000', alt: '' }}
+            {%- else -%}
+              {% render 'kernel-placeholder', text: block.settings.placeholder %}
+            {%- endif -%}
+          </div>
+          <div class="kernel-pc__copy">
+            {%- if block.settings.title != blank -%}
+              <h3 class="kernel-pc__title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="kernel-pc__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.button_label != blank -%}
+            <a class="kernel-pc__button" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.button_label | escape }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kernel-pc {
+    padding-block: var(--kpc-pad-start, 64px) var(--kpc-pad-end, 64px);
+  }
+
+  .kernel-pc__heading {
+    margin: 0 0 28px;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-pc__grid {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-pc__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 440px;
+    padding: 20px;
+    overflow: hidden;
+    border-radius: 8px;
+    color: #f5f5f3;
+    isolation: isolate;
+  }
+
+  .kernel-pc__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .kernel-pc__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kernel-pc__card:not(.kernel-pc__card--placeholder) .kernel-pc__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 45%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / 0.35));
+  }
+
+  .kernel-pc__card--placeholder {
+    color: #1f1f1d;
+  }
+
+  .kernel-pc__card--placeholder .kernel-ph {
+    padding-block: 120px 96px;
+  }
+
+  .kernel-pc__copy {
+    display: grid;
+    gap: 8px;
+  }
+
+  .kernel-pc__title {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: 1.875rem;
+    line-height: 1.08;
+    color: inherit;
+  }
+
+  .kernel-pc__text {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .kernel-pc__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding-inline: 24px;
+    border-radius: 999px;
+    background: #f5f5f3;
+    color: #000000;
+    font-size: var(--k-label-size, 0.75rem);
+    font-weight: 500;
+    letter-spacing: var(--k-label-tracking, 0.1em);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .kernel-pc__card--placeholder .kernel-pc__button {
+    background: #000000;
+    color: #f5f5f3;
+  }
+
+  .kernel-pc__button:hover {
+    background: #16683a;
+    color: #f5f5f3;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-pc__grid {
+      grid-template-columns: repeat(var(--kpc-cols, 3), minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel promo cards",
+  "class": "kernel-pc-section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-8" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "textarea", "id": "placeholder", "label": "Placeholder description", "info": "Shown in a grey box until an image is chosen.", "default": "Photo of Daily Blend" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Card title" },
+        { "type": "text", "id": "text", "label": "Line", "default": "One plain line." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "View Daily Blend" },
+        { "type": "url", "id": "link", "label": "Button link" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    { "name": "Kernel promo cards", "blocks": [ { "type": "card" }, { "type": "card" }, { "type": "card" } ] }
+  ]
+}
+{% endschema %}

@@ -9,7 +9,7 @@
         "show_view_link": false,
         "coming_soon_heading": "",
         "coming_soon_button": "Email me at launch",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-8",
         "padding-block-start": 32,
         "padding-block-end": 80,
         "trust_line": "Unsubscribe at any time.",
@@ -253,6 +253,331 @@
         "ticker_div_3"
       ]
     },
+    "kernel_stats": {
+      "type": "kernel-stats-band",
+      "settings": {
+        "heading": "Daily Blend in <em>numbers</em>.",
+        "button_label": "See ingredients",
+        "button_link": "#ingredients",
+        "placeholder": "Daily Blend 350g bag standing upright on a dark surface, studio shot",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "stat_0": {
+          "type": "stat",
+          "settings": {
+            "value": "8",
+            "label": "Whole ingredients"
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "4",
+            "label": "Seeds: hemp, pumpkin, sunflower and chia"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "1",
+            "label": "Sweetener: date syrup"
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "0",
+            "label": "Protein isolates"
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "0",
+            "label": "Gums, flavourings or emulsifiers"
+          }
+        },
+        "stat_5": {
+          "type": "stat",
+          "settings": {
+            "value": "350g",
+            "label": "Bag"
+          }
+        }
+      },
+      "block_order": [
+        "stat_0",
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4",
+        "stat_5"
+      ]
+    },
+    "kernel_arches": {
+      "type": "kernel-arches",
+      "settings": {
+        "heading": "Made with eight whole <em>ingredients</em>.",
+        "text": "<p>Daily Blend contains these eight ingredients and nothing else. It contains almonds (tree nuts) and oats.</p>",
+        "anchor": "ingredients",
+        "color_scheme": "scheme-8",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "ing_0": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Jumbo rolled oats",
+            "text": "Whole grain",
+            "placeholder": "Jumbo rolled oats, studio shot on a plain background"
+          }
+        },
+        "ing_1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Almonds",
+            "text": "Tree nut",
+            "placeholder": "Almonds, studio shot on a plain background"
+          }
+        },
+        "ing_2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Hemp seeds",
+            "text": "Seed, 1 of 4",
+            "placeholder": "Hemp seeds, studio shot on a plain background"
+          }
+        },
+        "ing_3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Pumpkin seeds",
+            "text": "Seed, 2 of 4",
+            "placeholder": "Pumpkin seeds, studio shot on a plain background"
+          }
+        },
+        "ing_4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Sunflower seeds",
+            "text": "Seed, 3 of 4",
+            "placeholder": "Sunflower seeds, studio shot on a plain background"
+          }
+        },
+        "ing_5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Chia seeds",
+            "text": "Seed, 4 of 4",
+            "placeholder": "Chia seeds, studio shot on a plain background"
+          }
+        },
+        "ing_6": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Date syrup",
+            "text": "The only sweetener",
+            "placeholder": "Date syrup, studio shot on a plain background"
+          }
+        },
+        "ing_7": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Coconut oil",
+            "text": "Oil for baking",
+            "placeholder": "Coconut oil, studio shot on a plain background"
+          }
+        }
+      },
+      "block_order": [
+        "ing_0",
+        "ing_1",
+        "ing_2",
+        "ing_3",
+        "ing_4",
+        "ing_5",
+        "ing_6",
+        "ing_7"
+      ]
+    },
+    "kernel_benefits": {
+      "type": "kernel-benefits",
+      "settings": {
+        "heading": "Daily Blend at a <em>glance</em>.",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "benefit_0": {
+          "type": "benefit",
+          "settings": {
+            "icon": "list",
+            "title": "8 ingredients",
+            "text": "Every one a whole food."
+          }
+        },
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "no",
+            "title": "No isolates",
+            "text": "Protein from oats, almonds and seeds."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Date-sweetened",
+            "text": "Date syrup is the only sweetener."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bowl",
+            "title": "Proper crunch",
+            "text": "Oats, nuts and seeds baked into clusters."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "No prep",
+            "text": "Pour over yoghurt or milk and eat."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bag",
+            "title": "Easy to carry",
+            "text": "Eat it from the bag at your desk, gym or on the hill."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_0",
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5"
+      ]
+    },
+    "kernel_howto": {
+      "type": "kernel-split-icons",
+      "settings": {
+        "eyebrow": "How to eat it",
+        "heading": "Ready straight from the <em>bag</em>.",
+        "text": "<p>Daily Blend needs no cooking or preparation.</p>",
+        "placeholder": "Bowl of Daily Blend over Greek yoghurt, shot from above on a plain surface",
+        "image_position": "left",
+        "color_scheme": "scheme-8",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "item_0": {
+          "type": "item",
+          "settings": {
+            "icon": "bowl",
+            "title": "With yoghurt",
+            "text": "Spoon over Greek yoghurt for breakfast."
+          }
+        },
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "title": "With milk",
+            "text": "Pour over cold milk, like any cereal."
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "dumbbell",
+            "title": "Around training",
+            "text": "Eat a bowl before or after a session."
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "mountain",
+            "title": "From the bag",
+            "text": "Eat a handful at your desk or outdoors."
+          }
+        }
+      },
+      "block_order": [
+        "item_0",
+        "item_1",
+        "item_2",
+        "item_3"
+      ]
+    },
+    "kernel_compare": {
+      "type": "kernel-compare-table",
+      "settings": {
+        "eyebrow": "Ingredient comparison",
+        "heading": "How Daily Blend <em>compares</em>.",
+        "ours_label": "Daily Blend",
+        "theirs_label": "Typical protein granola",
+        "footnote": "Based on the ingredient lists of four widely sold UK protein granolas (Ocado, December 2026).",
+        "color_scheme": "scheme-2",
+        "highlight_scheme": "scheme-3",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "row_0": {
+          "type": "row",
+          "settings": {
+            "label": "Ingredients",
+            "ours": "8",
+            "theirs": "15 to 23"
+          }
+        },
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Added protein",
+            "ours": "None. Protein comes from oats, almonds and seeds.",
+            "theirs": "Soya protein isolate, pea protein or wheat protein"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Sweetener",
+            "ours": "Date syrup only",
+            "theirs": "Some use sucralose, maltitol or glucose syrup"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Gums, flavourings, emulsifiers",
+            "ours": "None",
+            "theirs": "Found on some of the labels we compared"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2",
+        "row_3"
+      ]
+    },
     "kernel_reviews": {
       "type": "kernel-reviews",
       "settings": {
@@ -280,14 +605,6 @@
             "verified": true
           }
         },
-        "photo_1": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/kernel-x-peak-runner.jpg",
-            "handle": "",
-            "caption": ""
-          }
-        },
         "review_2": {
           "type": "review",
           "settings": {
@@ -298,14 +615,6 @@
             "verified": true
           }
         },
-        "photo_2": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/kernel-x-trail-runner.jpg",
-            "handle": "",
-            "caption": ""
-          }
-        },
         "review_3": {
           "type": "review",
           "settings": {
@@ -314,14 +623,6 @@
             "body": "<p>I keep an eye on what I eat around sessions and this slots in easily. Goes over Greek yoghurt after the gym and keeps me going until lunch.</p>",
             "author": "Toby",
             "verified": true
-          }
-        },
-        "photo_3": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/kernel-x-summit-climb.jpg",
-            "handle": "",
-            "caption": ""
           }
         },
         "review_4": {
@@ -337,281 +638,9 @@
       },
       "block_order": [
         "review_1",
-        "photo_1",
         "review_2",
-        "photo_2",
         "review_3",
-        "photo_3",
         "review_4"
-      ]
-    },
-    "kernel_numbers": {
-      "type": "section",
-      "settings": {
-        "content_direction": "column",
-        "gap": 40,
-        "section_width": "page-width",
-        "color_scheme": "scheme-2",
-        "padding-block-start": 88,
-        "padding-block-end": 88
-      },
-      "blocks": {
-        "text_131": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>Daily Blend in <em>numbers</em>.</h2>",
-            "type_preset": "h2",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "left"
-          }
-        },
-        "group_141": {
-          "type": "group",
-          "settings": {
-            "content_direction": "row",
-            "gap": 40,
-            "width": "fill",
-            "height": "fit",
-            "inherit_color_scheme": true,
-            "background_media": "none",
-            "border": "none",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-start"
-          },
-          "blocks": {
-            "group_134": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 4,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center"
-              },
-              "blocks": {
-                "text_132": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>8</p>",
-                    "type_preset": "custom",
-                    "font": "var(--font-heading--family)",
-                    "font_size": "7.5rem",
-                    "line_height": "tight",
-                    "letter_spacing": "tight",
-                    "case": "none",
-                    "color": "var(--color-primary)",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "left"
-                  }
-                },
-                "text_133": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>whole ingredients</p>",
-                    "type_preset": "paragraph",
-                    "width": "100%",
-                    "max_width": "narrow",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_132",
-                "text_133"
-              ]
-            },
-            "group_137": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 4,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center"
-              },
-              "blocks": {
-                "text_135": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>0</p>",
-                    "type_preset": "custom",
-                    "font": "var(--font-heading--family)",
-                    "font_size": "7.5rem",
-                    "line_height": "tight",
-                    "letter_spacing": "tight",
-                    "case": "none",
-                    "color": "var(--color-primary)",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "left"
-                  }
-                },
-                "text_136": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>isolates, gums or flavourings</p>",
-                    "type_preset": "paragraph",
-                    "width": "100%",
-                    "max_width": "narrow",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_135",
-                "text_136"
-              ]
-            },
-            "group_140": {
-              "type": "group",
-              "settings": {
-                "content_direction": "column",
-                "gap": 4,
-                "width": "fill",
-                "height": "fit",
-                "inherit_color_scheme": true,
-                "background_media": "none",
-                "border": "none",
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center"
-              },
-              "blocks": {
-                "text_138": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>1</p>",
-                    "type_preset": "custom",
-                    "font": "var(--font-heading--family)",
-                    "font_size": "7.5rem",
-                    "line_height": "tight",
-                    "letter_spacing": "tight",
-                    "case": "none",
-                    "color": "var(--color-primary)",
-                    "width": "100%",
-                    "max_width": "none",
-                    "alignment": "left"
-                  }
-                },
-                "text_139": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>sweetener: date syrup</p>",
-                    "type_preset": "paragraph",
-                    "width": "100%",
-                    "max_width": "narrow",
-                    "alignment": "left"
-                  }
-                }
-              },
-              "block_order": [
-                "text_138",
-                "text_139"
-              ]
-            }
-          },
-          "block_order": [
-            "group_134",
-            "group_137",
-            "group_140"
-          ]
-        }
-      },
-      "block_order": [
-        "text_131",
-        "group_141"
-      ]
-    },
-    "kernel_ingredients": {
-      "type": "kernel-ingredients",
-      "settings": {
-        "eyebrow": "Ingredients",
-        "heading": "The full ingredient <em>list</em>.",
-        "text": "<p>Daily Blend contains these eight ingredients and nothing else.</p>",
-        "image": "shopify://shop_images/kernel-x-seeds-board.jpg",
-        "color_scheme": "scheme-1",
-        "padding-block-start": 88,
-        "padding-block-end": 88
-      },
-      "blocks": {
-        "ing_0": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Jumbo rolled oats",
-            "note": "Whole grain"
-          }
-        },
-        "ing_1": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Almonds",
-            "note": "Tree nut"
-          }
-        },
-        "ing_2": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Hemp seeds",
-            "note": "Seed, 1 of 4"
-          }
-        },
-        "ing_3": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Pumpkin seeds",
-            "note": "Seed, 2 of 4"
-          }
-        },
-        "ing_4": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Sunflower seeds",
-            "note": "Seed, 3 of 4"
-          }
-        },
-        "ing_5": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Chia seeds",
-            "note": "Seed, 4 of 4"
-          }
-        },
-        "ing_6": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Date syrup",
-            "note": "The only sweetener"
-          }
-        },
-        "ing_7": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Coconut oil",
-            "note": "Oil for baking"
-          }
-        }
-      },
-      "block_order": [
-        "ing_0",
-        "ing_1",
-        "ing_2",
-        "ing_3",
-        "ing_4",
-        "ing_5",
-        "ing_6",
-        "ing_7"
       ]
     },
     "kernel_faq": {
@@ -619,7 +648,7 @@
       "settings": {
         "heading": "Questions, <em>answered</em>.",
         "text": "<p>If your question isn't answered here, email hello@kernelfood.co.</p>",
-        "color_scheme": "scheme-4",
+        "color_scheme": "scheme-8",
         "padding-block-start": 88,
         "padding-block-end": 88
       },
@@ -700,200 +729,32 @@
         "q_k2"
       ]
     },
-    "kernel_banner": {
-      "type": "section",
+    "kernel_signup": {
+      "type": "kernel-signup-band",
       "settings": {
-        "content_direction": "column",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 20,
-        "section_width": "full-width",
-        "section_height": "medium",
-        "color_scheme": "scheme-6",
-        "background_media": "image",
-        "background_image": "shopify://shop_images/kernel-x-ridge-bw.jpg",
-        "background_image_position": "cover",
-        "toggle_overlay": true,
-        "overlay_color": "#00000073",
-        "overlay_style": "solid",
-        "padding-block-start": 88,
-        "padding-block-end": 88
-      },
-      "blocks": {
-        "text_142": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>Eat it at home, at work or <em>outdoors</em>.</h2>",
-            "type_preset": "h2",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center"
-          }
-        },
-        "text_143": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Have it with yoghurt or milk before an early session, at your desk, or by the handful on a long day out.</p>",
-            "type_preset": "paragraph",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "center"
-          }
-        },
-        "button_144": {
-          "type": "button",
-          "settings": {
-            "label": "Join the waitlist",
-            "link": "/products/daily-blend-granola",
-            "style_class": "button-secondary",
-            "width": "fit-content"
-          }
-        }
-      },
-      "block_order": [
-        "text_142",
-        "text_143",
-        "button_144"
-      ]
-    },
-    "kernel_labels": {
-      "type": "kernel-label-compare",
-      "settings": {
-        "eyebrow": "Ingredient comparison",
-        "heading": "How the ingredient lists <em>compare</em>.",
-        "text": "<p>The four protein granolas we compared list between 15 and 23 ingredients, including added proteins such as soya protein isolate, pea protein and wheat protein. Daily Blend has eight ingredients and no added protein.</p>",
-        "color_scheme": "scheme-2",
-        "padding-block-start": 96,
-        "padding-block-end": 96,
-        "left_out_heading": "Found on their labels, not on ours"
-      }
-    },
-    "kernel_pain": {
-      "type": "kernel-pain-points",
-      "blocks": {
-        "group_0": {
-          "type": "group",
-          "settings": {
-            "title": "What's in it"
-          }
-        },
-        "point_0_0": {
-          "type": "point",
-          "settings": {
-            "icon": "list",
-            "title": "Eight ingredients",
-            "text": "The four protein granolas we compared list 15 to 23 ingredients. Daily Blend has eight."
-          }
-        },
-        "point_0_1": {
-          "type": "point",
-          "settings": {
-            "icon": "no",
-            "title": "No protein isolates",
-            "text": "Many protein granolas add protein extracted from soya, peas or wheat. The protein in Daily Blend comes from its oats, almonds and seeds."
-          }
-        },
-        "point_0_2": {
-          "type": "point",
-          "settings": {
-            "icon": "drop",
-            "title": "Date syrup is the only sweetener",
-            "text": "Some protein cereals use sucralose, maltitol or glucose syrup. Daily Blend is sweetened with date syrup and nothing else."
-          }
-        },
-        "point_0_3": {
-          "type": "point",
-          "settings": {
-            "icon": "leaf",
-            "title": "No gums, flavourings or emulsifiers",
-            "text": "Many people are trying to eat less heavily processed food. Every ingredient in Daily Blend is one you could buy and cook with at home."
-          }
-        },
-        "group_1": {
-          "type": "group",
-          "settings": {
-            "title": "How it fits your day"
-          }
-        },
-        "point_1_0": {
-          "type": "point",
-          "settings": {
-            "icon": "bowl",
-            "title": "Proper granola texture",
-            "text": "Food made with fewer ingredients can taste plain or dry. Daily Blend is baked with coconut oil and date syrup into crunchy clusters."
-          }
-        },
-        "point_1_1": {
-          "type": "point",
-          "settings": {
-            "icon": "clock",
-            "title": "No preparation",
-            "text": "Breakfast is easy to skip on a busy morning. Pour Daily Blend over yoghurt or milk and it is ready to eat."
-          }
-        },
-        "point_1_2": {
-          "type": "point",
-          "settings": {
-            "icon": "dumbbell",
-            "title": "Made for training days",
-            "text": "Training days often run on shakes and bars. Daily Blend is a breakfast made from whole foods, before or after a session."
-          }
-        },
-        "point_1_3": {
-          "type": "point",
-          "settings": {
-            "icon": "mountain",
-            "title": "Easy to take with you",
-            "text": "Snacks for long days out are usually bars. Daily Blend can be eaten by the handful, at your desk or on the hill."
-          }
-        }
-      },
-      "block_order": [
-        "group_0",
-        "point_0_0",
-        "point_0_1",
-        "point_0_2",
-        "point_0_3",
-        "group_1",
-        "point_1_0",
-        "point_1_1",
-        "point_1_2",
-        "point_1_3"
-      ],
-      "settings": {
-        "eyebrow": "Why Daily Blend",
-        "heading": "What makes Daily Blend <em>different</em>.",
+        "eyebrow": "Launch updates",
+        "heading": "Be first to <em>know</em>.",
+        "text": "<p>Daily Blend isn't on sale yet. Leave your email address and we'll tell you when it is.</p>",
         "product": "daily-blend-granola",
-        "columns": "3",
+        "coming_soon_button": "Email me at launch",
+        "trust_line": "Unsubscribe at any time.",
+        "anchor": "waitlist",
         "color_scheme": "scheme-4",
-        "padding-block-start": 96,
-        "padding-block-end": 96,
-        "heading_alignment": "center"
-      }
-    },
-    "kernel_mission": {
-      "type": "kernel-pain-points",
-      "settings": {
-        "eyebrow": "Our mission",
-        "heading": "Everyday foods, made with whole <em>ingredients</em>.",
-        "text": "<p>Many of the foods people eat every day are now made with cheaper, more processed ingredients than they used to be. Kernel makes those foods again using high-quality whole-food ingredients. We are starting with granola.</p>",
-        "columns": "2",
-        "color_scheme": "scheme-1",
-        "padding-block-start": 112,
-        "padding-block-end": 112
+        "padding-block-start": 80,
+        "padding-block-end": 80
       }
     }
   },
   "order": [
     "main",
     "kernel_ticker",
-    "kernel_pain",
-    "kernel_labels",
+    "kernel_stats",
+    "kernel_arches",
+    "kernel_benefits",
+    "kernel_howto",
+    "kernel_compare",
     "kernel_reviews",
-    "kernel_ingredients",
-    "kernel_numbers",
     "kernel_faq",
-    "kernel_mission",
-    "kernel_banner"
+    "kernel_signup"
   ]
 }

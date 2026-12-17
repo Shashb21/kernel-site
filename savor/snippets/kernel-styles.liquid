@@ -42,6 +42,39 @@
     box-decoration-break: clone;
   }
 
+  /* ---------- Image placeholders ---------- */
+
+  .kernel-ph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 100%;
+    min-height: 120px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #d4d4d1;
+    border: 1px dashed #8f8f8b;
+    color: #2e2e2c;
+    text-align: center;
+  }
+
+  .kernel-ph__tag {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .kernel-ph__text {
+    max-width: 30ch;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
   /* The accent block is as tall as the font's ascent, so give wrapped headings room for it. */
   :is(h1, h2, h3, .h1, .h2, .h3):has(em) {
     line-height: 1.14;

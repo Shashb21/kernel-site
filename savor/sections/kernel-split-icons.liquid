@@ -1,0 +1,193 @@
+{% comment %}
+  Section contract.
+  Image on one side, and on the other a label, heading, short text and a two-column grid
+  of icon items (icon, title, one line). Without an image, a grey placeholder describes
+  the photo needed. Used for "How to eat it" on the product page.
+  @example
+  <!-- templates/product.json: { "type": "kernel-split-icons" } -->
+{% endcomment %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-si{% if section.settings.image_position == 'right' %} kernel-si--right{% endif %}"
+  style="--ksi-pad-start: {{ section.settings['padding-block-start'] }}px; --ksi-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-si__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400' }}
+    {%- else -%}
+      {% render 'kernel-placeholder', text: section.settings.placeholder %}
+    {%- endif -%}
+  </div>
+
+  <div class="kernel-si__content">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="k-label kernel-si__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="kernel-si__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="kernel-si__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="kernel-si__grid" role="list">
+        {%- for block in section.blocks -%}
+          <li class="kernel-si__item" {{ block.shopify_attributes }}>
+            <span class="kernel-si__icon">{% render 'kernel-icon', name: block.settings.icon, size: 24 %}</span>
+            <h3 class="kernel-si__title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.text != blank -%}
+              <p class="kernel-si__line">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .kernel-si {
+    display: grid;
+    gap: 32px;
+    padding-block: var(--ksi-pad-start, 88px) var(--ksi-pad-end, 88px);
+  }
+
+  .kernel-si__media {
+    position: relative;
+    min-height: 340px;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .kernel-si__media img,
+  .kernel-si__media .kernel-ph {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .kernel-si__media img {
+    object-fit: cover;
+  }
+
+  .kernel-si__content {
+    display: grid;
+    align-content: center;
+    gap: 16px;
+  }
+
+  .kernel-si__eyebrow {
+    margin: 0;
+  }
+
+  .kernel-si__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-si__text {
+    max-width: 46ch;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .kernel-si__text p {
+    margin: 0;
+  }
+
+  .kernel-si__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-si__item {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+
+  .kernel-si__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-background);
+  }
+
+  .kernel-si__title {
+    margin: 4px 0 0;
+    font-family: var(--font-body--family);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-si__line {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-si {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 72px;
+      align-items: stretch;
+    }
+
+    .kernel-si__media {
+      min-height: 560px;
+    }
+
+    .kernel-si--right .kernel-si__media {
+      order: 2;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel image and icons",
+  "class": "kernel-si-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "textarea", "id": "placeholder", "label": "Placeholder description", "info": "Shown in a grey box until an image is chosen.", "default": "Bowl of Daily Blend over Greek yoghurt, shot from above on a plain surface" },
+    { "type": "select", "id": "image_position", "label": "Image position", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ], "default": "left" },
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "How to eat it" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Ready straight from the <em>bag</em>." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-8" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "list", "label": "List" }, { "value": "no", "label": "No" }, { "value": "drop", "label": "Drop" }, { "value": "leaf", "label": "Leaf" }, { "value": "bowl", "label": "Bowl" }, { "value": "clock", "label": "Clock" }, { "value": "dumbbell", "label": "Dumbbell" }, { "value": "mountain", "label": "Mountain" }, { "value": "label", "label": "Label" }, { "value": "alert", "label": "Alert" }, { "value": "bag", "label": "Bag" } ], "default": "bowl" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+        { "type": "text", "id": "text", "label": "Line", "default": "One factual line." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Kernel image and icons", "blocks": [ { "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" } ] }
+  ]
+}
+{% endschema %}

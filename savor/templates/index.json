@@ -1,64 +1,61 @@
 {
   "sections": {
     "kernel_hero": {
-      "type": "kernel-hero-split",
+      "type": "kernel-hero-tiles",
       "settings": {
+        "badge": "Coming soon",
         "eyebrow": "Daily Blend Granola · 350g",
         "heading": "Eight whole ingredients. Big breakfast <em>crunch</em>.",
         "text": "<p>Daily Blend Granola (350g). Made with eight whole ingredients, sweetened with date syrup and made without protein isolates.</p>",
-        "button_label": "Join the waitlist",
-        "button_link": "/products/daily-blend-granola",
-        "image": "shopify://shop_images/kernel-x-granola-yoghurt.jpg",
-        "image_position": "right",
-        "color_scheme": "scheme-2",
-        "padding-block-start": 32,
-        "padding-block-end": 56,
-        "show_waitlist": true,
         "product": "daily-blend-granola",
+        "show_waitlist": true,
         "coming_soon_button": "Email me at launch",
-        "trust_line": "Unsubscribe anytime.",
+        "trust_line": "Unsubscribe at any time.",
         "product_link_label": "View Daily Blend Granola",
-        "badge": "Coming soon",
-        "show_product_card": true,
-        "card_link_label": "View product",
-        "card_color_scheme": "scheme-5",
-        "pattern_opacity": 4
+        "anchor": "hero-signup",
+        "color_scheme": "scheme-8",
+        "padding-block-start": 40,
+        "padding-block-end": 48
       },
       "blocks": {
-        "fact_0": {
-          "type": "fact",
+        "tile_0": {
+          "type": "tile",
           "settings": {
-            "icon": "list",
-            "text": "8 whole ingredients"
+            "label": "Before training",
+            "link": "/products/daily-blend-granola",
+            "placeholder": "Man eating a bowl of Daily Blend in his kitchen before an early gym session, morning light"
           }
         },
-        "fact_1": {
-          "type": "fact",
+        "tile_1": {
+          "type": "tile",
           "settings": {
-            "icon": "no",
-            "text": "No protein isolates"
+            "label": "After the gym",
+            "link": "/products/daily-blend-granola",
+            "placeholder": "Bowl of Daily Blend over Greek yoghurt on a kitchen counter, gym bag beside it"
           }
         },
-        "fact_2": {
-          "type": "fact",
+        "tile_2": {
+          "type": "tile",
           "settings": {
-            "icon": "drop",
-            "text": "Sweetened only with date syrup"
+            "label": "At your desk",
+            "link": "/products/daily-blend-granola",
+            "placeholder": "Bowl of Daily Blend on an office desk next to a laptop, shot from above"
           }
         },
-        "fact_3": {
-          "type": "fact",
+        "tile_3": {
+          "type": "tile",
           "settings": {
-            "icon": "bag",
-            "text": "350g bag"
+            "label": "On the hill",
+            "link": "/products/daily-blend-granola",
+            "placeholder": "Hand holding Daily Blend from the bag on a mountain trail, boots and rucksack in frame"
           }
         }
       },
       "block_order": [
-        "fact_0",
-        "fact_1",
-        "fact_2",
-        "fact_3"
+        "tile_0",
+        "tile_1",
+        "tile_2",
+        "tile_3"
       ]
     },
     "kernel_ticker": {
@@ -148,7 +145,7 @@
         "show_view_link": true,
         "coming_soon_heading": "",
         "coming_soon_button": "Email me at launch",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-8",
         "padding-block-start": 72,
         "padding-block-end": 88,
         "product": "daily-blend-granola",
@@ -315,58 +312,136 @@
         "detail_3"
       ]
     },
-    "kernel_tiles": {
-      "type": "kernel-tiles",
+    "kernel_benefits": {
+      "type": "kernel-benefits",
       "settings": {
-        "heading": "When to <em>eat it</em>.",
-        "text": "<p>Daily Blend is made for people who train around a full working week.</p>",
-        "color_scheme": "scheme-2",
+        "heading": "Daily Blend at a <em>glance</em>.",
+        "color_scheme": "scheme-1",
         "padding-block-start": 88,
         "padding-block-end": 88
       },
       "blocks": {
-        "tile_0": {
-          "type": "tile",
+        "benefit_0": {
+          "type": "benefit",
           "settings": {
-            "image": "shopify://shop_images/kernel-x-pullup.jpg",
-            "label": "Gym",
-            "link": "/products/daily-blend-granola",
-            "caption": "Before or after a morning session."
+            "icon": "list",
+            "title": "8 ingredients",
+            "text": "Every one a whole food."
           }
         },
-        "tile_1": {
-          "type": "tile",
+        "benefit_1": {
+          "type": "benefit",
           "settings": {
-            "image": "shopify://shop_images/kernel-x-sled-push.jpg",
-            "label": "Hyrox",
-            "link": "/products/daily-blend-granola",
-            "caption": "With yoghurt after training."
+            "icon": "no",
+            "title": "No isolates",
+            "text": "Protein from oats, almonds and seeds."
           }
         },
-        "tile_2": {
-          "type": "tile",
+        "benefit_2": {
+          "type": "benefit",
           "settings": {
-            "image": "shopify://shop_images/kernel-bowl-and-tea.jpg",
-            "label": "Desk",
-            "link": "/products/daily-blend-granola",
-            "caption": "Over yoghurt or milk at your desk."
+            "icon": "drop",
+            "title": "Date-sweetened",
+            "text": "Date syrup is the only sweetener."
           }
         },
-        "tile_3": {
-          "type": "tile",
+        "benefit_3": {
+          "type": "benefit",
           "settings": {
-            "image": "shopify://shop_images/kernel-x-alpinists.jpg",
-            "label": "Mountain",
-            "link": "/products/daily-blend-granola",
-            "caption": "By the handful on a long day out."
+            "icon": "bowl",
+            "title": "Proper crunch",
+            "text": "Oats, nuts and seeds baked into clusters."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "No prep",
+            "text": "Pour over yoghurt or milk and eat."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bag",
+            "title": "Easy to carry",
+            "text": "Eat it from the bag at your desk, gym or on the hill."
           }
         }
       },
       "block_order": [
-        "tile_0",
-        "tile_1",
-        "tile_2",
-        "tile_3"
+        "benefit_0",
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5"
+      ]
+    },
+    "kernel_bento": {
+      "type": "kernel-bento",
+      "settings": {
+        "heading": "What makes Daily Blend <em>different</em>.",
+        "text": "<p>Eight whole ingredients, one sweetener and no protein isolates.</p>",
+        "button_label": "View Daily Blend",
+        "button_link": "/products/daily-blend-granola",
+        "color_scheme": "scheme-8",
+        "card_color_scheme": "scheme-2",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "card_0": {
+          "type": "card",
+          "settings": {
+            "size": "tall",
+            "heading": "Eight whole <em>ingredients</em>.",
+            "text": "The four protein granolas we compared list 15 to 23 ingredients. Daily Blend has eight: oats, almonds, four seeds, date syrup and coconut oil.",
+            "placeholder": "The eight ingredients in small piles on a light surface: oats, almonds, hemp, pumpkin, sunflower and chia seeds, date syrup, coconut oil"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "size": "normal",
+            "heading": "No protein <em>isolates</em>.",
+            "text": "The protein comes from oats, almonds and seeds. No soya, pea or wheat protein is added.",
+            "chips": "8 ingredients|0 isolates|1 sweetener"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "size": "normal",
+            "heading": "Date syrup, <em>nothing else</em>.",
+            "text": "Date syrup is the only sweetener. There is no sucralose, maltitol or glucose syrup."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "size": "normal",
+            "heading": "Proper <em>crunch</em>.",
+            "text": "Oats, nuts and seeds baked into clusters.",
+            "placeholder": "Close-up of Daily Blend clusters in a bowl"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "size": "normal",
+            "heading": "No gums or <em>flavourings</em>.",
+            "text": "No gums, flavourings or emulsifiers are added."
+          }
+        }
+      },
+      "block_order": [
+        "card_0",
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
       ]
     },
     "kernel_reviews": {
@@ -380,7 +455,7 @@
         "review_for_label": "Review for",
         "shop_label": "Shop",
         "verified_label": "Early taster",
-        "color_scheme": "scheme-3",
+        "color_scheme": "scheme-2",
         "card_color_scheme": "scheme-5",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -396,14 +471,6 @@
             "verified": true
           }
         },
-        "photo_1": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/kernel-x-peak-runner.jpg",
-            "handle": "",
-            "caption": ""
-          }
-        },
         "review_2": {
           "type": "review",
           "settings": {
@@ -414,14 +481,6 @@
             "verified": true
           }
         },
-        "photo_2": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/kernel-x-trail-runner.jpg",
-            "handle": "",
-            "caption": ""
-          }
-        },
         "review_3": {
           "type": "review",
           "settings": {
@@ -430,14 +489,6 @@
             "body": "<p>I keep an eye on what I eat around sessions and this slots in easily. Goes over Greek yoghurt after the gym and keeps me going until lunch.</p>",
             "author": "Toby",
             "verified": true
-          }
-        },
-        "photo_3": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/kernel-x-summit-climb.jpg",
-            "handle": "",
-            "caption": ""
           }
         },
         "review_4": {
@@ -453,148 +504,54 @@
       },
       "block_order": [
         "review_1",
-        "photo_1",
         "review_2",
-        "photo_2",
         "review_3",
-        "photo_3",
         "review_4"
       ]
     },
-    "kernel_banner": {
-      "type": "section",
+    "kernel_promo": {
+      "type": "kernel-promo-cards",
       "settings": {
-        "content_direction": "column",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 20,
-        "section_width": "full-width",
-        "section_height": "medium",
-        "color_scheme": "scheme-6",
-        "background_media": "image",
-        "background_image": "shopify://shop_images/kernel-x-ridge-bw.jpg",
-        "background_image_position": "cover",
-        "toggle_overlay": true,
-        "overlay_color": "#00000073",
-        "overlay_style": "solid",
-        "padding-block-start": 88,
-        "padding-block-end": 88
+        "color_scheme": "scheme-8",
+        "padding-block-start": 72,
+        "padding-block-end": 72
       },
       "blocks": {
-        "text_125": {
-          "type": "text",
+        "card_0": {
+          "type": "card",
           "settings": {
-            "text": "<h2>Eat it at home, at work or <em>outdoors</em>.</h2>",
-            "type_preset": "h2",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center"
-          }
-        },
-        "text_126": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Have it with yoghurt or milk before an early session, at your desk, or by the handful on a long day out.</p>",
-            "type_preset": "paragraph",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "center"
-          }
-        },
-        "button_127": {
-          "type": "button",
-          "settings": {
-            "label": "Join the waitlist",
+            "title": "Daily Blend Granola",
+            "text": "350g bag. Coming soon.",
+            "button_label": "View product",
             "link": "/products/daily-blend-granola",
-            "style_class": "button-secondary",
-            "width": "fit-content"
+            "placeholder": "Daily Blend 350g bag on a kitchen counter beside a full bowl"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "The ingredients",
+            "text": "Eight whole ingredients and nothing else.",
+            "button_label": "See ingredients",
+            "link": "/products/daily-blend-granola#ingredients",
+            "placeholder": "Overhead shot of jumbo rolled oats, almonds and seeds on a light surface"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Launch updates",
+            "text": "We'll email you when Daily Blend is available to order.",
+            "button_label": "Email me at launch",
+            "link": "#waitlist",
+            "placeholder": "Man walking up a hill at dawn with a rucksack"
           }
         }
       },
       "block_order": [
-        "text_125",
-        "text_126",
-        "button_127"
-      ]
-    },
-    "kernel_ingredients": {
-      "type": "kernel-ingredients",
-      "settings": {
-        "eyebrow": "Ingredients",
-        "heading": "The full ingredient <em>list</em>.",
-        "text": "<p>Daily Blend contains these eight ingredients and nothing else.</p>",
-        "image": "shopify://shop_images/kernel-x-seeds-board.jpg",
-        "color_scheme": "scheme-1",
-        "padding-block-start": 88,
-        "padding-block-end": 88
-      },
-      "blocks": {
-        "ing_0": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Jumbo rolled oats",
-            "note": "Whole grain"
-          }
-        },
-        "ing_1": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Almonds",
-            "note": "Tree nut"
-          }
-        },
-        "ing_2": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Hemp seeds",
-            "note": "Seed, 1 of 4"
-          }
-        },
-        "ing_3": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Pumpkin seeds",
-            "note": "Seed, 2 of 4"
-          }
-        },
-        "ing_4": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Sunflower seeds",
-            "note": "Seed, 3 of 4"
-          }
-        },
-        "ing_5": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Chia seeds",
-            "note": "Seed, 4 of 4"
-          }
-        },
-        "ing_6": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Date syrup",
-            "note": "The only sweetener"
-          }
-        },
-        "ing_7": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Coconut oil",
-            "note": "Oil for baking"
-          }
-        }
-      },
-      "block_order": [
-        "ing_0",
-        "ing_1",
-        "ing_2",
-        "ing_3",
-        "ing_4",
-        "ing_5",
-        "ing_6",
-        "ing_7"
+        "card_0",
+        "card_1",
+        "card_2"
       ]
     },
     "kernel_faq": {
@@ -683,186 +640,6 @@
         "q_k2"
       ]
     },
-    "kernel_waitlist": {
-      "type": "section",
-      "settings": {
-        "content_direction": "column",
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 20,
-        "section_width": "page-width",
-        "color_scheme": "scheme-3",
-        "background_media": "image",
-        "background_image": "shopify://shop_images/Beige_Pattern.png",
-        "background_image_position": "cover",
-        "toggle_overlay": true,
-        "overlay_color": "#16683AD9",
-        "overlay_style": "solid",
-        "padding-block-start": 96,
-        "padding-block-end": 96
-      },
-      "blocks": {
-        "text_128": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>Join the launch <em>waitlist</em>.</h2>",
-            "type_preset": "h2",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center"
-          }
-        },
-        "text_129": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Leave your email address and we'll tell you when Daily Blend Granola is available to order.</p>",
-            "type_preset": "paragraph",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "center"
-          }
-        },
-        "email-signup_130": {
-          "type": "email-signup",
-          "settings": {
-            "width": "custom",
-            "inherit_color_scheme": true,
-            "heading": "",
-            "heading_preset": "h5",
-            "border_style": "all",
-            "border_width": 1,
-            "border_radius": 100,
-            "input_type_preset": "paragraph",
-            "style_class": "button",
-            "display_type": "text",
-            "label": "Join the waitlist",
-            "integrated_button": false,
-            "button_type_preset": "paragraph",
-            "custom_width": 50
-          }
-        }
-      },
-      "block_order": [
-        "text_128",
-        "text_129",
-        "email-signup_130"
-      ]
-    },
-    "kernel_labels": {
-      "type": "kernel-label-compare",
-      "settings": {
-        "eyebrow": "Ingredient comparison",
-        "heading": "How the ingredient lists <em>compare</em>.",
-        "text": "<p>The four protein granolas we compared list between 15 and 23 ingredients, including added proteins such as soya protein isolate, pea protein and wheat protein. Daily Blend has eight ingredients and no added protein.</p>",
-        "color_scheme": "scheme-2",
-        "padding-block-start": 96,
-        "padding-block-end": 96,
-        "left_out_heading": "Found on their labels, not on ours"
-      }
-    },
-    "kernel_pain": {
-      "type": "kernel-pain-points",
-      "blocks": {
-        "group_0": {
-          "type": "group",
-          "settings": {
-            "title": "What's in it"
-          }
-        },
-        "point_0_0": {
-          "type": "point",
-          "settings": {
-            "icon": "list",
-            "title": "Eight ingredients",
-            "text": "The four protein granolas we compared list 15 to 23 ingredients. Daily Blend has eight."
-          }
-        },
-        "point_0_1": {
-          "type": "point",
-          "settings": {
-            "icon": "no",
-            "title": "No protein isolates",
-            "text": "Many protein granolas add protein extracted from soya, peas or wheat. The protein in Daily Blend comes from its oats, almonds and seeds."
-          }
-        },
-        "point_0_2": {
-          "type": "point",
-          "settings": {
-            "icon": "drop",
-            "title": "Date syrup is the only sweetener",
-            "text": "Some protein cereals use sucralose, maltitol or glucose syrup. Daily Blend is sweetened with date syrup and nothing else."
-          }
-        },
-        "point_0_3": {
-          "type": "point",
-          "settings": {
-            "icon": "leaf",
-            "title": "No gums, flavourings or emulsifiers",
-            "text": "Many people are trying to eat less heavily processed food. Every ingredient in Daily Blend is one you could buy and cook with at home."
-          }
-        },
-        "group_1": {
-          "type": "group",
-          "settings": {
-            "title": "How it fits your day"
-          }
-        },
-        "point_1_0": {
-          "type": "point",
-          "settings": {
-            "icon": "bowl",
-            "title": "Proper granola texture",
-            "text": "Food made with fewer ingredients can taste plain or dry. Daily Blend is baked with coconut oil and date syrup into crunchy clusters."
-          }
-        },
-        "point_1_1": {
-          "type": "point",
-          "settings": {
-            "icon": "clock",
-            "title": "No preparation",
-            "text": "Breakfast is easy to skip on a busy morning. Pour Daily Blend over yoghurt or milk and it is ready to eat."
-          }
-        },
-        "point_1_2": {
-          "type": "point",
-          "settings": {
-            "icon": "dumbbell",
-            "title": "Made for training days",
-            "text": "Training days often run on shakes and bars. Daily Blend is a breakfast made from whole foods, before or after a session."
-          }
-        },
-        "point_1_3": {
-          "type": "point",
-          "settings": {
-            "icon": "mountain",
-            "title": "Easy to take with you",
-            "text": "Snacks for long days out are usually bars. Daily Blend can be eaten by the handful, at your desk or on the hill."
-          }
-        }
-      },
-      "block_order": [
-        "group_0",
-        "point_0_0",
-        "point_0_1",
-        "point_0_2",
-        "point_0_3",
-        "group_1",
-        "point_1_0",
-        "point_1_1",
-        "point_1_2",
-        "point_1_3"
-      ],
-      "settings": {
-        "eyebrow": "Why Daily Blend",
-        "heading": "What makes Daily Blend <em>different</em>.",
-        "product": "daily-blend-granola",
-        "columns": "3",
-        "color_scheme": "scheme-3",
-        "padding-block-start": 96,
-        "padding-block-end": 96,
-        "heading_alignment": "center"
-      }
-    },
     "kernel_mission": {
       "type": "kernel-pain-points",
       "blocks": {},
@@ -872,9 +649,24 @@
         "heading": "Everyday foods, made with whole <em>ingredients</em>.",
         "text": "<p>Many of the foods people eat every day are now made with cheaper, more processed ingredients than they used to be. Kernel makes those foods again using high-quality whole-food ingredients. We are starting with granola.</p>",
         "columns": "2",
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-3",
         "padding-block-start": 112,
         "padding-block-end": 112
+      }
+    },
+    "kernel_signup": {
+      "type": "kernel-signup-band",
+      "settings": {
+        "eyebrow": "Launch updates",
+        "heading": "Be first to <em>know</em>.",
+        "text": "<p>Daily Blend isn't on sale yet. Leave your email address and we'll tell you when it is.</p>",
+        "product": "daily-blend-granola",
+        "coming_soon_button": "Email me at launch",
+        "trust_line": "Unsubscribe at any time.",
+        "anchor": "waitlist",
+        "color_scheme": "scheme-4",
+        "padding-block-start": 80,
+        "padding-block-end": 80
       }
     }
   },
@@ -882,14 +674,12 @@
     "kernel_hero",
     "kernel_ticker",
     "kernel_product",
-    "kernel_pain",
-    "kernel_tiles",
+    "kernel_benefits",
+    "kernel_bento",
     "kernel_reviews",
-    "kernel_labels",
-    "kernel_banner",
-    "kernel_ingredients",
+    "kernel_promo",
     "kernel_faq",
     "kernel_mission",
-    "kernel_waitlist"
+    "kernel_signup"
   ]
 }

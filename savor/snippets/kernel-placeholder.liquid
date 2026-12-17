@@ -1,0 +1,17 @@
+{%- doc -%}
+  Grey stand-in for a photo that hasn't been shot yet. Shows the words
+  "Image placeholder" and a description of the photo that should go here.
+  Replace it by choosing an image in the section's settings.
+
+  @param {string} text - Description of the photo needed
+  @param {string} [class] - Extra classes
+
+  @example
+  {% render 'kernel-placeholder', text: 'Bowl of Daily Blend over Greek yoghurt' %}
+{%- enddoc -%}
+<div class="kernel-ph {{ class }}" role="img" aria-label="Image placeholder: {{ text | escape }}">
+  <span class="kernel-ph__tag">Image placeholder</span>
+  {%- if text != blank -%}
+    <span class="kernel-ph__text">{{ text | escape }}</span>
+  {%- endif -%}
+</div>

@@ -1,0 +1,213 @@
+{% comment %}
+  Section contract.
+  Comparison table: a label column, a highlighted Kernel column and one comparison
+  column, one row per block. Written values only, no scores. Keep every row factual
+  and backed by the labels you compared; the footnote says what was compared.
+  @example
+  <!-- templates/product.json: { "type": "kernel-compare-table" } -->
+{% endcomment %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-ct"
+  style="--kct-pad-start: {{ section.settings['padding-block-start'] }}px; --kct-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-ct__header">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="k-label kernel-ct__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="kernel-ct__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="kernel-ct__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="kernel-ct__wrap">
+      <table class="kernel-ct__table">
+        <thead>
+          <tr>
+            <th scope="col" class="kernel-ct__corner"><span class="visually-hidden">{{ section.settings.row_column_label | escape }}</span></th>
+            <th scope="col" class="kernel-ct__ours color-{{ section.settings.highlight_scheme }}">{{ section.settings.ours_label | escape }}</th>
+            <th scope="col" class="kernel-ct__theirs">{{ section.settings.theirs_label | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row" class="kernel-ct__label">{{ block.settings.label | escape }}</th>
+              <td class="kernel-ct__ours color-{{ section.settings.highlight_scheme }}">{{ block.settings.ours | escape }}</td>
+              <td class="kernel-ct__theirs">{{ block.settings.theirs | escape }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.footnote != blank -%}
+    <p class="kernel-ct__footnote">{{ section.settings.footnote | escape }}</p>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kernel-ct {
+    padding-block: var(--kct-pad-start, 88px) var(--kct-pad-end, 88px);
+  }
+
+  .kernel-ct__header {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    max-width: 720px;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .kernel-ct__eyebrow,
+  .kernel-ct__text p {
+    margin: 0;
+  }
+
+  .kernel-ct__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-ct__text {
+    max-width: 52ch;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .kernel-ct__wrap {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+
+  .kernel-ct__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .kernel-ct__table th,
+  .kernel-ct__table td {
+    padding: 16px 12px;
+    text-align: start;
+    vertical-align: top;
+    font-weight: 400;
+  }
+
+  .kernel-ct__corner {
+    width: 30%;
+  }
+
+  .kernel-ct__label,
+  .kernel-ct__theirs {
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / 0.14);
+  }
+
+  .kernel-ct__label {
+    font-weight: 500;
+    color: var(--color-foreground-heading);
+  }
+
+  thead .kernel-ct__ours,
+  thead .kernel-ct__theirs {
+    padding-block: 22px 18px;
+    font-family: var(--font-heading--family);
+    font-size: 1.375rem;
+    line-height: 1.15;
+  }
+
+  thead .kernel-ct__theirs {
+    opacity: 0.75;
+  }
+
+  .kernel-ct__ours {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / 0.16);
+  }
+
+  thead .kernel-ct__ours {
+    border-start-start-radius: 12px;
+    border-start-end-radius: 12px;
+  }
+
+  tbody tr:last-child .kernel-ct__ours {
+    border-block-end: 0;
+    border-end-start-radius: 12px;
+    border-end-end-radius: 12px;
+  }
+
+  .kernel-ct__theirs {
+    color: rgb(var(--color-foreground-rgb) / 0.8);
+  }
+
+  .kernel-ct__footnote {
+    max-width: 960px;
+    margin: 20px auto 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    opacity: 0.7;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kernel-ct__table {
+      font-size: 1rem;
+    }
+
+    .kernel-ct__table th,
+    .kernel-ct__table td {
+      padding: 20px 24px;
+    }
+
+    thead .kernel-ct__ours,
+    thead .kernel-ct__theirs {
+      font-size: 1.75rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel comparison table",
+  "class": "kernel-ct-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Ingredient comparison" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "How Daily Blend <em>compares</em>." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "row_column_label", "label": "Row column label (screen readers)", "default": "Comparison" },
+    { "type": "text", "id": "ours_label", "label": "Highlighted column label", "default": "Daily Blend" },
+    { "type": "text", "id": "theirs_label", "label": "Comparison column label", "default": "Typical protein granola" },
+    { "type": "text", "id": "footnote", "label": "Footnote", "default": "Based on the ingredient lists of four protein granolas we compared." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-8" },
+    { "type": "color_scheme", "id": "highlight_scheme", "label": "Highlighted column color scheme", "default": "scheme-3" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Row label", "default": "Ingredients" },
+        { "type": "text", "id": "ours", "label": "Highlighted column", "default": "8" },
+        { "type": "text", "id": "theirs", "label": "Comparison column", "default": "15 to 23" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Kernel comparison table", "blocks": [ { "type": "row" } ] } ]
+}
+{% endschema %}

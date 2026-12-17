@@ -18,7 +18,8 @@
         "padding-block-start": 72,
         "padding-block-end": 40,
         "show_big_logo": true,
-        "big_logo_opacity": 14
+        "big_logo_opacity": 14,
+        "logo": "shopify://shop_images/Primary_Logo_-_Off_White.png"
       }
     }
   },

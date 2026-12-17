@@ -1,0 +1,156 @@
+{% comment %}
+  Section contract.
+  Benefits band: a centred heading over a grid of short benefits, each a line icon,
+  a large title of two or three words and one plain line underneath. Only state what
+  is true of every bag; no nutrition or health claims.
+  @example
+  <!-- templates/index.json: { "type": "kernel-benefits", "settings": { "heading": "Daily Blend at a <em>glance</em>." } } -->
+{% endcomment %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-bn"
+  style="--kbn-pad-start: {{ section.settings['padding-block-start'] }}px; --kbn-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  {%- if section.settings.heading != blank -%}
+    <h2 class="kernel-bn__heading">{{ section.settings.heading }}</h2>
+  {%- endif -%}
+  {%- if section.settings.text != blank -%}
+    <div class="kernel-bn__text">{{ section.settings.text }}</div>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <ul class="kernel-bn__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="kernel-bn__item" {{ block.shopify_attributes }}>
+          <span class="kernel-bn__icon">{% render 'kernel-icon', name: block.settings.icon, size: 32 %}</span>
+          <h3 class="kernel-bn__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="kernel-bn__item-text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kernel-bn {
+    padding-block: var(--kbn-pad-start, 80px) var(--kbn-pad-end, 80px);
+    text-align: center;
+  }
+
+  .kernel-bn__heading {
+    margin: 0 auto;
+    max-width: 22ch;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-bn__text {
+    max-width: 56ch;
+    margin: 16px auto 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    opacity: 0.85;
+  }
+
+  .kernel-bn__text p {
+    margin: 0;
+  }
+
+  .kernel-bn__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 16px;
+    max-width: 1040px;
+    margin: 48px auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-bn__item {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 10px;
+  }
+
+  .kernel-bn__icon {
+    color: var(--color-primary);
+  }
+
+  .kernel-bn__title {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.05;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-bn__item-text {
+    margin: 0;
+    max-width: 28ch;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    opacity: 0.85;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kernel-bn__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px 32px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel benefits band",
+  "class": "kernel-bn-section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Daily Blend at a <em>glance</em>." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "list", "label": "List" },
+            { "value": "no", "label": "None" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "bowl", "label": "Bowl" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "dumbbell", "label": "Dumbbell" },
+            { "value": "mountain", "label": "Mountain" },
+            { "value": "label", "label": "Label" },
+            { "value": "alert", "label": "Alert" },
+            { "value": "bag", "label": "Bag" },
+            { "value": "check", "label": "Tick" }
+          ],
+          "default": "check"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Benefit" },
+        { "type": "text", "id": "text", "label": "Line underneath", "default": "One plain line." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Kernel benefits band", "blocks": [ { "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" } ] }
+  ]
+}
+{% endschema %}

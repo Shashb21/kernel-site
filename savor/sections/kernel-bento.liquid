@@ -1,0 +1,280 @@
+{% comment %}
+  Section contract.
+  "Why it works" grid: a heading with an optional button, then cards in a grid. A tall
+  card spans two rows. Each card has a heading (italicise a word for the accent block),
+  one or two plain sentences, and either an image, a grey placeholder describing the
+  image needed, or a row of figure chips ("8 ingredients|0 isolates|1 sweetener").
+  On mobile the cards scroll sideways.
+  @example
+  <!-- templates/index.json: { "type": "kernel-bento", "settings": { "heading": "Why Daily Blend <em>works</em>." } } -->
+{% endcomment %}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-bt"
+  style="--kbt-pad-start: {{ section.settings['padding-block-start'] }}px; --kbt-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-bt__header">
+    <div class="kernel-bt__title">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="kernel-bt__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="kernel-bt__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <a class="button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="kernel-bt__grid">
+      {%- for block in section.blocks -%}
+        <article class="kernel-bt__card color-{{ section.settings.card_color_scheme }}{% if block.settings.size == 'tall' %} kernel-bt__card--tall{% endif %}" {{ block.shopify_attributes }}>
+          <div class="kernel-bt__card-copy">
+            {%- if block.settings.heading != blank -%}
+              <h3 class="kernel-bt__card-heading">{{ block.settings.heading }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="kernel-bt__card-text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.chips != blank -%}
+            {%- assign chips = block.settings.chips | split: '|' -%}
+            <ul class="kernel-bt__chips" role="list">
+              {%- for chip in chips -%}
+                {%- assign chip_text = chip | strip -%}
+                {%- assign chip_value = chip_text | split: ' ' | first -%}
+                {%- assign chip_label = chip_text | remove_first: chip_value | strip -%}
+                <li class="kernel-bt__chip{% if forloop.index == 2 %} kernel-bt__chip--solid{% endif %}">
+                  <span class="kernel-bt__chip-value">{{ chip_value | escape }}</span>
+                  {%- if chip_label != blank -%}<span class="kernel-bt__chip-label">{{ chip_label | escape }}</span>{%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <div class="kernel-bt__media">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 85vw', widths: '400, 600, 800, 1000', alt: block.settings.image.alt | default: '' }}
+              {%- else -%}
+                {% render 'kernel-placeholder', text: block.settings.placeholder %}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kernel-bt {
+    padding-block: var(--kbt-pad-start, 88px) var(--kbt-pad-end, 88px);
+  }
+
+  .kernel-bt__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 32px;
+    margin-block-end: 32px;
+  }
+
+  .kernel-bt__title {
+    display: grid;
+    gap: 12px;
+  }
+
+  .kernel-bt__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-bt__text {
+    max-width: 56ch;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .kernel-bt__text p {
+    margin: 0;
+  }
+
+  .kernel-bt__grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .kernel-bt__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kernel-bt__card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 360px;
+    padding: 24px;
+    border-radius: 8px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    scroll-snap-align: start;
+  }
+
+  .kernel-bt__card-copy {
+    display: grid;
+    gap: 8px;
+  }
+
+  .kernel-bt__card-heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: 1.875rem;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-bt__card-text {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+
+  .kernel-bt__media {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 180px;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .kernel-bt__media img,
+  .kernel-bt__media .kernel-ph {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .kernel-bt__media img {
+    object-fit: cover;
+  }
+
+  .kernel-bt__chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 8px;
+    margin: auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-bt__chip {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    min-width: 88px;
+    padding: 12px 10px;
+    border: 1.5px solid var(--color-foreground-heading);
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-bt__chip--solid {
+    background: var(--color-foreground-heading);
+    color: var(--color-background);
+  }
+
+  .kernel-bt__chip-value {
+    font-family: var(--font-heading--family);
+    font-size: 2.25rem;
+    line-height: 1;
+  }
+
+  .kernel-bt__chip-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-bt__grid {
+      grid-auto-flow: row dense;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      grid-auto-rows: minmax(300px, auto);
+      gap: 16px;
+      overflow: visible;
+    }
+
+    .kernel-bt__card {
+      min-height: 0;
+    }
+
+    .kernel-bt__card--tall {
+      grid-row: span 2;
+    }
+
+    .kernel-bt__card--tall .kernel-bt__media {
+      min-height: 360px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel why-it-works grid",
+  "class": "kernel-bt-section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Why Daily Blend <em>works</em>." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Section color scheme", "default": "scheme-8" },
+    { "type": "color_scheme", "id": "card_color_scheme", "label": "Card color scheme", "default": "scheme-2" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "normal", "label": "Normal" },
+            { "value": "tall", "label": "Tall (two rows)" }
+          ],
+          "default": "normal"
+        },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Card <em>heading</em>." },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "One or two plain sentences." },
+        { "type": "text", "id": "chips", "label": "Figure chips", "info": "Optional. Separate with |, for example 8 ingredients|0 isolates|1 sweetener. Replaces the image." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "textarea", "id": "placeholder", "label": "Placeholder description", "info": "Shown in a grey box until an image is chosen.", "default": "Photo of Daily Blend" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Kernel why-it-works grid", "blocks": [ { "type": "card", "settings": { "size": "tall" } }, { "type": "card" }, { "type": "card" }, { "type": "card" }, { "type": "card" } ] }
+  ]
+}
+{% endschema %}

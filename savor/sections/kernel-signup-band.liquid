@@ -1,0 +1,123 @@
+{% comment %}
+  Section contract.
+  Full-width signup band: heading and text on one side, the launch waitlist form on the
+  other. Uses the same list and tags as the product page waitlist.
+  @example
+  <!-- templates/index.json: { "type": "kernel-signup-band" } -->
+{% endcomment %}
+
+{%- assign waitlist_product = section.settings.product -%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-sb"
+  id="{{ section.settings.anchor | default: 'waitlist' | handleize }}"
+  style="--ksb-pad-start: {{ section.settings['padding-block-start'] }}px; --ksb-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-sb__copy">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="k-label kernel-sb__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="kernel-sb__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="kernel-sb__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="kernel-sb__form">
+    {%- if waitlist_product != blank -%}
+      {% render 'kernel-waitlist-form', block: section, product: waitlist_product %}
+      {%- if section.settings.trust_line != blank -%}
+        <p class="kernel-sb__trust">{{ section.settings.trust_line | escape }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .kernel-sb {
+    display: grid;
+    gap: 28px;
+    padding-block: var(--ksb-pad-start, 80px) var(--ksb-pad-end, 80px);
+    scroll-margin-top: 100px;
+  }
+
+  .kernel-sb__copy {
+    display: grid;
+    gap: 14px;
+  }
+
+  .kernel-sb__eyebrow,
+  .kernel-sb__text p {
+    margin: 0;
+  }
+
+  .kernel-sb__heading {
+    margin: 0;
+    max-width: 18ch;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-sb__text {
+    max-width: 46ch;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .kernel-sb__form .kernel-waitlist {
+    padding-block: 0;
+    border: 0;
+  }
+
+  .kernel-sb__form .kernel-waitlist__button {
+    flex: 1 1 100%;
+  }
+
+  .kernel-sb__trust {
+    margin: 12px 0 0;
+    font-size: 0.8125rem;
+    opacity: 0.75;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kernel-sb__form .kernel-waitlist__button {
+      flex: 0 0 auto;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-sb {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+      align-items: center;
+      column-gap: 72px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel signup band",
+  "class": "kernel-sb-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Launch updates" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Be first to <em>know</em>." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Daily Blend isn't on sale yet. Leave your email address and we'll tell you when it is.</p>" },
+    { "type": "product", "id": "product", "label": "Product", "info": "Signups are tagged with this product." },
+    { "type": "text", "id": "coming_soon_heading", "label": "Form heading" },
+    { "type": "richtext", "id": "coming_soon_text", "label": "Form text" },
+    { "type": "text", "id": "coming_soon_button", "label": "Button label", "default": "Email me at launch" },
+    { "type": "text", "id": "trust_line", "label": "Line under the form", "default": "Unsubscribe at any time." },
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "waitlist", "info": "Links ending #waitlist jump here." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "presets": [ { "name": "Kernel signup band" } ]
+}
+{% endschema %}
