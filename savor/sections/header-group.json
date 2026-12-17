@@ -89,7 +89,7 @@
         "announcement_2": {
           "type": "_announcement",
           "settings": {
-            "text": "Eight whole ingredients. Nothing else.",
+            "text": "Made with eight whole ingredients",
             "link": "",
             "font": "var(--font-body--family)",
             "font_size": "0.75rem",
@@ -101,7 +101,7 @@
         "announcement_3": {
           "type": "_announcement",
           "settings": {
-            "text": "Built for training days and desk days.",
+            "text": "Sweetened only with date syrup",
             "link": "",
             "font": "var(--font-body--family)",
             "font_size": "0.75rem",

@@ -62,7 +62,7 @@
         "ticker_text_2": {
           "type": "text",
           "settings": {
-            "text": "<p>Sweetened only with dates</p>",
+            "text": "<p>Sweetened only with date syrup</p>",
             "type_preset": "paragraph",
             "width": "fit-content",
             "max_width": "none",
@@ -76,7 +76,7 @@
         "ticker_text_3": {
           "type": "text",
           "settings": {
-            "text": "<p>Built for training days and desk days</p>",
+            "text": "<p>For training days and work days</p>",
             "type_preset": "paragraph",
             "width": "fit-content",
             "max_width": "none",
@@ -103,8 +103,8 @@
       "type": "kernel-product",
       "settings": {
         "eyebrow": "Eight whole ingredients",
-        "status_note": "One email when the first batch is ready.",
-        "reassurance": "One email at launch. Nothing else.",
+        "status_note": "Daily Blend is not on sale yet.",
+        "reassurance": "We'll email you when it's available to order.",
         "show_view_link": true,
         "coming_soon_heading": "",
         "coming_soon_button": "Email me at launch",
@@ -112,7 +112,7 @@
         "padding-block-start": 72,
         "padding-block-end": 88,
         "product": "daily-blend-granola",
-        "trust_line": "Unsubscribe anytime.",
+        "trust_line": "Unsubscribe at any time.",
         "offer_title": "Join the waitlist",
         "offer_tag": "First access",
         "benefits_heading": "In every 350g bag:",
@@ -201,7 +201,7 @@
           "type": "detail",
           "settings": {
             "heading": "Ingredients",
-            "content": "<p>Jumbo rolled <strong>oats</strong>, <strong>almonds</strong>, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup, coconut oil. That's the complete list.</p><p>Allergens in bold.</p>",
+            "content": "<p>Jumbo rolled <strong>oats</strong>, <strong>almonds</strong>, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup, coconut oil. There are no other ingredients.</p><p>Allergens are shown in bold.</p>",
             "open": true
           }
         },
@@ -278,8 +278,8 @@
     "kernel_tiles": {
       "type": "kernel-tiles",
       "settings": {
-        "heading": "Built for <em>every</em> session.",
-        "text": "<p>For people who fit the training in around everything else.</p>",
+        "heading": "When to <em>eat it</em>.",
+        "text": "<p>Daily Blend is made for people who train around a full working week.</p>",
         "color_scheme": "scheme-2",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -334,8 +334,8 @@
       "settings": {
         "rating_value": "",
         "rating_count": "",
-        "heading": "Tried by the <em>first</em> few.",
-        "text": "<p>What our early tasters said about the test batch.</p>",
+        "heading": "Early taster <em>reviews</em>.",
+        "text": "<p>Comments from people who tried the test batch.</p>",
         "product": "daily-blend-granola",
         "review_for_label": "Review for",
         "shop_label": "Shop",
@@ -444,7 +444,7 @@
         "text_125": {
           "type": "text",
           "settings": {
-            "text": "<h2>Real food, <em>trained</em> harder.</h2>",
+            "text": "<h2>Eat it at home, at work or <em>outdoors</em>.</h2>",
             "type_preset": "h2",
             "width": "100%",
             "max_width": "normal",
@@ -454,7 +454,7 @@
         "text_126": {
           "type": "text",
           "settings": {
-            "text": "<p>Eight whole ingredients for the gym before work, the desk after, and the hill at the weekend.</p>",
+            "text": "<p>Have it with yoghurt or milk before an early session, at your desk, or by the handful on a long day out.</p>",
             "type_preset": "paragraph",
             "width": "100%",
             "max_width": "narrow",
@@ -480,9 +480,9 @@
     "kernel_ingredients": {
       "type": "kernel-ingredients",
       "settings": {
-        "eyebrow": "The full list",
-        "heading": "Everything in it <em>grew</em>.",
-        "text": "<p>Eight ingredients. If it didn't grow somewhere, it isn't in the bag.</p>",
+        "eyebrow": "Ingredients",
+        "heading": "The full ingredient <em>list</em>.",
+        "text": "<p>Daily Blend contains these eight ingredients and nothing else.</p>",
         "image": "shopify://shop_images/kernel-x-seeds-board.jpg",
         "color_scheme": "scheme-1",
         "padding-block-start": 88,
@@ -542,7 +542,7 @@
           "type": "ingredient",
           "settings": {
             "name": "Coconut oil",
-            "note": "For the bake"
+            "note": "Oil for baking"
           }
         }
       },
@@ -561,7 +561,7 @@
       "type": "kernel-faq",
       "settings": {
         "heading": "Questions, <em>answered</em>.",
-        "text": "<p>Anything else? Get in touch and we'll reply ourselves.</p>",
+        "text": "<p>If your question isn't answered here, email hello@kernelfood.co.</p>",
         "color_scheme": "scheme-2",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -571,7 +571,7 @@
           "type": "question",
           "settings": {
             "question": "When does Daily Blend launch?",
-            "answer": "<p>Soon. Join the waitlist and we'll send one email the day it's ready to order.</p>",
+            "answer": "<p>Daily Blend is not on sale yet. Join the waitlist and we'll email you when it's available to order.</p>",
             "open": true
           }
         },
@@ -579,7 +579,7 @@
           "type": "question",
           "settings": {
             "question": "What's in it?",
-            "answer": "<p>Jumbo rolled oats, almonds, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup and coconut oil. That's the complete list.</p>",
+            "answer": "<p>Jumbo rolled oats, almonds, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup and coconut oil. There are no other ingredients.</p>",
             "open": false
           }
         },
@@ -587,7 +587,7 @@
           "type": "question",
           "settings": {
             "question": "Where does the protein come from?",
-            "answer": "<p>Whole almonds and seeds: hemp, pumpkin, sunflower and chia. No isolates, powders or added protein of any kind.</p>",
+            "answer": "<p>The protein in Daily Blend comes from its oats, almonds and seeds. No protein isolates or protein powders are added.</p>",
             "open": false
           }
         },
@@ -595,7 +595,7 @@
           "type": "question",
           "settings": {
             "question": "How should I eat it?",
-            "answer": "<p>Over Greek yoghurt after a session, with cold milk before an early start, or by the handful at your desk and on the hill.</p>",
+            "answer": "<p>With Greek yoghurt or cold milk, or by the handful straight from the bag.</p>",
             "open": false
           }
         },
@@ -665,7 +665,7 @@
         "text_128": {
           "type": "text",
           "settings": {
-            "text": "<h2>Be first to the <em>bag</em>.</h2>",
+            "text": "<h2>Join the launch <em>waitlist</em>.</h2>",
             "type_preset": "h2",
             "width": "100%",
             "max_width": "normal",
@@ -675,7 +675,7 @@
         "text_129": {
           "type": "text",
           "settings": {
-            "text": "<p>Daily Blend Granola launches soon. Leave your email and we'll send one message when it's ready.</p>",
+            "text": "<p>Leave your email address and we'll tell you when Daily Blend Granola is available to order.</p>",
             "type_preset": "paragraph",
             "width": "100%",
             "max_width": "narrow",
@@ -711,12 +711,13 @@
     "kernel_labels": {
       "type": "kernel-label-compare",
       "settings": {
-        "eyebrow": "Turn the bag over",
-        "heading": "Eight ingredients. <em>That's the list.</em>",
-        "text": "<p>Most protein granolas add a protein ingredient. Ours is made from oats, almonds and four seeds, with nothing added back.</p>",
+        "eyebrow": "Ingredient comparison",
+        "heading": "How the ingredient lists <em>compare</em>.",
+        "text": "<p>The four protein granolas we compared list between 15 and 23 ingredients, including added proteins such as soya protein isolate, pea protein and wheat protein. Daily Blend has eight ingredients and no added protein.</p>",
         "color_scheme": "scheme-2",
         "padding-block-start": 96,
-        "padding-block-end": 96
+        "padding-block-end": 96,
+        "left_out_heading": "Found on their labels, not on ours"
       }
     },
     "kernel_pain": {
