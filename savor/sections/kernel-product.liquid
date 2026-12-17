@@ -156,6 +156,20 @@
           <div class="kernel-product__description rte">{{ product.description }}</div>
         {%- endif -%}
 
+        {%- if section.settings.details_link_label != blank -%}
+          {%- liquid
+            assign details_href = section.settings.details_link
+            if details_href == blank
+              if template.name == 'product'
+                assign details_href = '#nutrition'
+              else
+                assign details_href = product.url | append: '#nutrition'
+              endif
+            endif
+          -%}
+          <a class="kernel-product__details-link" href="{{ details_href }}">{{ section.settings.details_link_label | escape }}</a>
+        {%- endif -%}
+
         {%- assign specs = section.blocks | where: 'type', 'spec' -%}
         {%- if specs.size > 0 -%}
           <ul class="kernel-product__chips" role="list">
@@ -178,6 +192,13 @@
           assign subscribe_on = false
           if has_plans
             if section.settings.subscribe_default or product.requires_selling_plan
+              assign subscribe_on = true
+            endif
+          endif
+          assign demo_plans = false
+          if launch_preview and has_plans == false and section.settings.preview_plans != blank
+            assign demo_plans = true
+            if section.settings.subscribe_default
               assign subscribe_on = true
             endif
           endif
@@ -321,7 +342,7 @@
                 </fieldset>
               {%- endif -%}
 
-              {%- if has_plans -%}
+              {%- if has_plans or demo_plans -%}
                 <div class="kernel-product__plans" role="radiogroup" aria-label="{{ section.settings.purchase_heading | escape }}">
                   <label class="kernel-product__choice kernel-product__offer kernel-product__plan">
                     <input type="radio" name="kp-purchase-{{ section.id }}" value="subscribe" {% if subscribe_on %}checked{% endif %} data-kp-purchase>
@@ -333,8 +354,8 @@
                       <span class="kernel-product__offer-title">{{ section.settings.subscribe_title | escape }}</span>
                       <span class="kernel-product__offer-tag" data-kp-save hidden></span>
                       <span class="kernel-product__offer-price">
-                        <s class="kernel-product__plan-was" data-kp-plan-was>{{ variant.price | money }}</s>
-                        <span data-kp-plan-price>{% if first_alloc %}{{ first_alloc.price | money }}{% endif %}</span>
+                        <s class="kernel-product__plan-was" data-kp-plan-was{% if demo_plans %} hidden{% endif %}>{{ variant.price | money }}</s>
+                        <span data-kp-plan-price>{% if first_alloc %}{{ first_alloc.price | money }}{% elsif demo_plans %}{{ variant.price | money }}{% endif %}</span>
                       </span>
                     </span>
                     <span class="kernel-product__plan-body">
@@ -355,11 +376,19 @@
                       <span class="kernel-product__plan-select">
                         <label class="visually-hidden" for="KernelPlan-{{ section.id }}">{{ section.settings.frequency_label | escape }}</label>
                         <select id="KernelPlan-{{ section.id }}" name="selling_plan" class="kernel-product__select" data-kp-plan {% unless subscribe_on %}disabled{% endunless %}>
-                          {%- for group in product.selling_plan_groups -%}
-                            {%- for plan in group.selling_plans -%}
-                              <option value="{{ plan.id }}" {% if first_alloc and first_alloc.selling_plan.id == plan.id %}selected{% endif %}>{{ plan.name | escape }}</option>
+                          {%- if demo_plans -%}
+                            {%- assign demo_lines = section.settings.preview_plans | newline_to_br | split: '<br />' -%}
+                            {%- for line in demo_lines -%}
+                              {%- assign line_text = line | strip -%}
+                              {%- if line_text != blank -%}<option value="">{{ line_text | escape }}</option>{%- endif -%}
                             {%- endfor -%}
-                          {%- endfor -%}
+                          {%- else -%}
+                            {%- for group in product.selling_plan_groups -%}
+                              {%- for plan in group.selling_plans -%}
+                                <option value="{{ plan.id }}" {% if first_alloc and first_alloc.selling_plan.id == plan.id %}selected{% endif %}>{{ plan.name | escape }}</option>
+                              {%- endfor -%}
+                            {%- endfor -%}
+                          {%- endif -%}
                         </select>
                       </span>
                     </span>
@@ -376,6 +405,9 @@
                     </label>
                   {%- endunless -%}
                 </div>
+                {%- if demo_plans and section.settings.preview_plans_note != blank -%}
+                  <p class="kernel-product__preview-note">{{ section.settings.preview_plans_note | escape }}</p>
+                {%- endif -%}
               {%- else -%}
                 <div class="kernel-product__offer">
                   <div class="kernel-product__offer-head">
@@ -828,6 +860,20 @@
     font-family: var(--font-heading--family);
     font-size: 1.75rem;
     opacity: 0.5;
+  }
+
+  .kernel-product__details-link {
+    display: inline-block;
+    margin-block-start: -4px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-foreground-heading);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .kernel-product__details-link:hover {
+    color: var(--color-primary);
   }
 
   .kernel-product__description {
@@ -1329,6 +1375,10 @@
     { "type": "text", "id": "launch_dispatch", "label": "Dispatch row", "info": "Only shown when filled in." },
     { "type": "text", "id": "guarantee_line", "label": "Guarantee line (after launch)", "info": "Make sure this matches your refund policy." },
     { "type": "text", "id": "preview_note", "label": "Launch preview note", "default": "Preview only. Ordering opens at launch." },
+    { "type": "textarea", "id": "preview_plans", "label": "Preview delivery options", "info": "Launch preview only. Shows the subscription card with these options before a real subscription plan exists. One per line." },
+    { "type": "text", "id": "preview_plans_note", "label": "Preview subscription note", "default": "Preview: delivery options and any subscription discount will come from your subscription plan." },
+    { "type": "text", "id": "details_link_label", "label": "Nutrition and ingredients link", "info": "Shown under the description. Opens the nutrition and ingredients panel on the product page." },
+    { "type": "url", "id": "details_link", "label": "Nutrition and ingredients link target", "info": "Leave empty to open the panel." },
     { "type": "header", "content": "Layout" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
     { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },

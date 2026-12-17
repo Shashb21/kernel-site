@@ -1,11 +1,23 @@
 {% comment %}
   Section contract.
-  Ingredient tiles: heading on one side, a short line and button on the other, then one
-  rounded tile per ingredient with its name and one factual line. Tiles without an
-  image show a grey placeholder describing the photo needed. No health claims.
+  Ingredient tiles: heading on one side, a short line and a "Nutrition and ingredients"
+  button on the other, then a scrolling row of rounded tiles (one per ingredient) with
+  its name, a short tag and one factual line, plus arrow buttons and a progress bar.
+  The button opens a panel with tabs for the full ingredient list, the nutrition table
+  and allergens. Tiles without an image show a grey placeholder describing the photo
+  needed. No health claims in tile lines.
   @example
   <!-- templates/product.json: { "type": "kernel-arches" } -->
 {% endcomment %}
+
+{%- liquid
+  assign panel_id = 'KernelNutrition-' | append: section.id
+  assign rows = section.settings.nutrition_rows | newline_to_br | split: '<br />'
+  assign has_panel = false
+  if section.settings.panel_button != blank
+    assign has_panel = true
+  endif
+-%}
 
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
 <div
@@ -14,39 +26,197 @@
   style="--kar-pad-start: {{ section.settings['padding-block-start'] }}px; --kar-pad-end: {{ section.settings['padding-block-end'] }}px;"
 >
   <div class="kernel-ar__header">
-    {%- if section.settings.heading != blank -%}
-      <h2 class="kernel-ar__heading">{{ section.settings.heading }}</h2>
-    {%- endif -%}
+    <div class="kernel-ar__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="k-label kernel-ar__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="kernel-ar__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
     <div class="kernel-ar__aside">
       {%- if section.settings.text != blank -%}
         <div class="kernel-ar__text">{{ section.settings.text }}</div>
       {%- endif -%}
-      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
-        <a class="button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- if has_panel -%}
+        <button type="button" class="button kernel-ar__open" data-kar-open="{{ panel_id }}" aria-haspopup="dialog">
+          {{- section.settings.panel_button | escape -}}
+        </button>
       {%- endif -%}
     </div>
   </div>
 
   {%- if section.blocks.size > 0 -%}
-    <ol class="kernel-ar__list">
-      {%- for block in section.blocks -%}
-        <li class="kernel-ar__item" {{ block.shopify_attributes }}>
-          <div class="kernel-ar__arch">
-            {%- if block.settings.image != blank -%}
-              {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', widths: '300, 450, 600', alt: block.settings.name }}
-            {%- else -%}
-              {% render 'kernel-placeholder', text: block.settings.placeholder %}
+    <div class="kernel-ar__rail">
+      <ol class="kernel-ar__list" data-kar-track>
+        {%- for block in section.blocks -%}
+          <li class="kernel-ar__item" {{ block.shopify_attributes }}>
+            <div class="kernel-ar__arch">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 22vw, 60vw', widths: '300, 450, 600', alt: block.settings.name }}
+              {%- else -%}
+                {% render 'kernel-placeholder', text: block.settings.placeholder %}
+              {%- endif -%}
+            </div>
+            <h3 class="kernel-ar__name">{{ block.settings.name | escape }}</h3>
+            {%- if block.settings.note != blank -%}
+              <p class="k-label kernel-ar__tag">{{ block.settings.note | escape }}</p>
             {%- endif -%}
-          </div>
-          <h3 class="kernel-ar__name">{{ block.settings.name | escape }}</h3>
-          {%- if block.settings.text != blank -%}
-            <p class="kernel-ar__note">{{ block.settings.text | escape }}</p>
+            {%- if block.settings.text != blank -%}
+              <p class="kernel-ar__line">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+      <div class="kernel-ar__controls">
+        <div class="kernel-ar__progress" aria-hidden="true"><span data-kar-bar></span></div>
+        <div class="kernel-ar__arrows">
+          <button type="button" class="kernel-ar__arrow" data-kar-prev aria-label="Previous ingredients">
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="kernel-ar__arrow" data-kar-next aria-label="Next ingredients">
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if has_panel -%}
+    <dialog class="kernel-ar__dialog color-{{ section.settings.panel_color_scheme }}" id="{{ panel_id }}" aria-labelledby="{{ panel_id }}-title">
+      <div class="kernel-ar__panel">
+        <div class="kernel-ar__panel-head">
+          <h2 class="kernel-ar__panel-title" id="{{ panel_id }}-title">{{ section.settings.panel_title | escape }}</h2>
+          <button type="button" class="kernel-ar__close" data-kar-close aria-label="Close">
+            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="kernel-ar__tabs" role="tablist" aria-label="{{ section.settings.panel_title | escape }}">
+          <button type="button" role="tab" class="kernel-ar__tab" id="{{ panel_id }}-tab-1" aria-controls="{{ panel_id }}-pane-1" aria-selected="true" data-kar-tab>{{ section.settings.tab_ingredients | escape }}</button>
+          <button type="button" role="tab" class="kernel-ar__tab" id="{{ panel_id }}-tab-2" aria-controls="{{ panel_id }}-pane-2" aria-selected="false" tabindex="-1" data-kar-tab>{{ section.settings.tab_nutrition | escape }}</button>
+          <button type="button" role="tab" class="kernel-ar__tab" id="{{ panel_id }}-tab-3" aria-controls="{{ panel_id }}-pane-3" aria-selected="false" tabindex="-1" data-kar-tab>{{ section.settings.tab_allergens | escape }}</button>
+        </div>
+
+        <div class="kernel-ar__pane rte" role="tabpanel" id="{{ panel_id }}-pane-1" aria-labelledby="{{ panel_id }}-tab-1">
+          {{ section.settings.ingredients_text }}
+        </div>
+
+        <div class="kernel-ar__pane" role="tabpanel" id="{{ panel_id }}-pane-2" aria-labelledby="{{ panel_id }}-tab-2" hidden>
+          <table class="kernel-ar__nutrition">
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">{{ section.settings.tab_nutrition | escape }}</span></th>
+                <th scope="col">{{ section.settings.nutrition_col_1 | escape }}</th>
+                {%- if section.settings.nutrition_col_2 != blank -%}
+                  <th scope="col">{{ section.settings.nutrition_col_2 | escape }}</th>
+                {%- endif -%}
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in rows -%}
+                {%- assign cells = row | strip | split: '|' -%}
+                {%- if cells.size > 0 -%}
+                  {%- assign label = cells[0] | strip -%}
+                  {%- if label != blank -%}
+                    {%- assign v1 = cells[1] | strip -%}
+                    {%- assign v2 = cells[2] | strip -%}
+                    <tr{% if label contains 'of which' %} class="kernel-ar__sub"{% endif %}>
+                      <th scope="row">{{ label | escape }}</th>
+                      <td>{{ v1 | default: '–' | escape }}</td>
+                      {%- if section.settings.nutrition_col_2 != blank -%}
+                        <td>{{ v2 | default: '–' | escape }}</td>
+                      {%- endif -%}
+                    </tr>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </tbody>
+          </table>
+          {%- if section.settings.nutrition_note != blank -%}
+            <p class="kernel-ar__note">{{ section.settings.nutrition_note | escape }}</p>
           {%- endif -%}
-        </li>
-      {%- endfor -%}
-    </ol>
+        </div>
+
+        <div class="kernel-ar__pane rte" role="tabpanel" id="{{ panel_id }}-pane-3" aria-labelledby="{{ panel_id }}-tab-3" hidden>
+          {{ section.settings.allergens_text }}
+        </div>
+      </div>
+    </dialog>
   {%- endif -%}
 </div>
+
+<script>
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    if (!root || root.dataset.karReady) return;
+    root.dataset.karReady = 'true';
+
+    const track = root.querySelector('[data-kar-track]');
+    const bar = root.querySelector('[data-kar-bar]');
+    const prev = root.querySelector('[data-kar-prev]');
+    const next = root.querySelector('[data-kar-next]');
+    if (track) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const step = () => {
+        const item = track.querySelector('.kernel-ar__item');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return item ? item.getBoundingClientRect().width + gap : track.clientWidth;
+      };
+      const update = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        const visible = track.scrollWidth > 0 ? Math.max(track.clientWidth / track.scrollWidth, 0.12) : 1;
+        const ratio = max > 0 ? track.scrollLeft / max : 0;
+        if (bar) {
+          bar.style.width = visible * 100 + '%';
+          bar.style.transform = 'translateX(' + ratio * (1 / visible - 1) * 100 + '%)';
+        }
+        if (prev) prev.disabled = track.scrollLeft <= 2;
+        if (next) next.disabled = track.scrollLeft >= max - 2;
+        root.classList.toggle('kernel-ar--static', max <= 2);
+      };
+      prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+      next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+
+    const opener = root.querySelector('[data-kar-open]');
+    const dialog = opener ? document.getElementById(opener.dataset.karOpen) : null;
+    if (opener && dialog && typeof dialog.showModal === 'function') {
+      opener.addEventListener('click', () => dialog.showModal());
+      dialog.querySelector('[data-kar-close]')?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+      const tabs = [...dialog.querySelectorAll('[data-kar-tab]')];
+      const select = (tab, focus) => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(t, false));
+        t.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length], true);
+          if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length], true);
+        });
+      });
+      const openPanel = () => { select(tabs[0], false); if (!dialog.open) dialog.showModal(); };
+      if (location.hash === '#nutrition') openPanel();
+      window.addEventListener('hashchange', () => { if (location.hash === '#nutrition') openPanel(); });
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href$="#nutrition"]');
+        if (!link || link.pathname !== location.pathname) return;
+        e.preventDefault();
+        openPanel();
+      });
+    }
+  })();
+</script>
 
 {% stylesheet %}
   .kernel-ar {
@@ -57,7 +227,16 @@
   .kernel-ar__header {
     display: grid;
     gap: 20px;
-    margin-block-end: 40px;
+    margin-block-end: 36px;
+  }
+
+  .kernel-ar__intro {
+    display: grid;
+    gap: 12px;
+  }
+
+  .kernel-ar__eyebrow {
+    margin: 0;
   }
 
   .kernel-ar__heading {
@@ -89,8 +268,8 @@
   .kernel-ar__list {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 44%;
-    gap: 16px;
+    grid-auto-columns: 62%;
+    column-gap: 16px;
     margin: 0;
     padding: 0 0 4px;
     list-style: none;
@@ -113,7 +292,7 @@
   .kernel-ar__arch {
     position: relative;
     aspect-ratio: 2 / 3;
-    margin-block-end: 8px;
+    margin-block-end: 10px;
     overflow: hidden;
     border-radius: 999px;
     background: rgb(var(--color-foreground-rgb) / 0.06);
@@ -142,26 +321,215 @@
 
   .kernel-ar__name {
     margin: 0;
-    font-family: var(--font-body--family);
-    font-size: 1rem;
-    font-weight: 500;
+    font-family: var(--font-heading--family);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.15;
     color: var(--color-foreground-heading);
   }
 
-  .kernel-ar__note {
+  .kernel-ar__tag {
     margin: 0;
+    color: var(--color-primary);
+  }
+
+  .kernel-ar__line {
+    margin: 2px 0 0;
+    max-width: 32ch;
     font-size: 0.875rem;
-    line-height: 1.45;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  .kernel-ar__controls {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-block-start: 28px;
+  }
+
+  .kernel-ar--static .kernel-ar__controls {
+    display: none;
+  }
+
+  .kernel-ar__progress {
+    position: relative;
+    flex: 1 1 auto;
+    height: 2px;
+    overflow: hidden;
+    background: rgb(var(--color-foreground-rgb) / 0.14);
+  }
+
+  .kernel-ar__progress span {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 25%;
+    background: var(--color-foreground);
+    transition: transform 200ms var(--k-ease, ease);
+  }
+
+  .kernel-ar__arrows {
+    display: flex;
+    gap: 8px;
+  }
+
+  .kernel-ar__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.4);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-foreground);
+    cursor: pointer;
+  }
+
+  .kernel-ar__arrow:hover:not(:disabled) {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .kernel-ar__arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .kernel-ar__dialog {
+    width: min(720px, calc(100vw - 32px));
+    max-height: min(86vh, 900px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    overflow: auto;
+  }
+
+  .kernel-ar__dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+
+  .kernel-ar__panel {
+    padding: 24px 20px 28px;
+  }
+
+  .kernel-ar__panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-block-end: 16px;
+  }
+
+  .kernel-ar__panel-title {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: 2rem;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-ar__close {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(var(--color-foreground-rgb) / 0.08);
+    color: var(--color-foreground);
+    cursor: pointer;
+  }
+
+  .kernel-ar__tabs {
+    display: flex;
+    gap: 6px;
+    margin-block-end: 20px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgb(var(--color-foreground-rgb) / 0.07);
+  }
+
+  .kernel-ar__tab {
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-foreground);
+    font: inherit;
+    font-size: var(--k-label-size, 0.75rem);
+    letter-spacing: var(--k-label-tracking, 0.08em);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .kernel-ar__tab[aria-selected='true'] {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .kernel-ar__pane {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .kernel-ar__pane p {
+    margin: 0 0 12px;
+  }
+
+  .kernel-ar__nutrition {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .kernel-ar__nutrition th,
+  .kernel-ar__nutrition td {
+    padding: 10px 8px;
+    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / 0.14);
+    text-align: end;
+    font-weight: 400;
+  }
+
+  .kernel-ar__nutrition thead th {
+    font-weight: 500;
+    border-block-end-color: var(--color-foreground);
+  }
+
+  .kernel-ar__nutrition tbody th {
+    text-align: start;
+    font-weight: 500;
+  }
+
+  .kernel-ar__nutrition .kernel-ar__sub th {
+    padding-inline-start: 20px;
+    font-weight: 400;
+  }
+
+  .kernel-ar__note {
+    margin: 14px 0 0;
+    font-size: 0.8125rem;
     opacity: 0.75;
   }
 
   @media screen and (min-width: 750px) {
     .kernel-ar__list {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-columns: auto;
-      gap: 40px 24px;
-      overflow: visible;
+      grid-auto-columns: calc((100% - 3 * 20px) / 3.4);
+      column-gap: 20px;
+    }
+
+    .kernel-ar__panel {
+      padding: 32px 36px 36px;
     }
   }
 
@@ -176,6 +544,11 @@
       justify-items: end;
       text-align: end;
     }
+
+    .kernel-ar__list {
+      grid-auto-columns: calc((100% - 3 * 24px) / 4.3);
+      column-gap: 24px;
+    }
   }
 {% endstylesheet %}
 
@@ -184,11 +557,23 @@
   "name": "Kernel ingredient tiles",
   "class": "kernel-ar-section",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block.", "default": "Made with eight whole <em>ingredients</em>." },
     { "type": "richtext", "id": "text", "label": "Text" },
-    { "type": "text", "id": "button_label", "label": "Button label" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
-    { "type": "text", "id": "anchor", "label": "Anchor", "default": "ingredients", "info": "Links ending #ingredients jump here." },
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "ingredients", "info": "Links ending #ingredients jump here. Links ending #nutrition open the panel." },
+    { "type": "header", "content": "Nutrition and ingredients panel" },
+    { "type": "text", "id": "panel_button", "label": "Button label", "default": "Nutrition and ingredients", "info": "Leave empty to hide the button and panel." },
+    { "type": "text", "id": "panel_title", "label": "Panel title", "default": "Nutrition and ingredients" },
+    { "type": "text", "id": "tab_ingredients", "label": "Ingredients tab", "default": "Ingredients" },
+    { "type": "text", "id": "tab_nutrition", "label": "Nutrition tab", "default": "Nutrition" },
+    { "type": "text", "id": "tab_allergens", "label": "Allergens tab", "default": "Allergens" },
+    { "type": "richtext", "id": "ingredients_text", "label": "Full ingredient list", "info": "Put allergens in bold.", "default": "<p>Jumbo rolled <strong>oats</strong>, <strong>almonds</strong>, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup, coconut oil.</p>" },
+    { "type": "text", "id": "nutrition_col_1", "label": "Nutrition column 1", "default": "Per 100g" },
+    { "type": "text", "id": "nutrition_col_2", "label": "Nutrition column 2", "default": "Per serving" },
+    { "type": "textarea", "id": "nutrition_rows", "label": "Nutrition rows", "info": "One row per line: Name | column 1 | column 2. Start a name with 'of which' to indent it.", "default": "Energy | – | –\nFat | – | –\nof which saturates | – | –\nCarbohydrate | – | –\nof which sugars | – | –\nFibre | – | –\nProtein | – | –\nSalt | – | –" },
+    { "type": "text", "id": "nutrition_note", "label": "Nutrition note", "default": "Lab analysis is in progress. Figures will be published here before launch." },
+    { "type": "richtext", "id": "allergens_text", "label": "Allergens", "default": "<p>Contains <strong>almonds</strong> (tree nuts) and <strong>oats</strong>.</p>" },
+    { "type": "color_scheme", "id": "panel_color_scheme", "label": "Panel color scheme", "default": "scheme-5" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-8" },
     { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 }
@@ -201,6 +586,7 @@
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "textarea", "id": "placeholder", "label": "Placeholder description", "info": "Shown in a grey box until an image is chosen.", "default": "Studio photo of the ingredient on a plain background" },
         { "type": "text", "id": "name", "label": "Name", "default": "Ingredient" },
+        { "type": "text", "id": "note", "label": "Tag", "info": "Short label under the name, for example Whole grain." },
         { "type": "text", "id": "text", "label": "Line", "default": "One factual line." }
       ]
     }

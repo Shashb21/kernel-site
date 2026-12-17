@@ -38,7 +38,8 @@
         "facts_ingredients": "8: oats, almonds, hemp, pumpkin, sunflower and chia seeds, date syrup, coconut oil",
         "facts_sweetener": "Date syrup only",
         "facts_allergens": "Contains almonds (tree nuts) and oats",
-        "launch_delivery": "UK standard £4.99, free on orders of £50 or more. Express £6.99."
+        "launch_delivery": "UK standard £4.99, free on orders of £50 or more. Express £6.99.",
+        "details_link_label": "Nutrition and ingredients"
       },
       "blocks": {
         "benefit_0": {
@@ -51,7 +52,7 @@
         "benefit_1": {
           "type": "benefit",
           "settings": {
-            "text": "Isolates, gums or flavourings",
+            "text": "Ultra-processed ingredients",
             "value": "0"
           }
         },
@@ -240,6 +241,20 @@
         "ticker_div_3": {
           "type": "_divider",
           "settings": {}
+        },
+        "ticker_text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>No ultra-processed ingredients</p>",
+            "type_preset": "paragraph",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left"
+          }
+        },
+        "ticker_div_4": {
+          "type": "_divider",
+          "settings": {}
         }
       },
       "block_order": [
@@ -247,6 +262,8 @@
         "ticker_div_0",
         "ticker_text_1",
         "ticker_div_1",
+        "ticker_text_4",
+        "ticker_div_4",
         "ticker_text_2",
         "ticker_div_2",
         "ticker_text_3",
@@ -297,7 +314,7 @@
           "type": "stat",
           "settings": {
             "value": "0",
-            "label": "Gums, flavourings or emulsifiers"
+            "label": "Ultra-processed ingredients"
           }
         },
         "stat_5": {
@@ -320,9 +337,22 @@
     "kernel_arches": {
       "type": "kernel-arches",
       "settings": {
+        "eyebrow": "Ingredients",
         "heading": "Made with eight whole <em>ingredients</em>.",
-        "text": "<p>Daily Blend contains these eight ingredients and nothing else. It contains almonds (tree nuts) and oats.</p>",
+        "text": "<p>Daily Blend contains these eight ingredients and nothing else. None of them is an ultra-processed ingredient.</p>",
         "anchor": "ingredients",
+        "panel_button": "Nutrition and ingredients",
+        "panel_title": "Nutrition and ingredients",
+        "tab_ingredients": "Ingredients",
+        "tab_nutrition": "Nutrition",
+        "tab_allergens": "Allergens",
+        "ingredients_text": "<p>Jumbo rolled <strong>oats</strong>, <strong>almonds</strong>, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup, coconut oil.</p><p>There are no other ingredients: no protein isolates, added fibres, gums, flavourings, emulsifiers or sweeteners.</p><p>Allergens are shown in bold.</p>",
+        "nutrition_col_1": "Per 100g",
+        "nutrition_col_2": "Per serving",
+        "nutrition_rows": "Energy (kJ / kcal) | – | –\nFat | – | –\nof which saturates | – | –\nCarbohydrate | – | –\nof which sugars | – | –\nFibre | – | –\nProtein | – | –\nSalt | – | –",
+        "nutrition_note": "Lab analysis is in progress. The full nutrition table and serving size will be published here before launch.",
+        "allergens_text": "<p>Contains <strong>almonds</strong> (tree nuts) and <strong>oats</strong>.</p><p>Full allergen and facility information will be confirmed on the pack at launch.</p>",
+        "panel_color_scheme": "scheme-5",
         "color_scheme": "scheme-8",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -332,7 +362,8 @@
           "type": "ingredient",
           "settings": {
             "name": "Jumbo rolled oats",
-            "text": "Whole grain",
+            "note": "Whole grain",
+            "text": "Whole oat grains rolled into large flakes. The base of every cluster.",
             "placeholder": "Jumbo rolled oats, studio shot on a plain background"
           }
         },
@@ -340,7 +371,8 @@
           "type": "ingredient",
           "settings": {
             "name": "Almonds",
-            "text": "Tree nut",
+            "note": "Tree nut",
+            "text": "Shown in bold on the label as an allergen.",
             "placeholder": "Almonds, studio shot on a plain background"
           }
         },
@@ -348,7 +380,8 @@
           "type": "ingredient",
           "settings": {
             "name": "Hemp seeds",
-            "text": "Seed, 1 of 4",
+            "note": "Seed 1 of 4",
+            "text": "Seeds from the hemp plant.",
             "placeholder": "Hemp seeds, studio shot on a plain background"
           }
         },
@@ -356,7 +389,8 @@
           "type": "ingredient",
           "settings": {
             "name": "Pumpkin seeds",
-            "text": "Seed, 2 of 4",
+            "note": "Seed 2 of 4",
+            "text": "The green seeds from inside pumpkins.",
             "placeholder": "Pumpkin seeds, studio shot on a plain background"
           }
         },
@@ -364,7 +398,8 @@
           "type": "ingredient",
           "settings": {
             "name": "Sunflower seeds",
-            "text": "Seed, 3 of 4",
+            "note": "Seed 3 of 4",
+            "text": "Seeds from the sunflower head.",
             "placeholder": "Sunflower seeds, studio shot on a plain background"
           }
         },
@@ -372,7 +407,8 @@
           "type": "ingredient",
           "settings": {
             "name": "Chia seeds",
-            "text": "Seed, 4 of 4",
+            "note": "Seed 4 of 4",
+            "text": "Small seeds from the chia plant.",
             "placeholder": "Chia seeds, studio shot on a plain background"
           }
         },
@@ -380,7 +416,8 @@
           "type": "ingredient",
           "settings": {
             "name": "Date syrup",
-            "text": "The only sweetener",
+            "note": "Sweetener",
+            "text": "Made from dates. The only sweetener in Daily Blend.",
             "placeholder": "Date syrup, studio shot on a plain background"
           }
         },
@@ -388,7 +425,8 @@
           "type": "ingredient",
           "settings": {
             "name": "Coconut oil",
-            "text": "Oil for baking",
+            "note": "Oil",
+            "text": "Oil from coconuts, used to bake the clusters.",
             "placeholder": "Coconut oil, studio shot on a plain background"
           }
         }
@@ -425,8 +463,8 @@
           "type": "benefit",
           "settings": {
             "icon": "no",
-            "title": "No isolates",
-            "text": "Protein from oats, almonds and seeds."
+            "title": "No UPF ingredients",
+            "text": "No isolates, gums, flavourings or emulsifiers."
           }
         },
         "benefit_2": {
@@ -529,9 +567,21 @@
       "settings": {
         "eyebrow": "Ingredient comparison",
         "heading": "How Daily Blend <em>compares</em>.",
-        "ours_label": "Daily Blend",
-        "theirs_label": "Typical protein granola",
-        "footnote": "Based on the ingredient lists of four widely sold UK protein granolas (Ocado, December 2026).",
+        "text": "<p>Daily Blend next to four protein granolas sold in the UK, taken from the ingredient lists on their labels.</p>",
+        "show_image": true,
+        "swipe_hint": "Swipe to compare",
+        "col_1_label": "Daily Blend",
+        "col_1_note": "Kernel",
+        "col_2_label": "Protein granola A",
+        "col_2_note": "",
+        "col_3_label": "Protein granola B",
+        "col_3_note": "",
+        "col_4_label": "Protein granola C",
+        "col_4_note": "",
+        "col_5_label": "Protein granola D",
+        "col_5_note": "",
+        "footnote": "<p>Protein granolas A to D are four protein granolas sold on Ocado. Values are taken from the ingredient lists on their Ocado product pages, checked on 11 December 2026. Each different ingredient is counted once, including those inside compound ingredients such as chocolate.</p><p>*Ultra-processed ingredients here means ingredients the NOVA food classification lists as markers of ultra-processed food, such as protein isolates, gluten, fructose, dextrose, flavourings, emulsifiers and sweeteners.</p>",
+        "anchor": "compare",
         "color_scheme": "scheme-2",
         "highlight_scheme": "scheme-3",
         "padding-block-start": 88,
@@ -542,32 +592,77 @@
           "type": "row",
           "settings": {
             "label": "Ingredients",
-            "ours": "8",
-            "theirs": "15 to 23"
+            "value_1": "8",
+            "value_2": "20",
+            "value_3": "15",
+            "value_4": "18",
+            "value_5": "23"
           }
         },
         "row_1": {
           "type": "row",
           "settings": {
             "label": "Added protein",
-            "ours": "None. Protein comes from oats, almonds and seeds.",
-            "theirs": "Soya protein isolate, pea protein or wheat protein"
+            "value_1": "None",
+            "value_2": "Soya protein isolate",
+            "value_3": "Pea protein",
+            "value_4": "Wheat gluten",
+            "value_5": "Wheat protein"
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
-            "label": "Sweetener",
-            "ours": "Date syrup only",
-            "theirs": "Some use sucralose, maltitol or glucose syrup"
+            "label": "Sweeteners and sugars",
+            "value_1": "Date syrup",
+            "value_2": "Apple juice concentrate, brown rice syrup, black treacle, fructose",
+            "value_3": "Date syrup, maple syrup, sugar",
+            "value_4": "Maltitol, sucralose, barley malt extract",
+            "value_5": "Sugar, glucose syrup, dextrose, caramelised sugar syrup"
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "label": "Flavourings and emulsifiers",
-            "ours": "None",
-            "theirs": "Found on some of the labels we compared"
+            "label": "Added fibre",
+            "value_1": "None",
+            "value_2": "Chicory fibre",
+            "value_3": "None",
+            "value_4": "Soluble corn fibre",
+            "value_5": "None"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Flavourings",
+            "value_1": "None",
+            "value_2": "Natural flavouring",
+            "value_3": "Natural flavouring",
+            "value_4": "Flavourings",
+            "value_5": "Natural flavourings"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Emulsifiers",
+            "value_1": "None",
+            "value_2": "None",
+            "value_3": "Sunflower lecithin",
+            "value_4": "Soya lecithin",
+            "value_5": "Lecithins"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Ultra-processed ingredients*",
+            "value_1": "None",
+            "value_2": "Yes",
+            "value_3": "Yes",
+            "value_4": "Yes",
+            "value_5": "Yes"
           }
         }
       },
@@ -575,7 +670,60 @@
         "row_0",
         "row_1",
         "row_2",
-        "row_3"
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "kernel_subscription": {
+      "type": "kernel-subscription",
+      "settings": {
+        "product": "daily-blend-granola",
+        "eyebrow": "Subscriptions",
+        "heading": "Daily Blend on <em>repeat</em>.",
+        "text": "<p>From launch you'll be able to order Daily Blend once or on a subscription. Choose how often it arrives and change it when you need to.</p>",
+        "perks": "Choose your delivery frequency\nSkip, pause or cancel before your next order is processed\nSave [pct]% on every subscription order",
+        "button_label": "Subscribe",
+        "coming_soon_button": "Email me at launch",
+        "coming_soon_link": "#waitlist",
+        "coming_soon_note": "Subscriptions open at launch.",
+        "anchor": "subscribe",
+        "color_scheme": "scheme-3",
+        "card_color_scheme": "scheme-5",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "step_0": {
+          "type": "step",
+          "settings": {
+            "icon": "bag",
+            "title": "Choose how often",
+            "text": "Pick a delivery frequency when you order."
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "icon": "clock",
+            "title": "Delivered on your schedule",
+            "text": "A new bag is sent each time your order comes round."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "icon": "return",
+            "title": "Change it any time",
+            "text": "Skip, pause or cancel before your next order is processed."
+          }
+        }
+      },
+      "block_order": [
+        "step_0",
+        "step_1",
+        "step_2"
       ]
     },
     "kernel_reviews": {
@@ -589,7 +737,7 @@
         "review_for_label": "Review for",
         "shop_label": "Shop",
         "verified_label": "Early taster",
-        "color_scheme": "scheme-3",
+        "color_scheme": "scheme-1",
         "card_color_scheme": "scheme-5",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -697,7 +845,7 @@
           "type": "question",
           "settings": {
             "question": "Is it ultra-processed?",
-            "answer": "<p>Daily Blend is made by mixing and baking eight whole ingredients. It contains no protein isolates, gums, flavourings or emulsifiers. Definitions of ultra-processed food vary, so we publish the full ingredient list for you to judge.</p>",
+            "answer": "<p>Daily Blend contains no ultra-processed ingredients. It is made by mixing and baking eight ingredients: oats, almonds, four seeds, date syrup and coconut oil. It has no protein isolates, added fibres, gums, flavourings, emulsifiers or sweeteners such as sucralose, which the NOVA food classification lists as markers of ultra-processed food.</p>",
             "open": false
           }
         },
@@ -716,6 +864,22 @@
             "answer": "<p>Keep a bag in a desk drawer, gym bag or rucksack and eat it by the handful, or pour it over yoghurt when you get there.</p>",
             "open": false
           }
+        },
+        "q_s0": {
+          "type": "question",
+          "settings": {
+            "question": "Can I subscribe?",
+            "open": false,
+            "answer": "<p>Yes, from launch. When you order you'll be able to choose a one-time purchase or a subscription, and how often it's delivered.</p>"
+          }
+        },
+        "q_s1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I skip, pause or cancel a subscription?",
+            "open": false,
+            "answer": "<p>Yes. You'll be able to skip, pause or cancel before your next order is processed.</p>"
+          }
         }
       },
       "block_order": [
@@ -723,6 +887,8 @@
         "q_1",
         "q_2",
         "q_3",
+        "q_s0",
+        "q_s1",
         "q_4",
         "q_k0",
         "q_k1",
@@ -753,6 +919,7 @@
     "kernel_benefits",
     "kernel_howto",
     "kernel_compare",
+    "kernel_subscription",
     "kernel_reviews",
     "kernel_faq",
     "kernel_signup"

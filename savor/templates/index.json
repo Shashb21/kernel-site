@@ -123,6 +123,20 @@
         "ticker_div_3": {
           "type": "_divider",
           "settings": {}
+        },
+        "ticker_text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>No ultra-processed ingredients</p>",
+            "type_preset": "paragraph",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left"
+          }
+        },
+        "ticker_div_4": {
+          "type": "_divider",
+          "settings": {}
         }
       },
       "block_order": [
@@ -130,6 +144,8 @@
         "ticker_div_0",
         "ticker_text_1",
         "ticker_div_1",
+        "ticker_text_4",
+        "ticker_div_4",
         "ticker_text_2",
         "ticker_div_2",
         "ticker_text_3",
@@ -175,7 +191,8 @@
         "facts_ingredients": "8: oats, almonds, hemp, pumpkin, sunflower and chia seeds, date syrup, coconut oil",
         "facts_sweetener": "Date syrup only",
         "facts_allergens": "Contains almonds (tree nuts) and oats",
-        "launch_delivery": "UK standard £4.99, free on orders of £50 or more. Express £6.99."
+        "launch_delivery": "UK standard £4.99, free on orders of £50 or more. Express £6.99.",
+        "details_link_label": "Nutrition and ingredients"
       },
       "blocks": {
         "benefit_0": {
@@ -188,7 +205,7 @@
         "benefit_1": {
           "type": "benefit",
           "settings": {
-            "text": "Isolates, gums or flavourings",
+            "text": "Ultra-processed ingredients",
             "value": "0"
           }
         },
@@ -333,8 +350,8 @@
           "type": "benefit",
           "settings": {
             "icon": "no",
-            "title": "No isolates",
-            "text": "Protein from oats, almonds and seeds."
+            "title": "No UPF ingredients",
+            "text": "No isolates, gums, flavourings or emulsifiers."
           }
         },
         "benefit_2": {
@@ -432,8 +449,8 @@
           "type": "card",
           "settings": {
             "size": "normal",
-            "heading": "No gums or <em>flavourings</em>.",
-            "text": "No gums, flavourings or emulsifiers are added.",
+            "heading": "No ultra-processed <em>ingredients</em>.",
+            "text": "No protein isolates, gums, flavourings, emulsifiers or sweeteners such as sucralose. Just the eight ingredients on the label.",
             "placeholder": "The back of the Daily Blend bag showing the full ingredient list"
           }
         }
@@ -444,6 +461,87 @@
         "card_2",
         "card_3",
         "card_4"
+      ]
+    },
+    "kernel_compare": {
+      "type": "kernel-compare-table",
+      "settings": {
+        "eyebrow": "Ingredient comparison",
+        "heading": "Daily Blend against protein <em>granola</em>.",
+        "text": "<p>We read the labels of four protein granolas sold in the UK. This is how their ingredient lists compare with ours.</p>",
+        "product": "daily-blend-granola",
+        "show_image": true,
+        "col_1_label": "Daily Blend",
+        "col_1_note": "Kernel",
+        "col_2_label": "Typical protein granola",
+        "col_2_note": "Four we compared",
+        "col_3_label": "",
+        "col_4_label": "",
+        "col_5_label": "",
+        "footnote": "<p>Based on the ingredient lists of four protein granolas sold on Ocado, checked on 11 December 2026. Each different ingredient is counted once, including those inside compound ingredients such as chocolate.</p><p>*Ultra-processed ingredients here means ingredients the NOVA food classification lists as markers of ultra-processed food, such as protein isolates, gluten, fructose, dextrose, flavourings, emulsifiers and sweeteners.</p><p><a href=\"/products/daily-blend-granola#compare\">See the full comparison</a></p>",
+        "anchor": "compare",
+        "color_scheme": "scheme-2",
+        "highlight_scheme": "scheme-3",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "row_0": {
+          "type": "row",
+          "settings": {
+            "label": "Ingredients",
+            "value_1": "8",
+            "value_2": "15 to 23"
+          }
+        },
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Added protein",
+            "value_1": "None",
+            "value_2": "Soya protein isolate, pea protein, wheat gluten or wheat protein"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Sweeteners and sugars",
+            "value_1": "Date syrup only",
+            "value_2": "Up to four, including sugar, fructose, maltitol and sucralose"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Flavourings",
+            "value_1": "None",
+            "value_2": "In all four"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Emulsifiers",
+            "value_1": "None",
+            "value_2": "In three of the four"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Ultra-processed ingredients*",
+            "value_1": "None",
+            "value_2": "In all four"
+          }
+        }
+      },
+      "block_order": [
+        "row_0",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
       ]
     },
     "kernel_reviews": {
@@ -457,7 +555,7 @@
         "review_for_label": "Review for",
         "shop_label": "Shop",
         "verified_label": "Early taster",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "card_color_scheme": "scheme-5",
         "padding-block-start": 88,
         "padding-block-end": 88
@@ -511,6 +609,56 @@
         "review_4"
       ]
     },
+    "kernel_subscription": {
+      "type": "kernel-subscription",
+      "settings": {
+        "product": "daily-blend-granola",
+        "eyebrow": "Subscriptions",
+        "heading": "Daily Blend on <em>repeat</em>.",
+        "text": "<p>From launch you'll be able to order Daily Blend once or on a subscription. Choose how often it arrives and change it when you need to.</p>",
+        "perks": "Choose your delivery frequency\nSkip, pause or cancel before your next order is processed\nSave [pct]% on every subscription order",
+        "button_label": "Subscribe",
+        "coming_soon_button": "Email me at launch",
+        "coming_soon_link": "#waitlist",
+        "coming_soon_note": "Subscriptions open at launch.",
+        "anchor": "subscribe",
+        "color_scheme": "scheme-3",
+        "card_color_scheme": "scheme-5",
+        "padding-block-start": 88,
+        "padding-block-end": 88
+      },
+      "blocks": {
+        "step_0": {
+          "type": "step",
+          "settings": {
+            "icon": "bag",
+            "title": "Choose how often",
+            "text": "Pick a delivery frequency when you order."
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "icon": "clock",
+            "title": "Delivered on your schedule",
+            "text": "A new bag is sent each time your order comes round."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "icon": "return",
+            "title": "Change it any time",
+            "text": "Skip, pause or cancel before your next order is processed."
+          }
+        }
+      },
+      "block_order": [
+        "step_0",
+        "step_1",
+        "step_2"
+      ]
+    },
     "kernel_promo": {
       "type": "kernel-promo-cards",
       "settings": {
@@ -542,11 +690,11 @@
         "card_2": {
           "type": "card",
           "settings": {
-            "title": "Launch updates",
-            "text": "We'll email you when Daily Blend is available to order.",
-            "button_label": "Email me at launch",
-            "link": "#waitlist",
-            "placeholder": "Man walking up a hill at dawn with a rucksack"
+            "title": "Subscriptions",
+            "text": "Choose how often it arrives. Skip, pause or cancel when you need to.",
+            "button_label": "How it works",
+            "link": "#subscribe",
+            "placeholder": "Daily Blend bag in a delivery box on a doormat, shot from above"
           }
         }
       },
@@ -610,7 +758,7 @@
           "type": "question",
           "settings": {
             "question": "Is it ultra-processed?",
-            "answer": "<p>Daily Blend is made by mixing and baking eight whole ingredients. It contains no protein isolates, gums, flavourings or emulsifiers. Definitions of ultra-processed food vary, so we publish the full ingredient list for you to judge.</p>",
+            "answer": "<p>Daily Blend contains no ultra-processed ingredients. It is made by mixing and baking eight ingredients: oats, almonds, four seeds, date syrup and coconut oil. It has no protein isolates, added fibres, gums, flavourings, emulsifiers or sweeteners such as sucralose, which the NOVA food classification lists as markers of ultra-processed food.</p>",
             "open": false
           }
         },
@@ -629,6 +777,22 @@
             "answer": "<p>Keep a bag in a desk drawer, gym bag or rucksack and eat it by the handful, or pour it over yoghurt when you get there.</p>",
             "open": false
           }
+        },
+        "q_s0": {
+          "type": "question",
+          "settings": {
+            "question": "Can I subscribe?",
+            "open": false,
+            "answer": "<p>Yes, from launch. When you order you'll be able to choose a one-time purchase or a subscription, and how often it's delivered.</p>"
+          }
+        },
+        "q_s1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I skip, pause or cancel a subscription?",
+            "open": false,
+            "answer": "<p>Yes. You'll be able to skip, pause or cancel before your next order is processed.</p>"
+          }
         }
       },
       "block_order": [
@@ -636,6 +800,8 @@
         "q_1",
         "q_2",
         "q_3",
+        "q_s0",
+        "q_s1",
         "q_4",
         "q_k0",
         "q_k1",
@@ -678,7 +844,9 @@
     "kernel_product",
     "kernel_benefits",
     "kernel_bento",
+    "kernel_compare",
     "kernel_reviews",
+    "kernel_subscription",
     "kernel_promo",
     "kernel_faq",
     "kernel_mission",

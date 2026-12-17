@@ -1,0 +1,288 @@
+{% comment %}
+  Section contract.
+  Explains how a Daily Blend subscription works: label, heading, short text and a button
+  on one side; numbered steps (icon, title, one line) on the other; an optional perks row.
+  While the product is tagged coming-soon the button goes to the waitlist and the
+  "coming soon" note shows. Once it's on sale the button goes to the product page and,
+  if the product has a subscription plan with a percentage discount, [pct] in the heading
+  or perks is replaced with it. Only describe what your subscription app actually offers.
+  @example
+  <!-- templates/index.json: { "type": "kernel-subscription" } -->
+{% endcomment %}
+
+{%- liquid
+  assign sub_product = section.settings.product
+  if sub_product == blank and product != blank
+    assign sub_product = product
+  endif
+  assign coming_soon = false
+  if sub_product != blank and sub_product.tags contains 'coming-soon'
+    assign coming_soon = true
+  endif
+  assign has_plans = false
+  assign pct = ''
+  if sub_product != blank and sub_product.selling_plan_groups.size > 0
+    assign has_plans = true
+    for group in sub_product.selling_plan_groups
+      for plan in group.selling_plans
+        assign adj = plan.price_adjustments | first
+        if adj and adj.value_type == 'percentage' and pct == ''
+          assign pct = adj.value
+        endif
+      endfor
+    endfor
+  endif
+  if coming_soon
+    assign cta_label = section.settings.coming_soon_button
+    assign cta_link = section.settings.coming_soon_link | default: '#waitlist'
+  else
+    assign cta_label = section.settings.button_label
+    assign cta_link = section.settings.button_link
+    if cta_link == blank and sub_product != blank
+      assign cta_link = sub_product.url
+    endif
+  endif
+  assign perks = section.settings.perks | newline_to_br | split: '<br />'
+-%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="section section--page-width color-{{ section.settings.color_scheme }} kernel-sub"
+  id="{{ section.settings.anchor | default: 'subscribe' | handleize }}"
+  style="--ksub-pad-start: {{ section.settings['padding-block-start'] }}px; --ksub-pad-end: {{ section.settings['padding-block-end'] }}px;"
+>
+  <div class="kernel-sub__layout">
+    <div class="kernel-sub__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="k-label kernel-sub__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="kernel-sub__heading">{{ section.settings.heading | replace: '[pct]', pct }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="kernel-sub__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if perks.size > 0 and section.settings.perks != blank -%}
+        <ul class="kernel-sub__perks" role="list">
+          {%- for perk in perks -%}
+            {%- assign perk_text = perk | strip -%}
+            {%- if perk_text != blank -%}
+              {%- if perk_text contains '[pct]' and pct == '' -%}{%- continue -%}{%- endif -%}
+              <li class="kernel-sub__perk">
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>{{ perk_text | replace: '[pct]', pct | escape }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <div class="kernel-sub__actions">
+        {%- if cta_label != blank and cta_link != blank -%}
+          <a class="button kernel-sub__button" href="{{ cta_link }}">{{ cta_label | escape }}</a>
+        {%- endif -%}
+        {%- if coming_soon and section.settings.coming_soon_note != blank -%}
+          <p class="kernel-sub__note">{{ section.settings.coming_soon_note | escape }}</p>
+        {%- elsif coming_soon == false and has_plans == false and section.settings.no_plan_note != blank -%}
+          <p class="kernel-sub__note">{{ section.settings.no_plan_note | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <ol class="kernel-sub__steps" role="list">
+        {%- for block in section.blocks -%}
+          <li class="kernel-sub__step color-{{ section.settings.card_color_scheme }}" {{ block.shopify_attributes }}>
+            <span class="kernel-sub__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <span class="kernel-sub__icon">{% render 'kernel-icon', name: block.settings.icon, size: 22 %}</span>
+            <span class="kernel-sub__step-copy">
+              <span class="kernel-sub__step-title">{{ block.settings.title | escape }}</span>
+              {%- if block.settings.text != blank -%}
+                <span class="kernel-sub__step-text">{{ block.settings.text | escape }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .kernel-sub {
+    padding-block: var(--ksub-pad-start, 88px) var(--ksub-pad-end, 88px);
+    scroll-margin-top: 100px;
+  }
+
+  .kernel-sub__layout {
+    display: grid;
+    gap: 36px;
+  }
+
+  .kernel-sub__copy {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 16px;
+  }
+
+  .kernel-sub__eyebrow,
+  .kernel-sub__text p {
+    margin: 0;
+  }
+
+  .kernel-sub__heading {
+    margin: 0;
+    max-width: 16ch;
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: var(--font-h2--size);
+    letter-spacing: -0.01em;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-sub__text {
+    max-width: 44ch;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .kernel-sub__perks {
+    display: grid;
+    gap: 10px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-sub__perk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9375rem;
+  }
+
+  .kernel-sub__perk svg {
+    flex: 0 0 auto;
+    color: var(--color-primary);
+  }
+
+  .kernel-sub__actions {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin-block-start: 8px;
+  }
+
+  .kernel-sub__note {
+    margin: 0;
+    font-size: 0.8125rem;
+    opacity: 0.75;
+  }
+
+  .kernel-sub__steps {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .kernel-sub__step {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .kernel-sub__num {
+    font-family: var(--font-heading--family);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--color-foreground-heading);
+    opacity: 0.45;
+  }
+
+  .kernel-sub__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-background);
+  }
+
+  .kernel-sub__step-copy {
+    display: grid;
+    gap: 4px;
+  }
+
+  .kernel-sub__step-title {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--color-foreground-heading);
+  }
+
+  .kernel-sub__step-text {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  @media screen and (min-width: 990px) {
+    .kernel-sub__layout {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      column-gap: 80px;
+    }
+
+    .kernel-sub__step {
+      padding: 24px 28px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kernel subscription",
+  "class": "kernel-sub-section",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "On product pages the page's product is used." },
+    { "type": "text", "id": "eyebrow", "label": "Label", "default": "Subscriptions" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italicise a word to set it on the accent colour block. [pct] becomes the plan's percentage discount once on sale.", "default": "Daily Blend on <em>repeat</em>." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "perks", "label": "Perks", "info": "One per line. Lines containing [pct] only show once a plan with a percentage discount exists. Only list what your subscription app offers." },
+    { "type": "text", "id": "button_label", "label": "Button label (on sale)", "default": "Subscribe" },
+    { "type": "url", "id": "button_link", "label": "Button link (on sale)", "info": "Defaults to the product page." },
+    { "type": "text", "id": "no_plan_note", "label": "Note when on sale without a plan" },
+    { "type": "text", "id": "coming_soon_button", "label": "Button label (coming soon)", "default": "Email me at launch" },
+    { "type": "text", "id": "coming_soon_link", "label": "Button link (coming soon)", "default": "#waitlist" },
+    { "type": "text", "id": "coming_soon_note", "label": "Note (coming soon)", "default": "Subscriptions open at launch." },
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "subscribe" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
+    { "type": "color_scheme", "id": "card_color_scheme", "label": "Step card color scheme", "default": "scheme-5" },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "bag", "label": "Bag" }, { "value": "clock", "label": "Clock" }, { "value": "return", "label": "Return" }, { "value": "check", "label": "Check" }, { "value": "tag", "label": "Tag" }, { "value": "list", "label": "List" }, { "value": "bowl", "label": "Bowl" } ], "default": "bag" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+        { "type": "text", "id": "text", "label": "Line", "default": "One plain line." }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Kernel subscription", "blocks": [ { "type": "step" }, { "type": "step" }, { "type": "step" } ] }
+  ]
+}
+{% endschema %}
