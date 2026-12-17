@@ -46,6 +46,20 @@
   const splitWords = (el) => {
     if (el.dataset.kSplit) return;
     el.dataset.kSplit = '1';
+    // Keep punctuation that follows a highlighted word on the same line, so
+    // a heading never ends with a full stop on a line of its own.
+    el.querySelectorAll('em, strong').forEach((em) => {
+      const next = em.nextSibling;
+      if (!next || next.nodeType !== 3) return;
+      const lead = next.textContent.match(/^\S+/);
+      if (!lead) return;
+      const glue = document.createElement('span');
+      glue.className = 'k-nb';
+      em.parentNode.insertBefore(glue, em);
+      glue.appendChild(em);
+      glue.appendChild(document.createTextNode(lead[0]));
+      next.textContent = next.textContent.slice(lead[0].length);
+    });
     let i = 0;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const nodes = [];
