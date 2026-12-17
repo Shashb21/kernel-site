@@ -869,14 +869,6 @@
             "text": "Allergen information can be hard to find online. Daily Blend contains oats and almonds (tree nuts). Facility information will be confirmed on the pack at launch."
           }
         },
-        "point_2_2": {
-          "type": "point",
-          "settings": {
-            "icon": "tag",
-            "title": "Price",
-            "text": "Granola made with better ingredients is often priced as a treat. A 350g bag costs [price], with 10% off two bags and 15% off three."
-          }
-        },
         "point_2_3": {
           "type": "point",
           "settings": {
@@ -900,7 +892,6 @@
         "group_2",
         "point_2_0",
         "point_2_1",
-        "point_2_2",
         "point_2_3"
       ],
       "settings": {

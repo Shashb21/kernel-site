@@ -18,7 +18,9 @@
   endif
   assign price_text = ''
   if price_product != blank
-    assign price_text = price_product.selected_or_first_available_variant.price | money
+    unless price_product.tags contains 'coming-soon'
+      assign price_text = price_product.selected_or_first_available_variant.price | money
+    endunless
   endif
 
   assign group_count = 0

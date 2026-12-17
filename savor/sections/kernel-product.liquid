@@ -141,7 +141,7 @@
         <div class="kernel-product__status">
           {%- if coming_soon -%}
             <span class="kernel-product__price">
-              {{- variant.price | money }} &middot; {% unless product.has_only_default_variant %}{{ variant.title | escape }} &middot; {% endunless -%}
+              {%- unless product.has_only_default_variant %}{{ variant.title | escape }} &middot; {% endunless -%}
               {{- 'products.product.coming_soon' | t -}}
             </span>
           {%- else -%}
@@ -461,7 +461,8 @@
           "At a glance": the plain facts a shopper or shopping agent needs, in readable text.
           Product, size, price and availability come from Shopify's product and variant data;
           price per unit only shows when the variant has a unit price. Text rows only show
-          once filled in, so nothing unconfirmed is published.
+          once filled in, so nothing unconfirmed is published. While the product is tagged
+          coming-soon, price, price per unit and delivery charges are not shown.
         {%- endcomment -%}
         {%- if section.settings.show_facts -%}
           {%- liquid
@@ -480,10 +481,12 @@
               {%- unless product.has_only_default_variant -%}
                 <div><dt>{{ product.options.first | escape }}</dt><dd>{{ variant.title | escape }}</dd></div>
               {%- endunless -%}
-              <div><dt>Price</dt><dd>{{ variant.price | money }}</dd></div>
-              {%- if show_unit -%}
-                <div><dt>Price per {% if upm.reference_value != 1 %}{{ upm.reference_value }}{% endif %}{{ upm.reference_unit }}</dt><dd>{{ variant.unit_price | money }}</dd></div>
-              {%- endif -%}
+              {%- unless coming_soon -%}
+                <div><dt>Price</dt><dd>{{ variant.price | money }}</dd></div>
+                {%- if show_unit -%}
+                  <div><dt>Price per {% if upm.reference_value != 1 %}{{ upm.reference_value }}{% endif %}{{ upm.reference_unit }}</dt><dd>{{ variant.unit_price | money }}</dd></div>
+                {%- endif -%}
+              {%- endunless -%}
               <div><dt>Availability</dt><dd>
                 {%- if coming_soon -%}
                   {{ section.settings.facts_coming_soon | default: 'Coming soon' | escape }}
@@ -502,7 +505,7 @@
               {%- if section.settings.facts_allergens != blank -%}
                 <div><dt>Allergens</dt><dd>{{ section.settings.facts_allergens | escape }}</dd></div>
               {%- endif -%}
-              {%- if section.settings.launch_delivery != blank -%}
+              {%- if section.settings.launch_delivery != blank and coming_soon == false -%}
                 <div><dt>Delivery</dt><dd>{{ section.settings.launch_delivery | escape }}</dd></div>
               {%- endif -%}
               {%- if section.settings.launch_dispatch != blank -%}

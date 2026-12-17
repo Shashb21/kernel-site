@@ -20,6 +20,7 @@
     assign price_text = card_variant.price | money
     if waitlist_product.tags contains 'coming-soon'
       assign card_coming_soon = true
+      assign price_text = ''
     endif
   endif
   assign facts = section.blocks | where: 'type', 'fact'
@@ -110,11 +111,20 @@
           {%- endif -%}
           <span class="kernel-hero-split__card-body">
             <span class="kernel-hero-split__card-title">{{ waitlist_product.title | escape }}</span>
-            <span class="kernel-hero-split__card-meta">
-              {%- unless waitlist_product.has_only_default_variant -%}{{ card_variant.title | escape }} &middot; {% endunless -%}
-              {{- price_text -}}
-              {%- if card_coming_soon %} &middot; {{ 'products.product.coming_soon' | t }}{% endif -%}
-            </span>
+            {%- liquid
+              assign card_meta = ''
+              unless waitlist_product.has_only_default_variant
+                assign card_meta = card_variant.title | escape | append: '|'
+              endunless
+              if card_coming_soon
+                assign card_status = 'products.product.coming_soon' | t
+                assign card_meta = card_meta | append: card_status
+              else
+                assign card_meta = card_meta | append: price_text
+              endif
+              assign card_meta = card_meta | split: '|' | join: ' &middot; '
+            -%}
+            <span class="kernel-hero-split__card-meta">{{ card_meta }}</span>
             <span class="kernel-hero-split__card-link">{{ section.settings.card_link_label | escape }} <span aria-hidden="true">&rarr;</span></span>
           </span>
         </a>
