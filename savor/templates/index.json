@@ -58,100 +58,6 @@
         "tile_3"
       ]
     },
-    "kernel_ticker": {
-      "type": "marquee",
-      "settings": {
-        "movement_direction": "normal",
-        "color_scheme": "scheme-3",
-        "padding-block-start": 14,
-        "padding-block-end": 14,
-        "gap_between_elements": 28
-      },
-      "blocks": {
-        "ticker_text_0": {
-          "type": "text",
-          "settings": {
-            "text": "<p>8 whole ingredients</p>",
-            "type_preset": "paragraph",
-            "width": "fit-content",
-            "max_width": "none",
-            "alignment": "left"
-          }
-        },
-        "ticker_div_0": {
-          "type": "_divider",
-          "settings": {}
-        },
-        "ticker_text_1": {
-          "type": "text",
-          "settings": {
-            "text": "<p>No protein isolates</p>",
-            "type_preset": "paragraph",
-            "width": "fit-content",
-            "max_width": "none",
-            "alignment": "left"
-          }
-        },
-        "ticker_div_1": {
-          "type": "_divider",
-          "settings": {}
-        },
-        "ticker_text_2": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Sweetened only with date syrup</p>",
-            "type_preset": "paragraph",
-            "width": "fit-content",
-            "max_width": "none",
-            "alignment": "left"
-          }
-        },
-        "ticker_div_2": {
-          "type": "_divider",
-          "settings": {}
-        },
-        "ticker_text_3": {
-          "type": "text",
-          "settings": {
-            "text": "<p>For training days and work days</p>",
-            "type_preset": "paragraph",
-            "width": "fit-content",
-            "max_width": "none",
-            "alignment": "left"
-          }
-        },
-        "ticker_div_3": {
-          "type": "_divider",
-          "settings": {}
-        },
-        "ticker_text_4": {
-          "type": "text",
-          "settings": {
-            "text": "<p>No ultra-processed ingredients</p>",
-            "type_preset": "paragraph",
-            "width": "fit-content",
-            "max_width": "none",
-            "alignment": "left"
-          }
-        },
-        "ticker_div_4": {
-          "type": "_divider",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "ticker_text_0",
-        "ticker_div_0",
-        "ticker_text_1",
-        "ticker_div_1",
-        "ticker_text_4",
-        "ticker_div_4",
-        "ticker_text_2",
-        "ticker_div_2",
-        "ticker_text_3",
-        "ticker_div_3"
-      ]
-    },
     "kernel_product": {
       "type": "kernel-product",
       "settings": {
@@ -666,56 +572,6 @@
         "review_4"
       ]
     },
-    "kernel_subscription": {
-      "type": "kernel-subscription",
-      "settings": {
-        "product": "daily-blend-granola",
-        "eyebrow": "Subscriptions",
-        "heading": "Daily Blend on <em>repeat</em>.",
-        "text": "<p>From launch you'll be able to order Daily Blend once or on a subscription. Choose how often it arrives and change it when you need to.</p>",
-        "perks": "Choose your delivery frequency\nSkip, pause or cancel before your next order is processed\nSave [pct]% on every subscription order",
-        "button_label": "Subscribe",
-        "coming_soon_button": "Email me at launch",
-        "coming_soon_link": "#waitlist",
-        "coming_soon_note": "Subscriptions open at launch.",
-        "anchor": "subscribe",
-        "color_scheme": "scheme-3",
-        "card_color_scheme": "scheme-5",
-        "padding-block-start": 88,
-        "padding-block-end": 88
-      },
-      "blocks": {
-        "step_0": {
-          "type": "step",
-          "settings": {
-            "icon": "bag",
-            "title": "Choose how often",
-            "text": "Pick a delivery frequency when you order."
-          }
-        },
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "icon": "clock",
-            "title": "Delivered on your schedule",
-            "text": "A new bag is sent each time your order comes round."
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "icon": "return",
-            "title": "Change it any time",
-            "text": "Skip, pause or cancel before your next order is processed."
-          }
-        }
-      },
-      "block_order": [
-        "step_0",
-        "step_1",
-        "step_2"
-      ]
-    },
     "kernel_promo": {
       "type": "kernel-promo-cards",
       "settings": {
@@ -750,7 +606,7 @@
             "title": "Subscriptions",
             "text": "Choose how often it arrives. Skip, pause or cancel when you need to.",
             "button_label": "How it works",
-            "link": "#subscribe",
+            "link": "/products/daily-blend-granola#subscribe",
             "placeholder": "Daily Blend bag in a delivery box on a doormat, shot from above"
           }
         }
@@ -759,110 +615,6 @@
         "card_0",
         "card_1",
         "card_2"
-      ]
-    },
-    "kernel_faq": {
-      "type": "kernel-faq",
-      "settings": {
-        "heading": "Questions, <em>answered</em>.",
-        "text": "<p>If your question isn't answered here, email hello@kernelfood.co.</p>",
-        "color_scheme": "scheme-2",
-        "padding-block-start": 64,
-        "padding-block-end": 64
-      },
-      "blocks": {
-        "q_0": {
-          "type": "question",
-          "settings": {
-            "question": "When does Daily Blend launch?",
-            "answer": "<p>Daily Blend is not on sale yet. Join the waitlist and we'll email you when it's available to order.</p>",
-            "open": true
-          }
-        },
-        "q_1": {
-          "type": "question",
-          "settings": {
-            "question": "What's in it?",
-            "answer": "<p>Jumbo rolled oats, almonds, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup and coconut oil. There are no other ingredients.</p>",
-            "open": false
-          }
-        },
-        "q_2": {
-          "type": "question",
-          "settings": {
-            "question": "Where does the protein come from?",
-            "answer": "<p>The protein in Daily Blend comes from its oats, almonds and seeds. No protein isolates or protein powders are added.</p>",
-            "open": false
-          }
-        },
-        "q_3": {
-          "type": "question",
-          "settings": {
-            "question": "How should I eat it?",
-            "answer": "<p>With Greek yoghurt or cold milk, or by the handful straight from the bag.</p>",
-            "open": false
-          }
-        },
-        "q_4": {
-          "type": "question",
-          "settings": {
-            "question": "Does it contain allergens?",
-            "answer": "<p>It contains almonds (tree nuts) and oats. Full allergen and facility information will be on the pack at launch.</p>",
-            "open": false
-          }
-        },
-        "q_k0": {
-          "type": "question",
-          "settings": {
-            "question": "Is it ultra-processed?",
-            "answer": "<p>Daily Blend contains no ultra-processed ingredients. It is made by mixing and baking eight ingredients: oats, almonds, four seeds, date syrup and coconut oil. It has no protein isolates, added fibres, gums, flavourings, emulsifiers or sweeteners such as sucralose, which the NOVA food classification lists as markers of ultra-processed food.</p>",
-            "open": false
-          }
-        },
-        "q_k1": {
-          "type": "question",
-          "settings": {
-            "question": "Why date syrup?",
-            "answer": "<p>Date syrup is the only sweetener in Daily Blend. It contains no sucralose, maltitol or other sweeteners, and no glucose or other syrups.</p>",
-            "open": false
-          }
-        },
-        "q_k2": {
-          "type": "question",
-          "settings": {
-            "question": "Where can I take it?",
-            "answer": "<p>Keep a bag in a desk drawer, gym bag or rucksack and eat it by the handful, or pour it over yoghurt when you get there.</p>",
-            "open": false
-          }
-        },
-        "q_s0": {
-          "type": "question",
-          "settings": {
-            "question": "Can I subscribe?",
-            "open": false,
-            "answer": "<p>Yes, from launch. When you order you'll be able to choose a one-time purchase or a subscription, and how often it's delivered.</p>"
-          }
-        },
-        "q_s1": {
-          "type": "question",
-          "settings": {
-            "question": "Can I skip, pause or cancel a subscription?",
-            "open": false,
-            "answer": "<p>Yes. You'll be able to skip, pause or cancel before your next order is processed.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "q_0",
-        "q_1",
-        "q_2",
-        "q_3",
-        "q_s0",
-        "q_s1",
-        "q_4",
-        "q_k0",
-        "q_k1",
-        "q_k2"
       ]
     },
     "kernel_mission": {
@@ -882,15 +634,12 @@
   },
   "order": [
     "kernel_hero",
-    "kernel_ticker",
     "kernel_product",
     "kernel_benefits",
     "kernel_bento",
     "kernel_compare",
     "kernel_reviews",
-    "kernel_subscription",
     "kernel_promo",
-    "kernel_faq",
     "kernel_mission"
   ]
 }
