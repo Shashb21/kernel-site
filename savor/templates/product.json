@@ -588,8 +588,8 @@
         "padding-block-end": 40,
         "tab_1_label": "Protein granolas",
         "tab_1_note": "<p>Ingredient lists checked on Ocado on 11 December 2026.</p>",
-        "usp_text": "<p>We compared Daily Blend with eight other granolas. It is the only one of the nine with no ultra-processed ingredients that is sweetened only with date syrup.</p>",
-        "usp_points": "No ultra-processed ingredients\nSweetened only with date syrup\nNo added protein, fibre or flavourings\nSource of protein and high in fibre",
+        "usp_text": "",
+        "usp_points": "",
         "legend_ours": "Daily Blend",
         "legend_theirs": "Differs from Daily Blend"
       },
