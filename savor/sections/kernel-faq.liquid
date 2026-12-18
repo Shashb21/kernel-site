@@ -1,7 +1,8 @@
 {% comment %}
   Section contract.
-  Frequently asked questions: heading and short intro on the left, a list of
-  question/answer dropdowns on the right. Each question is a block.
+  Frequently asked questions: heading and short intro across the top, then the
+  question/answer dropdowns split into two columns on desktop (one column on
+  mobile). Each question is a block; the first half fill the left column.
   @example
   <!-- templates/index.json: { "type": "kernel-faq", "blocks": { "q1": { "type": "question", "settings": { "question": "When does it launch?" } } } } -->
 {% endcomment %}
@@ -20,13 +21,26 @@
         <div class="kernel-faq__text">{{ section.settings.text }}</div>
       {%- endif -%}
     </div>
-    <div class="kernel-faq__list">
-      {%- for block in section.blocks -%}
-        <details class="kernel-faq__item" {{ block.shopify_attributes }} {% if block.settings.open %}open{% endif %}>
-          <summary class="kernel-faq__question">{{ block.settings.question | escape }}</summary>
-          <div class="kernel-faq__answer rte">{{ block.settings.answer }}</div>
-        </details>
-      {%- endfor -%}
+    {%- assign half = section.blocks.size | plus: 1 | divided_by: 2 -%}
+    <div class="kernel-faq__cols">
+      <div class="kernel-faq__list">
+        {%- for block in section.blocks limit: half -%}
+          <details class="kernel-faq__item" {{ block.shopify_attributes }} {% if block.settings.open %}open{% endif %}>
+            <summary class="kernel-faq__question">{{ block.settings.question | escape }}</summary>
+            <div class="kernel-faq__answer rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+      {%- if section.blocks.size > half -%}
+        <div class="kernel-faq__list">
+          {%- for block in section.blocks offset: half -%}
+            <details class="kernel-faq__item" {{ block.shopify_attributes }} {% if block.settings.open %}open{% endif %}>
+              <summary class="kernel-faq__question">{{ block.settings.question | escape }}</summary>
+              <div class="kernel-faq__answer rte">{{ block.settings.answer }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -39,13 +53,42 @@
   .kernel-faq__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 28px;
+  }
+
+  .kernel-faq__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kernel-faq__list + .kernel-faq__list {
+    border-block-start: 0;
   }
 
   @media screen and (min-width: 990px) {
-    .kernel-faq__grid {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 64px;
+    .kernel-faq__intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .kernel-faq__heading {
+      margin: 0;
+    }
+
+    .kernel-faq__text {
+      text-align: end;
+    }
+
+    .kernel-faq__cols {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 56px;
+      align-items: start;
+    }
+
+    .kernel-faq__list + .kernel-faq__list {
+      border-block-start: 1px solid var(--color-border);
     }
   }
 
@@ -80,7 +123,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding-block: 22px;
+    padding-block: 18px;
     cursor: pointer;
     list-style: none;
     font-size: 1.0625rem;
@@ -105,7 +148,7 @@
 
   .kernel-faq__answer {
     max-width: 62ch;
-    padding-block-end: 22px;
+    padding-block-end: 18px;
   }
 
   .kernel-faq__answer > :first-child {
@@ -125,7 +168,7 @@
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Questions, <em>answered</em>." },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
-    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 80 }
   ],
   "blocks": [

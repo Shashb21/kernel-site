@@ -50,6 +50,13 @@
   style="--kct-pad-start: {{ section.settings['padding-block-start'] }}px; --kct-pad-end: {{ section.settings['padding-block-end'] }}px;"
   data-kct
 >
+  {%- liquid
+    assign has_usp = false
+    if section.settings.usp_text != blank or section.settings.usp_points != blank
+      assign has_usp = true
+    endif
+  -%}
+  <div class="kernel-ct__top{% if has_usp %} kernel-ct__top--split{% endif %}">
   <div class="kernel-ct__header">
     {%- if section.settings.eyebrow != blank -%}
       <p class="k-label kernel-ct__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -83,7 +90,9 @@
       {%- endif -%}
     </div>
   {%- endif -%}
+  </div>
 
+  <div class="kernel-ct__bar">
   {%- if show_tabs -%}
     <div class="kernel-ct__tabs" role="tablist" aria-label="{{ section.settings.heading | strip_html | escape }}">
       {%- if first_rows > 0 -%}
@@ -127,6 +136,7 @@
       {%- endif -%}
     </ul>
   {%- endif -%}
+  </div>
 
   {%- for gi in (0..last_group) -%}
     {%- if gi == 0 and first_rows == 0 -%}{%- continue -%}{%- endif -%}
@@ -211,10 +221,12 @@
               <tr {{ block.shopify_attributes }}>
                 <th scope="row" class="kernel-ct__label">{{ block.settings.label | escape }}</th>
                 <td class="kernel-ct__ours color-{{ section.settings.highlight_scheme }}">
+                  <span class="kernel-ct__cell">
                   {%- if block.settings.tick_ours -%}
                     <span class="kernel-ct__mark kernel-ct__mark--tick"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   {%- endif -%}
                   <span class="kernel-ct__value">{{ block.settings.value_1 | default: '–' | escape }}</span>
+                  </span>
                 </td>
                 {%- for i in (2..col_count) -%}
                   {%- liquid
@@ -242,10 +254,12 @@
                     endif
                   -%}
                   <td class="kernel-ct__theirs kernel-ct__theirs--{{ state }}">
+                    <span class="kernel-ct__cell">
                     {%- if state == 'differs' -%}
                       <span class="kernel-ct__mark kernel-ct__mark--cross"><svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
                     {%- endif -%}
                     <span class="kernel-ct__value">{{ v | escape }}</span>
+                    </span>
                   </td>
                 {%- endfor -%}
               </tr>
@@ -381,6 +395,18 @@
     margin-block-start: 3px;
   }
 
+  .kernel-ct__bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin: 0 auto 20px;
+  }
+
+  .kernel-ct__bar:empty {
+    display: none;
+  }
+
   .kernel-ct__tabs {
     display: flex;
     flex-wrap: wrap;
@@ -388,7 +414,7 @@
     gap: 6px;
     width: fit-content;
     max-width: 100%;
-    margin: -12px auto 32px;
+    margin: 0;
     padding: 5px;
     border: 1px solid rgb(var(--color-foreground-rgb) / 0.18);
     border-radius: 999px;
@@ -492,7 +518,7 @@
   }
 
   thead .kernel-ct__col {
-    vertical-align: bottom;
+    vertical-align: top;
     padding-block: 20px 16px;
   }
 
@@ -553,8 +579,12 @@
     border-radius: 50%;
   }
 
-  td .kernel-ct__mark {
-    margin: 0 auto 6px;
+  .kernel-ct__cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    text-align: start;
   }
 
   .kernel-ct__mark--tick {
@@ -582,7 +612,7 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px 24px;
-    margin: 0 auto 20px;
+    margin: 0;
     padding: 0;
     list-style: none;
     font-size: 0.8125rem;
@@ -664,6 +694,92 @@
     .kernel-ct__usp-list {
       grid-template-columns: 1fr 1fr;
       gap: 12px 20px;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    .kernel-ct__top--split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      align-items: center;
+      gap: 48px;
+      margin-block-end: 28px;
+    }
+
+    .kernel-ct__top--split .kernel-ct__header {
+      justify-items: start;
+      gap: 10px;
+      max-width: none;
+      margin: 0;
+      text-align: start;
+    }
+
+    .kernel-ct__top--split .kernel-ct__usp {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      max-width: none;
+      margin: 0;
+      padding: 22px 26px;
+    }
+
+    .kernel-ct__top--split .kernel-ct__usp-text {
+      font-size: 1.3125rem;
+    }
+
+    .kernel-ct__top--split .kernel-ct__usp-list {
+      gap: 8px 24px;
+      font-size: 0.875rem;
+    }
+
+    .kernel-ct__bar {
+      flex-direction: row;
+      justify-content: space-between;
+      margin-block-end: 16px;
+    }
+
+    .kernel-ct__legend {
+      margin-inline-start: auto;
+    }
+
+    .kernel-ct__wrap,
+    .kernel-ct__footnote {
+      max-width: none;
+    }
+
+    .kernel-ct__table th,
+    .kernel-ct__table td {
+      padding: 10px 14px;
+    }
+
+    .kernel-ct__table {
+      font-size: 0.875rem;
+    }
+
+    thead .kernel-ct__col {
+      vertical-align: top;
+      padding-block: 16px 12px;
+    }
+
+    .kernel-ct__col-name {
+      font-size: 1.3125rem;
+      white-space: nowrap;
+    }
+
+    .kernel-ct__corner,
+    .kernel-ct__label {
+      width: 190px;
+    }
+
+    .kernel-ct__footnote {
+      margin-block-start: 12px;
+      font-size: 0.75rem;
+    }
+
+    .kernel-ct__footnote p {
+      margin-block-end: 2px;
+    }
+
+    .kernel-ct__tab-note {
+      margin-block-start: 12px;
     }
   }
 {% endstylesheet %}

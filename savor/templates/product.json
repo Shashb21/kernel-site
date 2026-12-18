@@ -568,7 +568,7 @@
         "eyebrow": "Ingredient comparison",
         "heading": "How Daily Blend <em>compares</em>.",
         "text": "<p>Daily Blend next to eight granolas sold in the UK: four protein granolas and four everyday granolas. Every value is taken from the ingredient list on the product's Ocado page.</p>",
-        "show_image": true,
+        "show_image": false,
         "swipe_hint": "Swipe to compare",
         "col_1_label": "Daily Blend",
         "col_1_note": "Kernel",
@@ -584,8 +584,8 @@
         "anchor": "compare",
         "color_scheme": "scheme-5",
         "highlight_scheme": "scheme-3",
-        "padding-block-start": 88,
-        "padding-block-end": 88,
+        "padding-block-start": 56,
+        "padding-block-end": 56,
         "tab_1_label": "Protein granolas",
         "tab_1_note": "<p>Ingredient lists checked on Ocado on 11 December 2026.</p>",
         "usp_text": "<p>We compared Daily Blend with eight other granolas. It is the only one of the nine with no ultra-processed ingredients that is sweetened only with date syrup.</p>",
@@ -943,8 +943,8 @@
         "heading": "Questions, <em>answered</em>.",
         "text": "<p>If your question isn't answered here, email hello@kernelfood.co.</p>",
         "color_scheme": "scheme-8",
-        "padding-block-start": 88,
-        "padding-block-end": 88
+        "padding-block-start": 64,
+        "padding-block-end": 64
       },
       "blocks": {
         "q_0": {
