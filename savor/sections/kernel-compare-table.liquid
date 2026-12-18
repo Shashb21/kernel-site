@@ -92,6 +92,18 @@
   {%- endif -%}
   </div>
 
+  {%- capture legend_html -%}
+    {%- if section.settings.legend_ours != blank or section.settings.legend_theirs != blank -%}
+    <ul class="kernel-ct__legend" role="list">
+      {%- if section.settings.legend_ours != blank -%}
+        <li><span class="kernel-ct__mark kernel-ct__mark--tick color-{{ section.settings.highlight_scheme }}"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{ section.settings.legend_ours | escape }}</li>
+      {%- endif -%}
+      {%- if section.settings.legend_theirs != blank -%}
+        <li><span class="kernel-ct__mark kernel-ct__mark--cross"><svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>{{ section.settings.legend_theirs | escape }}</li>
+      {%- endif -%}
+    </ul>
+    {%- endif -%}
+  {%- endcapture -%}
   <div class="kernel-ct__bar">
   {%- if show_tabs -%}
     <div class="kernel-ct__tabs" role="tablist" aria-label="{{ section.settings.heading | strip_html | escape }}">
@@ -126,16 +138,7 @@
     </div>
   {%- endif -%}
 
-  {%- if section.settings.legend_ours != blank or section.settings.legend_theirs != blank -%}
-    <ul class="kernel-ct__legend" role="list">
-      {%- if section.settings.legend_ours != blank -%}
-        <li><span class="kernel-ct__mark kernel-ct__mark--tick color-{{ section.settings.highlight_scheme }}"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{ section.settings.legend_ours | escape }}</li>
-      {%- endif -%}
-      {%- if section.settings.legend_theirs != blank -%}
-        <li><span class="kernel-ct__mark kernel-ct__mark--cross"><svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>{{ section.settings.legend_theirs | escape }}</li>
-      {%- endif -%}
-    </ul>
-  {%- endif -%}
+  {%- if legend_html != blank -%}{{ legend_html }}{%- endif -%}
   </div>
 
   {%- for gi in (0..last_group) -%}
@@ -179,7 +182,10 @@
         <table class="kernel-ct__table">
           <thead>
             <tr>
-              <th scope="col" class="kernel-ct__corner"><span class="visually-hidden">{{ section.settings.row_column_label | escape }}</span></th>
+              <th scope="col" class="kernel-ct__corner">
+                <span class="visually-hidden">{{ section.settings.row_column_label | escape }}</span>
+                {%- if legend_html != blank -%}<div class="kernel-ct__corner-legend">{{ legend_html }}</div>{%- endif -%}
+              </th>
               <th scope="col" class="kernel-ct__col kernel-ct__ours color-{{ section.settings.highlight_scheme }}">
                 {%- if section.settings.show_image and table_product.featured_image != blank -%}
                   <span class="kernel-ct__pack">
@@ -618,6 +624,10 @@
     font-size: 0.8125rem;
   }
 
+  .kernel-ct__corner-legend {
+    display: none;
+  }
+
   .kernel-ct__legend li {
     display: flex;
     align-items: center;
@@ -702,7 +712,7 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
       align-items: center;
       gap: 48px;
-      margin-block-end: 28px;
+      margin-block-end: 20px;
     }
 
     .kernel-ct__top--split .kernel-ct__header {
@@ -732,12 +742,40 @@
 
     .kernel-ct__bar {
       flex-direction: row;
-      justify-content: space-between;
-      margin-block-end: 16px;
+      justify-content: flex-start;
+      margin-block-end: 14px;
     }
 
-    .kernel-ct__legend {
-      margin-inline-start: auto;
+    /* On desktop the legend sits in the table's empty top-left cell. */
+    .kernel-ct__bar > .kernel-ct__legend {
+      display: none;
+    }
+
+    .kernel-ct__bar:not(:has(.kernel-ct__tabs)) {
+      display: none;
+    }
+
+    .kernel-ct__corner {
+      vertical-align: bottom !important;
+      padding-block-end: 12px !important;
+    }
+
+    .kernel-ct__corner-legend {
+      display: block;
+    }
+
+    .kernel-ct__corner-legend .kernel-ct__legend {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 400;
+      text-align: start;
+    }
+
+    .kernel-ct__corner-legend .kernel-ct__mark {
+      width: 18px;
+      height: 18px;
     }
 
     .kernel-ct__wrap,
@@ -747,16 +785,31 @@
 
     .kernel-ct__table th,
     .kernel-ct__table td {
-      padding: 10px 14px;
+      padding: 8px 12px;
     }
 
     .kernel-ct__table {
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
+      line-height: 1.35;
     }
 
     thead .kernel-ct__col {
       vertical-align: top;
-      padding-block: 16px 12px;
+      padding-block: 14px 10px;
+    }
+
+    .kernel-ct__col-note {
+      font-size: 0.6875rem;
+    }
+
+    .kernel-ct__mark {
+      width: 20px;
+      height: 20px;
+    }
+
+    .kernel-ct__mark--cross {
+      width: 18px;
+      height: 18px;
     }
 
     .kernel-ct__col-name {
@@ -766,12 +819,18 @@
 
     .kernel-ct__corner,
     .kernel-ct__label {
-      width: 190px;
+      width: 168px;
     }
 
     .kernel-ct__footnote {
-      margin-block-start: 12px;
-      font-size: 0.75rem;
+      margin-block-start: 10px;
+      font-size: 0.6875rem;
+      line-height: 1.45;
+    }
+
+    .kernel-ct__footnote:not(.kernel-ct__tab-note) {
+      columns: 2;
+      column-gap: 48px;
     }
 
     .kernel-ct__footnote p {
