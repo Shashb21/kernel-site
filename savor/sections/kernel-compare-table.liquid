@@ -56,6 +56,18 @@
       assign has_usp = true
     endif
   -%}
+  {%- capture legend_html -%}
+    {%- if section.settings.legend_ours != blank or section.settings.legend_theirs != blank -%}
+    <ul class="kernel-ct__legend" role="list">
+      {%- if section.settings.legend_ours != blank -%}
+        <li><span class="kernel-ct__mark kernel-ct__mark--tick color-{{ section.settings.highlight_scheme }}"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{ section.settings.legend_ours | escape }}</li>
+      {%- endif -%}
+      {%- if section.settings.legend_theirs != blank -%}
+        <li><span class="kernel-ct__mark kernel-ct__mark--cross"><svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>{{ section.settings.legend_theirs | escape }}</li>
+      {%- endif -%}
+    </ul>
+    {%- endif -%}
+  {%- endcapture -%}
   <div class="kernel-ct__top{% if has_usp %} kernel-ct__top--split{% endif %}">
   <div class="kernel-ct__header">
     {%- if section.settings.eyebrow != blank -%}
@@ -90,20 +102,7 @@
       {%- endif -%}
     </div>
   {%- endif -%}
-  </div>
 
-  {%- capture legend_html -%}
-    {%- if section.settings.legend_ours != blank or section.settings.legend_theirs != blank -%}
-    <ul class="kernel-ct__legend" role="list">
-      {%- if section.settings.legend_ours != blank -%}
-        <li><span class="kernel-ct__mark kernel-ct__mark--tick color-{{ section.settings.highlight_scheme }}"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{ section.settings.legend_ours | escape }}</li>
-      {%- endif -%}
-      {%- if section.settings.legend_theirs != blank -%}
-        <li><span class="kernel-ct__mark kernel-ct__mark--cross"><svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>{{ section.settings.legend_theirs | escape }}</li>
-      {%- endif -%}
-    </ul>
-    {%- endif -%}
-  {%- endcapture -%}
   <div class="kernel-ct__bar">
   {%- if show_tabs -%}
     <div class="kernel-ct__tabs" role="tablist" aria-label="{{ section.settings.heading | strip_html | escape }}">
@@ -140,6 +139,8 @@
 
   {%- if legend_html != blank -%}{{ legend_html }}{%- endif -%}
   </div>
+  </div>
+
 
   {%- for gi in (0..last_group) -%}
     {%- if gi == 0 and first_rows == 0 -%}{%- continue -%}{%- endif -%}
@@ -710,9 +711,25 @@
     .kernel-ct__top--split {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      grid-template-areas: 'header usp' 'bar usp';
       align-items: center;
-      gap: 48px;
+      gap: 16px 48px;
       margin-block-end: 20px;
+    }
+
+    .kernel-ct__top--split .kernel-ct__header {
+      grid-area: header;
+      align-self: end;
+    }
+
+    .kernel-ct__top--split .kernel-ct__usp {
+      grid-area: usp;
+    }
+
+    .kernel-ct__top--split .kernel-ct__bar {
+      grid-area: bar;
+      align-self: start;
+      margin: 0;
     }
 
     .kernel-ct__top--split .kernel-ct__header {
