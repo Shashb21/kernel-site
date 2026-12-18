@@ -256,7 +256,7 @@
           "settings": {
             "heading": "Ingredients",
             "content": "<p>Jumbo rolled <strong>oats</strong>, <strong>almonds</strong>, hemp seeds, pumpkin seeds, sunflower seeds, chia seeds, date syrup, coconut oil. There are no other ingredients.</p><p>Allergens are shown in bold.</p>",
-            "open": true
+            "open": false
           }
         },
         "detail_1": {
@@ -272,7 +272,7 @@
           "settings": {
             "heading": "Allergens",
             "content": "<p>Contains almonds (tree nuts) and oats. Full allergen and facility information will be confirmed on the pack at launch.</p>",
-            "open": true
+            "open": false
           }
         },
         "detail_3": {
@@ -280,7 +280,7 @@
           "settings": {
             "heading": "How to eat it",
             "content": "<p>Spoon over Greek yoghurt for breakfast. Also good with cold milk, or by the handful at your desk.</p>",
-            "open": true
+            "open": false
           }
         },
         "pack_0": {

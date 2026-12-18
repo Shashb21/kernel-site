@@ -23,6 +23,7 @@
 <div
   class="section section--page-width color-{{ section.settings.color_scheme }} kernel-ar"
   id="{{ section.settings.anchor | default: 'ingredients' | handleize }}"
+  {% if section.settings.autoplay %}data-kar-autoplay="{{ section.settings.autoplay_speed }}"{% endif %}
   style="--kar-pad-start: {{ section.settings['padding-block-start'] }}px; --kar-pad-end: {{ section.settings['padding-block-end'] }}px;"
 >
   <div class="kernel-ar__header">
@@ -71,6 +72,12 @@
       <div class="kernel-ar__controls">
         <div class="kernel-ar__progress" aria-hidden="true"><span data-kar-bar></span></div>
         <div class="kernel-ar__arrows">
+          {%- if section.settings.autoplay -%}
+            <button type="button" class="kernel-ar__arrow kernel-ar__pause" data-kar-pause aria-pressed="false" aria-label="Pause scrolling" hidden>
+              <svg class="kernel-ar__icon-pause" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <svg class="kernel-ar__icon-play" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M5.5 3.5l7 4.5-7 4.5z" fill="currentColor"/></svg>
+            </button>
+          {%- endif -%}
           <button type="button" class="kernel-ar__arrow" data-kar-prev aria-label="Previous ingredients">
             <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -163,22 +170,101 @@
         const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
         return item ? item.getBoundingClientRect().width + gap : track.clientWidth;
       };
+      // Auto-scroll: a second, hidden copy of the tiles follows the first so the row
+      // loops without a jump. Off for reduced motion and in the theme editor.
+      const speed = Number(root.dataset.karAutoplay) || 0;
+      const auto = speed > 0 && !reduce && !(window.Shopify && window.Shopify.designMode);
+      let loopW = 0;
+      const originals = [...track.children];
+      if (auto && originals.length > 1) {
+        originals.forEach((li) => {
+          const copy = li.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          copy.setAttribute('inert', '');
+          copy.removeAttribute('data-shopify-editor-block');
+          copy.classList.add('is-clone');
+          track.appendChild(copy);
+        });
+        root.classList.add('kernel-ar--auto');
+      }
+      const measure = () => {
+        const firstCopy = track.querySelector('.is-clone');
+        loopW = firstCopy ? firstCopy.offsetLeft - originals[0].offsetLeft : 0;
+      };
+
       const update = () => {
+        const span = loopW || track.scrollWidth;
         const max = track.scrollWidth - track.clientWidth;
-        const visible = track.scrollWidth > 0 ? Math.max(track.clientWidth / track.scrollWidth, 0.12) : 1;
-        const ratio = max > 0 ? track.scrollLeft / max : 0;
+        const visible = span > 0 ? Math.min(Math.max(track.clientWidth / span, 0.12), 1) : 1;
+        const pos = loopW ? track.scrollLeft % loopW : track.scrollLeft;
+        const ratio = loopW ? pos / loopW : (max > 0 ? pos / max : 0);
         if (bar) {
           bar.style.width = visible * 100 + '%';
-          bar.style.transform = 'translateX(' + ratio * (1 / visible - 1) * 100 + '%)';
+          bar.style.transform = 'translateX(' + ratio * (loopW ? 1 / visible : 1 / visible - 1) * 100 + '%)';
         }
-        if (prev) prev.disabled = track.scrollLeft <= 2;
-        if (next) next.disabled = track.scrollLeft >= max - 2;
+        if (prev) prev.disabled = !loopW && track.scrollLeft <= 2;
+        if (next) next.disabled = !loopW && track.scrollLeft >= max - 2;
         root.classList.toggle('kernel-ar--static', max <= 2);
       };
-      prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
-      next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+
+      let pos = 0;
+      let last = 0;
+      let visibleNow = false;
+      let userPaused = false;
+      let holdUntil = 0;
+      let raf = 0;
+      const pauseBtn = root.querySelector('[data-kar-pause]');
+      const canHover = window.matchMedia('(hover: hover)').matches;
+      const hold = (ms) => { holdUntil = performance.now() + ms; };
+      const tick = (now) => {
+        raf = 0;
+        if (!loopW || userPaused || !visibleNow || document.hidden) return;
+        const dt = last ? Math.min(now - last, 64) : 0;
+        last = now;
+        const hovered = canHover && track.matches(':hover');
+        if (now >= holdUntil && !hovered) {
+          pos += (speed * dt) / 1000;
+          if (pos >= loopW) pos -= loopW;
+          track.scrollLeft = pos;
+        } else {
+          if (track.scrollLeft >= loopW) track.scrollLeft -= loopW;
+          pos = track.scrollLeft;
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+
+      const jump = (dir) => {
+        if (loopW) {
+          hold(4000);
+          if (dir < 0 && track.scrollLeft < step()) track.scrollLeft += loopW;
+          if (dir > 0 && track.scrollLeft > loopW) track.scrollLeft -= loopW;
+        }
+        track.scrollBy({ left: dir * step(), behavior: reduce ? 'auto' : 'smooth' });
+      };
+      prev?.addEventListener('click', () => jump(-1));
+      next?.addEventListener('click', () => jump(1));
       track.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
+      ['pointerdown', 'wheel', 'touchstart'].forEach((t) => track.addEventListener(t, () => hold(3000), { passive: true }));
+      window.addEventListener('resize', () => { measure(); update(); });
+
+      if (root.classList.contains('kernel-ar--auto')) {
+        measure();
+        if (pauseBtn) {
+          pauseBtn.hidden = false;
+          pauseBtn.addEventListener('click', () => {
+            userPaused = !userPaused;
+            pauseBtn.setAttribute('aria-pressed', String(userPaused));
+            pauseBtn.setAttribute('aria-label', userPaused ? 'Play scrolling' : 'Pause scrolling');
+            if (!userPaused) { pos = track.scrollLeft % loopW; run(); }
+          });
+        }
+        new IntersectionObserver((entries) => {
+          visibleNow = entries[0].isIntersecting;
+          if (visibleNow) { pos = track.scrollLeft % loopW; run(); }
+        }).observe(track);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
+      }
       update();
     }
 
@@ -393,6 +479,19 @@
     color: var(--color-background);
   }
 
+  .kernel-ar--auto .kernel-ar__list {
+    scroll-snap-type: none;
+  }
+
+  .kernel-ar__pause .kernel-ar__icon-play,
+  .kernel-ar__pause[aria-pressed='true'] .kernel-ar__icon-pause {
+    display: none;
+  }
+
+  .kernel-ar__pause[aria-pressed='true'] .kernel-ar__icon-play {
+    display: block;
+  }
+
   .kernel-ar__arrow:disabled {
     opacity: 0.35;
     cursor: default;
@@ -574,6 +673,9 @@
     { "type": "text", "id": "nutrition_note", "label": "Nutrition note", "default": "Lab analysis is in progress. Figures will be published here before launch." },
     { "type": "richtext", "id": "allergens_text", "label": "Allergens", "default": "<p>Contains <strong>almonds</strong> (tree nuts) and <strong>oats</strong>.</p>" },
     { "type": "color_scheme", "id": "panel_color_scheme", "label": "Panel color scheme", "default": "scheme-5" },
+    { "type": "header", "content": "Carousel" },
+    { "type": "checkbox", "id": "autoplay", "label": "Scroll automatically", "default": false, "info": "Pauses on hover, focus or touch, and stays still for visitors who turn off motion." },
+    { "type": "range", "id": "autoplay_speed", "label": "Scroll speed", "min": 10, "max": 80, "step": 5, "unit": "px", "default": 30, "info": "Pixels per second." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-8" },
     { "type": "range", "id": "padding-block-start", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 },
     { "type": "range", "id": "padding-block-end", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 88 }

@@ -231,6 +231,8 @@
                   <span class="kernel-ct__cell">
                   {%- if block.settings.tick_ours -%}
                     <span class="kernel-ct__mark kernel-ct__mark--tick"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 14 14"><path d="M2.5 7.4l2.8 2.8 6.2-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  {%- else -%}
+                    <span class="kernel-ct__mark kernel-ct__mark--none" aria-hidden="true"></span>
                   {%- endif -%}
                   <span class="kernel-ct__value">{{ block.settings.value_1 | default: '–' | escape }}</span>
                   </span>
@@ -264,6 +266,8 @@
                     <span class="kernel-ct__cell">
                     {%- if state == 'differs' -%}
                       <span class="kernel-ct__mark kernel-ct__mark--cross"><svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                    {%- else -%}
+                      <span class="kernel-ct__mark kernel-ct__mark--none" aria-hidden="true"></span>
                     {%- endif -%}
                     <span class="kernel-ct__value">{{ v | escape }}</span>
                     </span>
@@ -586,12 +590,22 @@
     border-radius: 50%;
   }
 
+  /* Every value cell starts with a fixed-width icon slot, so ticks, crosses and
+     text line up down each column. */
   .kernel-ct__cell {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 8px;
-    max-width: 100%;
+    gap: 10px;
     text-align: start;
+  }
+
+  .kernel-ct__table td,
+  .kernel-ct__table thead .kernel-ct__col {
+    text-align: start;
+  }
+
+  .kernel-ct__mark--none {
+    visibility: hidden;
   }
 
   .kernel-ct__mark--tick {
@@ -600,8 +614,6 @@
   }
 
   .kernel-ct__mark--cross {
-    width: 20px;
-    height: 20px;
     background: rgb(var(--color-foreground-rgb) / 0.86);
     color: var(--color-background);
   }
@@ -807,17 +819,17 @@
 
     .kernel-ct__table th,
     .kernel-ct__table td {
-      padding: 8px 12px;
+      padding: 13px 18px;
     }
 
     .kernel-ct__table {
-      font-size: 0.8125rem;
-      line-height: 1.35;
+      font-size: 0.875rem;
+      line-height: 1.4;
     }
 
     thead .kernel-ct__col {
       vertical-align: top;
-      padding-block: 14px 10px;
+      padding-block: 18px 14px;
     }
 
     .kernel-ct__col-note {
@@ -829,11 +841,6 @@
       height: 20px;
     }
 
-    .kernel-ct__mark--cross {
-      width: 18px;
-      height: 18px;
-    }
-
     .kernel-ct__col-name {
       font-size: 1.3125rem;
       white-space: nowrap;
@@ -841,7 +848,7 @@
 
     .kernel-ct__corner,
     .kernel-ct__label {
-      width: 168px;
+      width: 176px;
     }
 
     .kernel-ct__footnote {

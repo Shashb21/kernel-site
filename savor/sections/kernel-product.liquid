@@ -489,12 +489,10 @@
           </ul>
         {%- endif -%}
 
-      </div>
-    </div>
 
     {%- comment -%}
-      Facts and detail dropdowns sit in their own row under the gallery and buy box,
-      side by side on desktop, so neither top column runs on past the other.
+      Facts and detail dropdowns close the buy column, collapsed by default, as on
+      Puresport and Huel. The gallery stays pinned beside them on desktop.
     {%- endcomment -%}
     <div class="kernel-product__more">
         {%- comment -%}
@@ -512,11 +510,9 @@
               assign show_unit = true
             endif
           -%}
-          <div class="kernel-facts">
-            {%- if section.settings.facts_heading != blank -%}
-              <p class="kernel-facts__heading k-label">{{ section.settings.facts_heading | escape }}</p>
-            {%- endif -%}
-            <dl class="kernel-product__orderinfo">
+          <details class="kernel-product__detail kernel-facts"{% if section.settings.facts_open %} open{% endif %}>
+            <summary class="kernel-product__detail-summary h6">{{ section.settings.facts_heading | default: 'At a glance' | escape }}</summary>
+            <dl class="kernel-product__orderinfo kernel-product__detail-body">
               <div><dt>Product</dt><dd>{{ product.title | escape }}</dd></div>
               {%- unless product.has_only_default_variant -%}
                 <div><dt>{{ product.options.first | escape }}</dt><dd>{{ variant.title | escape }}</dd></div>
@@ -555,7 +551,7 @@
                 <div><dt>Returns</dt><dd><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a></dd></div>
               {%- endif -%}
             </dl>
-          </div>
+          </details>
         {%- endif -%}
 
         {%- assign details = section.blocks | where: 'type', 'detail' -%}
@@ -573,6 +569,8 @@
         {%- if template.name != 'product' and section.settings.show_view_link -%}
           <a class="kernel-product__view-link h6" href="{{ product.url }}">{{ 'products.product.view_full_details' | t }}</a>
         {%- endif -%}
+    </div>
+      </div>
     </div>
   {%- endif -%}
 </div>
@@ -714,9 +712,18 @@
 
   @media screen and (min-width: 990px) {
     .kernel-product__grid {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 72px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 64px;
       align-items: start;
+      justify-self: center;
+      width: 100%;
+      max-width: 1280px;
+    }
+
+    /* Square photos keep the pinned gallery inside one screen. */
+    .kernel-product__slide,
+    .kernel-product__thumb {
+      aspect-ratio: 1 / 1;
     }
 
     .kernel-product__grid > .kernel-product__gallery {
@@ -1024,33 +1031,19 @@
   .kernel-product__more {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    margin-block-start: 32px;
+    margin-block-start: 8px;
   }
 
-  .kernel-facts {
-    margin: 0;
-    padding-block-start: 16px;
+  .kernel-product__more > .kernel-facts {
     border-block-start: 1px solid var(--color-border);
   }
 
-  @media screen and (min-width: 990px) {
-    .kernel-product__more {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      column-gap: 72px;
-      row-gap: 16px;
-      align-items: start;
-      margin-block-start: 56px;
-    }
-
-    .kernel-product__more > .kernel-product__view-link {
-      grid-column: 1 / -1;
-    }
+  .kernel-product__more > .kernel-facts + .kernel-product__details {
+    border-block-start: 0;
   }
 
-  .kernel-facts__heading {
-    margin: 0 0 10px;
+  .kernel-product__more > .kernel-product__view-link {
+    margin-block-start: 20px;
   }
 
   .kernel-product__orderinfo {
@@ -1400,6 +1393,7 @@
     { "type": "paragraph", "content": "Plain product facts near the buy box, for shoppers and shopping agents. Product, size, price and availability come from Shopify. Text rows only show when filled in." },
     { "type": "checkbox", "id": "show_facts", "label": "Show at a glance", "default": false },
     { "type": "text", "id": "facts_heading", "label": "Heading", "default": "At a glance" },
+    { "type": "checkbox", "id": "facts_open", "label": "Open by default", "default": false },
     { "type": "text", "id": "facts_coming_soon", "label": "Availability while coming soon", "default": "Coming soon. Join the waitlist." },
     { "type": "text", "id": "facts_ingredients", "label": "Ingredients row" },
     { "type": "text", "id": "facts_sweetener", "label": "Sweetener row" },
